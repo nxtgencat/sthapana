@@ -1,7 +1,6 @@
-import { Menu, Search, Heart, ShoppingBag, User, MessageCircle } from 'lucide-react'
+import { Menu, Search, Heart, ShoppingBag, User } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useEffect, useState } from 'react'
-import { brand } from '@/data/brand'
 import { useCartCount } from '@/state/useCart'
 import { useUi } from '@/state/ui'
 import { useAuth } from '@/state/auth'
@@ -81,15 +80,6 @@ export function Header(_props: { solid?: boolean } = {}) {
             >
               <Search size={17} strokeWidth={1.8} />
             </button>
-            <a
-              href={brand.socials[0].href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden size-10 place-items-center rounded-full text-clay-600 transition-colors hover:bg-sandal-100 hover:text-clay-800 sm:grid"
-              aria-label="Srishti Artlier on Instagram"
-            >
-              <MessageCircle size={17} strokeWidth={1.8} />
-            </a>
             <Link
               to="/account/mandir-list"
               className="hidden size-10 place-items-center rounded-full text-clay-600 transition-colors hover:bg-sandal-100 hover:text-clay-800 sm:grid"

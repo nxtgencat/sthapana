@@ -9,6 +9,7 @@
     "lint": "oxlint && node scripts/check-boundaries.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
+    "icons": "node scripts/generate-icons.mjs",
     "contrast": "node scripts/contrast.mjs",
     "preview": "vite preview"
   },

@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import { brand } from '@/data/brand'
 import { resetDemoData } from '@/features/content/useFaqs'
-import { Camera, MessageCircle, MapPin } from 'lucide-react'
+import { MessageCircle, MapPin } from 'lucide-react'
+import { InstagramGlyph } from '@/ui/InstagramGlyph'
 
 const columns = [
   {
@@ -62,7 +63,7 @@ export function Footer() {
                 className="grid size-9 place-items-center rounded-full border border-white/25 text-white/85 transition-colors hover:border-gold-300 hover:text-gold-300"
                 aria-label="Follow @srishtiartlier on Instagram"
               >
-                <Camera size={16} strokeWidth={1.8} />
+                <InstagramGlyph size={16} />
               </a>
               <a
                 href={brand.whatsappHref}
