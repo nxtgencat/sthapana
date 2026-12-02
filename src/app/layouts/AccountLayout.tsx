@@ -1,5 +1,6 @@
-import { NavLink, Outlet, Link } from 'react-router'
+import { NavLink, Outlet, Link, useLocation } from 'react-router'
 import { useAuth } from '@/state/auth'
+import { BackLink } from '@/ui/BackLink'
 import { Header } from './Header'
 import { cn } from '@/lib/cn'
 
@@ -16,31 +17,55 @@ const links = [
 
 export function AccountLayout() {
   const user = useAuth((s) => s.user)
+  const { pathname } = useLocation()
+  const section = pathname.split('/')[2]
+  const sectionTitles: Record<string, string> = {
+    orders: 'Orders',
+    'mandir-list': 'Saved items',
+    addresses: 'Addresses',
+    reminders: 'Reminders',
+    payments: 'Payment methods',
+    profile: 'Profile',
+    help: 'Help',
+  }
+  const isOverview = pathname === '/account'
+  const backLabel = sectionTitles[section] ?? 'Your account'
   return (
     <div className="relative min-h-[100svh] bg-white">
       <div className="relative z-40">
         <Header />
       </div>
-      <div className="container-page py-9 md:py-12">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-clay-600">
-          <Link to="/" className="hover:text-clay-800">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-clay-800">Account</span>
-        </nav>
+      <div className="container-page py-8 md:py-10">
+        {isOverview ? (
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-clay-600">
+            <Link to="/" className="hover:text-clay-800">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-clay-800">Account</span>
+          </nav>
+        ) : (
+          <BackLink to="/account" label={backLabel} />
+        )}
 
-        <div className="mt-3 flex flex-wrap items-baseline justify-between gap-4">
-          <h1 className="font-display text-[clamp(28px,3.6vw,42px)] leading-tight text-clay-800">
-            {user ? `Namaste${user.name ? `, ${user.name.split(' ')[0]}` : ''}` : 'Your account'}
-          </h1>
-          {user ? (
-            <p className="text-[12.5px] text-clay-600">Signed in with {user.phone}</p>
-          ) : (
-            <p className="text-[12.5px] text-clay-600">
-              <Link to="/login" className="underline decoration-hairline-light underline-offset-4">Sign in</Link>{' '}
-              to keep orders together.
-            </p>
-          )}
-        </div>
+        {isOverview ? (
+          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-4">
+            <h1 className="font-display text-[clamp(28px,3.6vw,42px)] leading-tight text-clay-800">
+              {user ? `Namaste${user.name ? `, ${user.name.split(' ')[0]}` : ''}` : 'Your account'}
+            </h1>
+            {user ? (
+              <p className="text-[12.5px] text-clay-600">Signed in with {user.phone}</p>
+            ) : (
+              <p className="text-[12.5px] text-clay-600">
+                <Link to="/login" className="underline decoration-hairline-light underline-offset-4">Sign in</Link>{' '}
+                to keep orders together.
+              </p>
+            )}
+          </div>
+        ) : !user ? (
+          <p className="mt-3 text-[12.5px] text-clay-600">
+            <Link to="/login" className="underline decoration-hairline-light underline-offset-4">Sign in</Link>{' '}
+            to keep orders together.
+          </p>
+        ) : null}
 
         <div className="mt-7 grid gap-7 lg:grid-cols-[200px_1fr] lg:gap-12">
           <nav

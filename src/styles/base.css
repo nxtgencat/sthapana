@@ -179,3 +179,33 @@
     transform: none;
   }
 }
+
+/* Keyframes shared by the boot screen and the lazy-route fallback. */
+@keyframes boot-breathe {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes boot-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-rule-sweep {
+    width: 100% !important;
+    opacity: 0.5;
+    animation: none !important;
+  }
+}

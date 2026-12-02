@@ -12,6 +12,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/media/brand/mark.png" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/media/brand/mark.png" />
+    <link rel="preload" as="image" href="/media/brand/wordmark.png" />
     <meta property="og:title" content="Srishti Artlier — Where divinity meets art" />
     <meta
       property="og:description"
@@ -19,9 +21,110 @@
     />
     <meta property="og:image" content="/media/posters/cover.jpg" />
     <meta property="og:type" content="website" />
+
+    <!--
+      Boot screen. Inline and CSS-only so it paints with the first byte, before the
+      bundle downloads. It is the app's own language: white ground, the gold flame mark,
+      a gold hairline that draws out from the centre. No spinner. `main.tsx` fades it out
+      once React has painted.
+    -->
+    <style>
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #boot[data-done='true'] {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot .boot-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 26px;
+      }
+      #boot .boot-mark {
+        height: 72px;
+        width: auto;
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+        animation: boot-mark 780ms cubic-bezier(0.16, 1, 0.3, 1) 60ms forwards;
+      }
+      #boot .boot-rule {
+        position: relative;
+        height: 1px;
+        width: 168px;
+        overflow: hidden;
+        background: rgb(42 17 19 / 0.1);
+        border-radius: 999px;
+      }
+      #boot .boot-rule::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        left: 0;
+        width: 40%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, #d4a038 35%, #b87e22 70%, transparent);
+        animation: boot-travel 1250ms cubic-bezier(0.45, 0, 0.55, 1) 160ms infinite;
+      }
+      #boot .boot-name {
+        height: 44px;
+        width: auto;
+        opacity: 0;
+        animation: boot-name 700ms cubic-bezier(0.16, 1, 0.3, 1) 320ms forwards;
+      }
+      @keyframes boot-mark {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes boot-name {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes boot-travel {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(350%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-mark,
+        #boot .boot-name {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+        #boot .boot-rule::after {
+          width: 100%;
+          animation: none;
+          opacity: 0.5;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+
+    <div id="boot" role="status" aria-label="Loading Srishti Artlier">
+      <div class="boot-inner">
+        <img class="boot-mark" src="/media/brand/mark.png" alt="" aria-hidden="true" />
+        <div class="boot-rule" aria-hidden="true"></div>
+        <img class="boot-name" src="/media/brand/wordmark.png" alt="" aria-hidden="true" />
+      </div>
+    </div>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
