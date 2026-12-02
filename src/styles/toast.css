@@ -1,0 +1,162 @@
+/* Toasts.
+   Sonner injects `[data-sonner-toaster]{font-family: ui-sans-serif, system-ui…}`, which is
+   more specific than inheritance and was why toasts never used Hanken Grotesk. We render
+   the toaster unstyled and own every rule here, reading the same tokens as the rest of the
+   store. */
+
+.toaster-root {
+  font-family: var(--font-sans) !important;
+}
+
+.app-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px 14px 18px;
+  border: 1px solid var(--color-hairline-light);
+  border-radius: 12px;
+  background: var(--color-landing);
+  color: var(--color-clay-800);
+  font-family: var(--font-sans);
+  box-shadow:
+    0 1px 2px rgb(42 17 19 / 0.04),
+    0 18px 40px -18px rgb(42 17 19 / 0.35);
+  overflow: hidden;
+}
+
+/* A plain toast is a note, not a success: the gold accent rule carries that without
+   an icon well, because sonner renders no icon node when the caller passes none. */
+.app-toast:not([data-type]) {
+  padding-left: 18px;
+}
+
+/* The leading accent. A plain toast is gold; sonner sets data-type on typed toasts. */
+.app-toast::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 3px;
+  background: var(--color-gold-500);
+}
+
+.app-toast[data-type='success']::before {
+  background: var(--color-kumkum-500);
+}
+
+.app-toast[data-type='error']::before {
+  background: var(--color-kumkum-500);
+}
+
+.app-toast[data-type='warning']::before {
+  background: var(--color-saffron-500);
+}
+
+.app-toast[data-type='info']::before {
+  background: var(--color-gold-500);
+}
+
+.app-toast-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-toast-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-clay-800);
+  letter-spacing: -0.005em;
+}
+
+.app-toast-description {
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--color-clay-600);
+}
+
+.app-toast-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-sandal-100);
+  color: var(--color-kumkum-500);
+}
+
+/* A cart toast shows the sculpture itself, so the icon well becomes a small frame. */
+.app-toast[data-type='success'] .app-toast-icon:has(img) {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--color-sandal-100);
+}
+
+.app-toast[data-type='success'] .app-toast-icon {
+  background: color-mix(in srgb, var(--color-kumkum-500) 10%, transparent);
+}
+
+.app-toast[data-type='warning'] .app-toast-icon {
+  background: color-mix(in srgb, var(--color-saffron-500) 18%, transparent);
+  color: var(--color-gold-700);
+}
+
+/* The action sits inline with the copy, as a text button, not a pill inside a pill. */
+.app-toast-action {
+  flex-shrink: 0;
+  align-self: center;
+  margin-left: 4px;
+  padding: 5px 2px;
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-kumkum-500);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-kumkum-500) 35%, transparent);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.app-toast-action:hover {
+  color: var(--color-kumkum-700);
+  text-decoration-color: currentColor;
+}
+
+.app-toast-cancel {
+  flex-shrink: 0;
+  align-self: center;
+  margin-left: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-clay-600);
+  cursor: pointer;
+}
+
+.app-toast-cancel:hover {
+  color: var(--color-clay-800);
+}
+
+/* On a phone the toast spans the gutters instead of shrinking to the text. */
+@media (max-width: 600px) {
+  .toaster-root[data-sonner-toaster] {
+    width: calc(100% - 32px) !important;
+  }
+
+  .app-toast {
+    width: 100%;
+  }
+}
