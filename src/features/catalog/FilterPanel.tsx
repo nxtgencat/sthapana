@@ -1,6 +1,11 @@
 import { PRICE_BANDS } from '@/data/repositories/products'
 import { cn } from '@/lib/cn'
 
+/**
+ * Filters only appear when there is something to filter. A collection of two pieces
+ * offers one price band and an availability check that cannot change the result, so the
+ * panel would be a heading over empty choices.
+ */
 export function FilterPanel({
   state,
   onSet,
@@ -60,15 +65,26 @@ export function FilterPanel({
         </div>
       </Group>
 
-      <Group title="Availability">
-        <CheckRow
-          label="In stock only"
-          checked={state.inStock}
-          onChange={() => onSet('stock', state.inStock ? null : '1')}
-        />
-      </Group>
+      {state.inStock || activeCount > 0 ? (
+        <Group title="Availability">
+          <CheckRow
+            label="In stock only"
+            checked={state.inStock}
+            onChange={() => onSet('stock', state.inStock ? null : '1')}
+          />
+        </Group>
+      ) : null}
     </div>
   )
+}
+
+/**
+ * Filters only appear when there is something to filter. With two or three pieces, one
+ * price band and an availability check cannot change the result, so the panel would be a
+ * heading over choices that do nothing.
+ */
+export function hasUsefulFilters(total: number): boolean {
+  return total >= 4
 }
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {

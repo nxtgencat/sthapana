@@ -10,7 +10,6 @@ import { cn } from '@/lib/cn'
 const links = [
   { label: 'Shop all', to: '/shop' },
   { label: 'Our story', to: '/craft' },
-  { label: 'Contact', to: '/contact' },
   { label: 'Your account', to: '/account' },
 ]
 

@@ -4,7 +4,7 @@ import type { Product } from '@/data/schemas'
 import type { Collection } from '@/data/schemas'
 import { useProducts } from './queries'
 import { useListingState, SORT_OPTIONS } from './useListingState'
-import { FilterPanel } from './FilterPanel'
+import { FilterPanel, hasUsefulFilters } from './FilterPanel'
 import { ProductCard } from './ProductCard'
 import { useQuickAdd } from '@/features/cart/useQuickAdd'
 import { Sheet } from '@/ui/Sheet'
@@ -36,20 +36,35 @@ export function ListingView({ collection }: { collection?: Collection }) {
   const total = data?.total ?? 0
   const pageCount = Math.max(1, Math.ceil(total / PER_PAGE))
   const page = listing.state.page
+  // Nothing to narrow down in a realm of two pieces; do not show a filter column.
+  const filtersUseful = hasUsefulFilters(total) || listing.activeCount > 0
+  // A fixed 4-up grid leaves empty tracks when a realm has two pieces, so the column
+  // count follows what is actually on the page. With the filter column open there is less
+  // width, so the fourth column waits until xl.
+  const columns =
+    shown.length <= 2
+      ? 'grid-cols-2'
+      : shown.length === 3
+        ? 'grid-cols-2 md:grid-cols-3'
+        : filtersUseful
+          ? 'grid-cols-2 md:grid-cols-3 xl:grid-cols-4'
+          : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
 
   return (
     <div>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline-light pb-4">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setSheetOpen(true)}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-hairline-light px-3.5 text-[12.5px] text-clay-600 transition-colors hover:border-clay-800/30 hover:text-clay-800 lg:hidden"
-          >
-            <SlidersHorizontal size={14} strokeWidth={1.8} />
-            Filters{listing.activeCount > 0 ? ` (${listing.activeCount})` : ''}
-          </button>
+          {filtersUseful ? (
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-hairline-light px-3.5 text-[12.5px] text-clay-600 transition-colors hover:border-clay-800/30 hover:text-clay-800 lg:hidden"
+            >
+              <SlidersHorizontal size={14} strokeWidth={1.8} />
+              Filters{listing.activeCount > 0 ? ` (${listing.activeCount})` : ''}
+            </button>
+          ) : null}
           <p className="text-[12.5px] text-clay-600" aria-live="polite">
             {isLoading ? 'Loading…' : `${total} ${total === 1 ? 'sculpture' : 'sculptures'}`}
           </p>
@@ -80,17 +95,24 @@ export function ListingView({ collection }: { collection?: Collection }) {
         </div>
       ) : null}
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[200px_1fr] lg:gap-10">
-        <aside className="hidden lg:block" aria-label="Filters">
-          <div className="sticky top-28">
-            <FilterPanel
-              state={listing.state}
-              onSet={listing.setParam}
-              onClear={listing.clearAll}
-              activeCount={listing.activeCount}
-            />
-          </div>
-        </aside>
+      <div
+        className={cn(
+          'mt-6 grid gap-8',
+          filtersUseful ? 'lg:grid-cols-[200px_1fr] lg:gap-10' : 'grid-cols-1',
+        )}
+      >
+        {filtersUseful ? (
+          <aside className="hidden lg:block" aria-label="Filters">
+            <div className="sticky top-28">
+              <FilterPanel
+                state={listing.state}
+                onSet={listing.setParam}
+                onClear={listing.clearAll}
+                activeCount={listing.activeCount}
+              />
+            </div>
+          </aside>
+        ) : null}
 
         <div>
           {isError ? (
@@ -110,7 +132,7 @@ export function ListingView({ collection }: { collection?: Collection }) {
             />
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
+              <div className={cn('grid gap-4 md:gap-5', columns)}>
                 {shown.map((product: Product) => (
                   <ProductCard key={product.id} product={product} onQuickAdd={quickAdd} />
                 ))}
@@ -162,19 +184,21 @@ export function ListingView({ collection }: { collection?: Collection }) {
         </div>
       </div>
 
-      <Sheet open={sheetOpen} onOpenChange={setSheetOpen} title="Filters" side="bottom" tone="light">
-        <FilterPanel
-          state={listing.state}
-          onSet={listing.setParam}
-          onClear={listing.clearAll}
-          activeCount={listing.activeCount}
-        />
-        <div className="sticky bottom-0 -mx-6 mt-6 border-t border-hairline-light bg-white px-6 pb-2 pt-4">
-          <Button variant="light" block onClick={() => setSheetOpen(false)}>
-            Show {total} {total === 1 ? 'sculpture' : 'sculptures'}
-          </Button>
-        </div>
-      </Sheet>
+      {filtersUseful ? (
+        <Sheet open={sheetOpen} onOpenChange={setSheetOpen} title="Filters" side="bottom" tone="light">
+          <FilterPanel
+            state={listing.state}
+            onSet={listing.setParam}
+            onClear={listing.clearAll}
+            activeCount={listing.activeCount}
+          />
+          <div className="sticky bottom-0 -mx-6 mt-6 border-t border-hairline-light bg-white px-6 pb-2 pt-4">
+            <Button variant="light" block onClick={() => setSheetOpen(false)}>
+              Show {total} {total === 1 ? 'sculpture' : 'sculptures'}
+            </Button>
+          </div>
+        </Sheet>
+      ) : null}
     </div>
   )
 }

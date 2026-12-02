@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Providers } from './providers'
+import { BootScreen } from './BootScreen'
 import { Shell } from './layouts/Shell'
 import { CheckoutLayout } from './layouts/CheckoutLayout'
 import { AccountLayout } from './layouts/AccountLayout'
@@ -34,6 +35,7 @@ export function AppRouter() {
   return (
     <BrowserRouter>
       <Providers>
+        <BootScreen />
         <ErrorBoundary>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
