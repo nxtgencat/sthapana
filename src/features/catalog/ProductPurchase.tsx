@@ -47,8 +47,8 @@ export function ProductPurchase({ product }: { product: Product }) {
         <span className="truncate text-clay-800">{product.name}</span>
       </nav>
 
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
           {product.devaName ? (
             <p lang="hi" className="font-deva text-[13px] text-gold-700">{product.devaName}</p>
           ) : null}
