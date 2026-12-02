@@ -67,10 +67,15 @@ cover photography in a gold ring, three mini thumbnails under the disc, and an
 - Body **Hanken Grotesk Variable** 400/500/600.
 - Numerals in the sans face with `.num` tabular figures: Marcellus renders `0` as an oval.
 
-## No sizes, no finishes, no 3D
+## No variants, no specs plaque, no 3D
 Each piece has exactly one size (S/M/L), one price and one finish. There is no variant
-selector, no 3D viewer, and no three.js in the bundle. `three`, `@react-three/fiber`,
-`@react-three/drei` and `@types/three` were removed from `package.json`.
+selector, no spec plaque, no engraving field, no gift wrap, and no three.js in the bundle.
+
+The product page is: photograph, name, price, stock, quantity and Add to cart, delivery check,
+three accordions (material, care, shipping/returns), and the story. Nothing else.
+
+All product imagery is the real photograph in `public/media/products/<slug>.jpg`, used in the
+hero, cards and product page. There is no cutout/photo toggle and no procedural stand-in.
 
 ## Commerce patterns
 - **Filters**: size chips, price radios, availability checkboxes. No switches (they overflowed

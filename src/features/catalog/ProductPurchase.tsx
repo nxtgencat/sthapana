@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { Heart, Info, ShoppingBag, ChevronRight, PackageCheck, Truck } from 'lucide-react'
+import { Heart, ShoppingBag, ChevronRight, PackageCheck, Truck } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Product } from '@/data/schemas'
 import { brand } from '@/data/brand'
-import { formatMoney, formatWeight, deliveryWindow } from '@/lib/money'
+import { formatMoney, deliveryWindow } from '@/lib/money'
 import { tierLabels, categoryLabels } from '@/data/repositories/products'
 import { cartStore } from '@/state/cart'
 import { useUi } from '@/state/ui'
@@ -19,8 +19,6 @@ import { cn } from '@/lib/cn'
 
 export function ProductPurchase({ product }: { product: Product }) {
   const [qty, setQty] = useState(1)
-  const [engraving, setEngraving] = useState('')
-  const [giftWrap, setGiftWrap] = useState(false)
   const [pin, setPin] = useState('')
   const setCartOpen = useUi((s) => s.setCartOpen)
   const wishlist = useWishlist()
@@ -35,8 +33,6 @@ export function ProductPurchase({ product }: { product: Product }) {
     cartStore.add({
       productId: product.id,
       qty,
-      engraving: engraving.trim() ? engraving.trim() : undefined,
-      giftWrap,
       productName: product.name,
       productSlug: product.slug,
       tier: tierLabels[product.tier],
@@ -45,11 +41,9 @@ export function ProductPurchase({ product }: { product: Product }) {
     })
     setCartOpen(true)
     toast(`${product.name} added`, {
-      description: `${tierLabels[product.tier]} · ${formatMoney(product.pricePaise)}${engraving.trim() ? ' · engraved' : ''}`,
+      description: `${tierLabels[product.tier]} · ${formatMoney(product.pricePaise)}`,
     })
   }
-
-  const engravingLeft = brand.engraving.maxChars - engraving.length
 
   return (
     <div>
@@ -68,7 +62,7 @@ export function ProductPurchase({ product }: { product: Product }) {
           {product.devaName ? (
             <p lang="hi" className="font-deva text-[13px] text-gold-700">{product.devaName}</p>
           ) : null}
-          <h1 className="mt-1 font-display text-[clamp(28px,3.4vw,40px)] leading-[1.08] text-clay-800">
+          <h1 className="mt-1 font-display text-[clamp(26px,3.2vw,38px)] leading-[1.1] text-clay-800">
             {product.name}
           </h1>
           {product.subtitle ? (
@@ -113,63 +107,14 @@ export function ProductPurchase({ product }: { product: Product }) {
 
       <div className="my-6 h-px bg-hairline-light" />
 
-      {/* The spec plaque: the single size, dimensions and weight. */}
-      <dl className="grid grid-cols-2 gap-x-6">
-        {[
-          { label: 'Size', value: `${tierLabels[product.tier]} (${product.tier})` },
-          { label: 'Dimensions', value: product.dimensions },
-          { label: 'Weight', value: formatWeight(product.weightGrams) },
-          { label: 'SKU', value: product.sku },
-        ].map((row) => (
-          <div key={row.label} className="flex items-baseline justify-between gap-3 border-b border-hairline-light py-2.5">
-            <dt className="text-[12px] text-clay-600">{row.label}</dt>
-            <dd className="num text-right font-display text-[13.5px] text-clay-800">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      {product.engravable ? (
-        <div className="mt-5 rounded-[10px] border border-hairline-light bg-sandal-100/60 p-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor="engraving" className="text-[12.5px] font-medium text-clay-800">
-              Engraving <span className="font-normal text-clay-600">optional</span>
-            </label>
-            <span className="num text-[12px] text-clay-600">{engravingLeft} left</span>
-          </div>
-          <Input
-            id="engraving"
-            tone="light"
-            value={engraving}
-            onChange={(e) => setEngraving(e.target.value.slice(0, brand.engraving.maxChars))}
-            maxLength={brand.engraving.maxChars}
-            placeholder="A name or a short line"
-            className="mt-2.5 h-10 text-[14px]"
-            aria-describedby="engraving-note"
-          />
-          <p id="engraving-note" className="mt-2 flex items-start gap-1.5 text-[12px] leading-snug text-clay-600">
-            <Info size={12} strokeWidth={1.7} className="mt-0.5 shrink-0" />
-            Cut as written. Engraved pieces cannot be returned unless damaged.
-          </p>
-        </div>
-      ) : null}
-
-      <label className="mt-5 flex cursor-pointer items-start gap-3">
-        <input
-          type="checkbox"
-          checked={giftWrap}
-          onChange={(e) => setGiftWrap(e.target.checked)}
-          className="mt-0.5 accent-kumkum-500"
+      <div className="flex flex-wrap items-center gap-3">
+        <QuantityStepper
+          tone="light"
+          value={qty}
+          onChange={setQty}
+          max={Math.max(1, stock)}
+          label={`quantity of ${product.name}`}
         />
-        <span className="text-[13px] text-clay-800">
-          Gift wrap this piece
-          <span className="block text-[12px] text-clay-600">
-            Sandal paper, gold thread and a card, {formatMoney(brand.giftWrapFeePaise)}
-          </span>
-        </span>
-      </label>
-
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <QuantityStepper tone="light" value={qty} onChange={setQty} max={Math.max(1, stock)} label={`quantity of ${product.name}`} />
         {stock === 0 ? (
           <Button
             variant="light-outline"
@@ -236,17 +181,13 @@ export function ProductPurchase({ product }: { product: Product }) {
         </p>
       </div>
 
-      <Accordion type="multiple" className="mt-7 border-t border-hairline-light">
+      <Accordion type="multiple" className="mt-6 border-t border-hairline-light">
         <AccordionItem tone="light" value="material" trigger="Material and finish">
           <p>{product.materialNotes}</p>
         </AccordionItem>
-        <AccordionItem tone="light" value="dimensions" trigger="Dimensions and weight">
-          <p>
-            {product.dimensions}. Shipped weight {formatWeight(product.weightGrams + 680)} including the
-            fitted insert and outer carton.
-          </p>
+        <AccordionItem tone="light" value="care" trigger="Care">
+          <p>{product.careNotes}</p>
         </AccordionItem>
-        <AccordionItem tone="light" value="care" trigger="Care">{product.careNotes}</AccordionItem>
         <AccordionItem tone="light" value="shipping" trigger="Shipping and packaging">
           <p>
             {brand.shipping.note} Dispatched in {brand.shipping.dispatchDays}–3 business days. Standard
@@ -258,7 +199,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         </AccordionItem>
       </Accordion>
 
-      <div className="mt-7 border-t border-hairline-light pt-5">
+      <div className="mt-6 border-t border-hairline-light pt-5">
         <h2 className="font-display text-[17px] text-clay-800">About this piece</h2>
         <p className="mt-2 max-w-[58ch] text-[13.5px] leading-[1.75] text-clay-600">{product.story}</p>
       </div>

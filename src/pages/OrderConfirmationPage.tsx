@@ -97,10 +97,6 @@ export default function OrderConfirmationPage() {
                     <p className="text-[12px] text-clay-600">
                       Size {item.tier} · ×{item.qty}
                     </p>
-                    {item.engraving ? (
-                      <p className="mt-0.5 text-[11px] text-gold-700">Engraved: “{item.engraving}”</p>
-                    ) : null}
-                    {item.giftWrap ? <p className="text-[11px] text-clay-600">Gift wrapped</p> : null}
                   </div>
                   <p className="num shrink-0 text-[13px] text-clay-800">{formatMoney(item.lineTotalPaise)}</p>
                 </li>

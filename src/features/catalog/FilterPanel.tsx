@@ -93,11 +93,6 @@ export function FilterPanel({
             checked={state.inStock}
             onChange={() => onSet('stock', state.inStock ? null : '1')}
           />
-          <CheckRow
-            label="Engravable"
-            checked={state.engravable}
-            onChange={() => onSet('engraving', state.engravable ? null : '1')}
-          />
         </div>
       </Group>
     </div>

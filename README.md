@@ -50,7 +50,7 @@ Real photography in `public/media/products/<slug>.jpg` and `<slug>-cutout.png`.
 
 - Free standard delivery over ₹2,000; express ₹249; COD ₹75 up to ₹10,000.
 - Coupons `SRISHTI10`, `MANDIR200`, `FESTIVE15`.
-- Checkout is a six-step single page: contact, address, delivery, gift, payment, review.
+- Checkout is four steps: contact, address and delivery, delivery method, payment with a final review read-back.
 - Payments are a stub; Cashfree replaces `src/data/repositories/payments.ts`.
 - Orders persist to `localStorage` under `srishti-demo-db`, idempotent on a client key.
 

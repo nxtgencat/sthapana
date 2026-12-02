@@ -19,7 +19,7 @@ export default function AccountHelpPage() {
           <p className="mt-1 text-[12.5px] leading-relaxed text-clay-600">Dispatch windows and packing.</p>
         </Link>
         <Link to="/faq" className="rounded-[10px] border border-hairline-light bg-white p-4 transition-colors hover:bg-sandal-100">
-          <p className="text-[13px] text-clay-800">Finishes and engraving</p>
+          <p className="text-[13px] text-clay-800">Materials and care</p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-clay-600">What the four finishes read like in person.</p>
         </Link>
         <Link to="/contact" className="rounded-[10px] border border-hairline-light bg-white p-4 transition-colors hover:bg-sandal-100">

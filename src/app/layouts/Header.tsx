@@ -12,9 +12,7 @@ import { MegaPanel } from './MegaPanel'
 const nav = [
   { label: 'Shop', to: '/shop' },
   { label: 'Collections', to: '/shop', mega: true },
-  { label: 'Gifting', to: '/gifting' },
   { label: 'Craft', to: '/craft' },
-  { label: 'Festivals', to: '/festivals' },
 ]
 
 export function Header(_props: { solid?: boolean } = {}) {

@@ -1,6 +1,7 @@
-import type { Address, Order } from '@/data/schemas'
+import type { Address } from '@/data/schemas'
 import { brand } from '@/data/brand'
 import { formatMoney } from '@/lib/money'
+
 import { Field, Input } from '@/ui/Field'
 import { Button } from '@/ui/Button'
 import type { AddressForm, ContactForm } from './forms'
@@ -202,65 +203,6 @@ export function DeliveryChoice({
           </label>
         ))}
       </div>
-      <Button variant="light" size="sm" className="mt-4" onClick={onContinue}>
-        Continue
-      </Button>
-    </>
-  )
-}
-
-export function GiftFields({
-  gift,
-  onChange,
-  onContinue,
-}: {
-  gift: Order['gift']
-  onChange: (gift: Order['gift']) => void
-  onContinue: () => void
-}) {
-  return (
-    <>
-      <label className="flex cursor-pointer items-start gap-3">
-        <input
-          type="checkbox"
-          checked={gift.wrap}
-          onChange={(e) => onChange({ ...gift, wrap: e.target.checked })}
-          className="mt-0.5 accent-ink-900"
-        />
-        <span className="text-[13px] text-clay-800">
-          Gift wrap the order
-          <span className="block text-[12px] text-clay-600">
-            Sandal paper, gold thread, card, {formatMoney(brand.giftWrapFeePaise)}
-          </span>
-        </span>
-      </label>
-      <label className="mt-3 flex cursor-pointer items-start gap-3">
-        <input
-          type="checkbox"
-          checked={gift.hidePrices}
-          onChange={(e) => onChange({ ...gift, hidePrices: e.target.checked })}
-          className="mt-0.5 accent-ink-900"
-        />
-        <span className="text-[13px] text-clay-800">Hide prices on the enclosed invoice</span>
-      </label>
-      <Field
-        label="Message on the card"
-        optional
-        tone="light"
-        className="mt-4"
-        hint={`${180 - (gift.message?.length ?? 0)} characters left`}
-      >
-        {({ id, describedBy }) => (
-          <textarea
-            id={id}
-            aria-describedby={describedBy}
-            value={gift.message}
-            onChange={(e) => onChange({ ...gift, message: e.target.value.slice(0, 180) })}
-            rows={3}
-            className="w-full resize-y rounded-[10px] border border-hairline-light bg-white px-3.5 py-2.5 text-[16px] text-clay-800 outline-none focus:border-clay-800/40"
-          />
-        )}
-      </Field>
       <Button variant="light" size="sm" className="mt-4" onClick={onContinue}>
         Continue
       </Button>

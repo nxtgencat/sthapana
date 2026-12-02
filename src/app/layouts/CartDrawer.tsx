@@ -101,10 +101,6 @@ export function CartDrawer() {
                         <p className="mt-0.5 text-[12px] text-clay-600">
                           {product ? tierLabels[product.tier] : line.tier}
                         </p>
-                        {line.engraving ? (
-                          <p className="mt-1 text-[11px] text-gold-700">Engraved: “{line.engraving}”</p>
-                        ) : null}
-                        {line.giftWrap ? <p className="mt-0.5 text-[11px] text-clay-600">Gift wrapped</p> : null}
                       </div>
                       <button
                         type="button"

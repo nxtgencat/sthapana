@@ -62,10 +62,6 @@ export function CartLineRow({
               {product ? tierLabels[product.tier] : line.tier}
               {product ? ` · ${product.dimensions}` : ''}
             </p>
-            {line.engraving ? (
-              <p className="mt-1 text-[12px] text-gold-700">Engraved: “{line.engraving}”</p>
-            ) : null}
-            {line.giftWrap ? <p className="mt-0.5 text-[12px] text-clay-600">Gift wrapped</p> : null}
             {!product ? (
               <p className="mt-1 text-[12px] text-kumkum-500">
                 This piece is no longer available. Remove it to continue.

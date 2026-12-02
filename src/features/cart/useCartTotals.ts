@@ -8,7 +8,7 @@ import {
   applyCoupon,
   cartSubtotalPaise,
   cartUnits,
-  giftWrapTotalPaise,
+
   gstFromInclusivePaise,
   validateCoupon,
   type PricingCoupon,
@@ -34,12 +34,12 @@ export function useCartTotals() {
     productId: l.productId,
     qty: l.qty,
     engraving: l.engraving,
-    giftWrap: l.giftWrap,
+
   }))
 
   const subtotal = cartSubtotalPaise(lines, products)
   const units = cartUnits(lines, products)
-  const wrapTotal = giftWrapTotalPaise(lines, products, brand.giftWrapFeePaise)
+
 
   const coupon = couponQuery.data ?? null
   const pricingCoupon: PricingCoupon | null = coupon
@@ -69,7 +69,7 @@ export function useCartTotals() {
     discountPaise: discount,
     couponCheck,
     coupon,
-    giftWrapPaise: wrapTotal,
+    giftWrapPaise: 0,
     gstIncludedPaise: gst,
     freeShippingRemainingPaise: Math.max(0, brand.shipping.freeThresholdPaise - afterDiscount),
   }

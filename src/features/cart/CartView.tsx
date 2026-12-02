@@ -93,9 +93,7 @@ export function CartView() {
                 value={<span className="text-kumkum-500">−{formatMoney(totals.discountPaise)}</span>}
               />
             ) : null}
-            {totals.giftWrapPaise > 0 ? (
-              <SummaryRow label="Gift wrap" value={formatMoney(totals.giftWrapPaise)} />
-            ) : null}
+
             <SummaryRow
               label="Delivery"
               value={totals.freeShippingRemainingPaise === 0 ? 'Free' : 'At checkout'}
@@ -107,7 +105,7 @@ export function CartView() {
             <div className="flex items-baseline justify-between">
               <span className="font-display text-[16px] text-clay-800">Total</span>
               <span className="num font-display text-[26px] leading-none text-clay-800">
-                {formatMoney(totals.subtotalPaise - totals.discountPaise + totals.giftWrapPaise)}
+                {formatMoney(totals.subtotalPaise - totals.discountPaise)}
               </span>
             </div>
             <p className="mt-1.5 text-[12px] text-clay-600">

@@ -43,7 +43,6 @@ export const brand = {
     responseLine: 'Typically replies in minutes.',
   },
   engraving: { maxChars: 24, feePaise: 0 },
-  giftWrapFeePaise: 15_000,
   socials: [{ label: 'Instagram', href: 'https://www.instagram.com/srishtiartlier/' }],
   announcement: {
     text: 'Free standard delivery on orders ₹2,000+. Insured pan-India shipping.',

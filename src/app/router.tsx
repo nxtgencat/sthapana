@@ -11,9 +11,7 @@ const HomePage = lazy(() => import('@/pages/HomePage'))
 const ShopPage = lazy(() => import('@/pages/ShopPage'))
 const CollectionPage = lazy(() => import('@/pages/CollectionPage'))
 const ProductPage = lazy(() => import('@/pages/ProductPage'))
-const GiftingPage = lazy(() => import('@/pages/GiftingPage'))
 const CraftPage = lazy(() => import('@/pages/CraftPage'))
-const FestivalsPage = lazy(() => import('@/pages/FestivalsPage'))
 const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const CartPage = lazy(() => import('@/pages/CartPage'))
 const CheckoutPage = lazy(() => import('@/pages/CheckoutPage'))
@@ -43,9 +41,7 @@ export function AppRouter() {
                 <Route path="shop" element={<ShopPage />} />
                 <Route path="collections/:slug" element={<CollectionPage />} />
                 <Route path="product/:slug" element={<ProductPage />} />
-                <Route path="gifting" element={<GiftingPage />} />
                 <Route path="craft" element={<CraftPage />} />
-                <Route path="festivals" element={<FestivalsPage />} />
                 <Route path="search" element={<SearchPage />} />
                 <Route path="cart" element={<CartPage />} />
                 <Route path="login" element={<LoginPage />} />

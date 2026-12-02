@@ -60,7 +60,6 @@ export default function AccountOrderDetailPage() {
                     <p className="text-[12px] text-clay-600">
                       Size {item.tier} · ×{item.qty}
                     </p>
-                    {item.engraving ? <p className="text-[12px] text-gold-700">“{item.engraving}”</p> : null}
                     {item.giftWrap ? <p className="text-[11px] text-clay-600">Gift wrapped</p> : null}
                   </div>
                   <p className="num shrink-0 text-[12.5px] text-clay-800">{formatMoney(item.lineTotalPaise)}</p>

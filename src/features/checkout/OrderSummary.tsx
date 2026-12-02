@@ -65,7 +65,6 @@ export function OrderSummary({
                   <p className="text-[12px] text-clay-600">
                     {product ? tierLabels[product.tier] : line.tier} · ×{line.qty}
                   </p>
-                  {line.engraving ? <p className="text-[11px] text-gold-700">“{line.engraving}”</p> : null}
                 </div>
                 <p className="num shrink-0 text-[12.5px] text-clay-800">{formatMoney(unit * line.qty)}</p>
               </li>
@@ -84,12 +83,7 @@ export function OrderSummary({
               <dd className="num text-kumkum-500">−{formatMoney(totals.discountPaise)}</dd>
             </div>
           ) : null}
-          {totals.giftWrapPaise > 0 ? (
-            <div className="flex justify-between">
-              <dt className="text-clay-600">Gift wrap</dt>
-              <dd className="num text-clay-800">{formatMoney(totals.giftWrapPaise)}</dd>
-            </div>
-          ) : null}
+
           <div className="flex justify-between">
             <dt className="text-clay-600">{draft.delivery === 'express' ? 'Express delivery' : 'Delivery'}</dt>
             <dd className="num text-clay-800">

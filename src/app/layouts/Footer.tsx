@@ -18,8 +18,6 @@ const columns = [
     title: 'Explore',
     links: [
       { label: 'Our story', to: '/craft' },
-      { label: 'Gifting', to: '/gifting' },
-      { label: 'Festivals', to: '/festivals' },
       { label: 'Care guide', to: '/care' },
       { label: 'Contact', to: '/contact' },
     ],

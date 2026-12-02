@@ -8,9 +8,7 @@ import { cn } from '@/lib/cn'
 
 const links = [
   { label: 'Shop all', to: '/shop' },
-  { label: 'Gifting', to: '/gifting' },
   { label: 'Craft', to: '/craft' },
-  { label: 'Festivals', to: '/festivals' },
   { label: 'Your account', to: '/account' },
   { label: 'Help', to: '/help' },
 ]

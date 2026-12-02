@@ -1,57 +1,87 @@
 import { brand } from '@/data/brand'
 import { formatMoney } from '@/lib/money'
-import { useCheckout } from '@/state/checkout'
+import type { PaymentMethod } from '@/data/repositories/payments'
 import { Input } from '@/ui/Field'
 import { cn } from '@/lib/cn'
+import { validateUpi } from './validate'
 
 const banks = ['HDFC Bank', 'ICICI Bank', 'State Bank of India', 'Axis Bank', 'Kotak Mahindra']
 
-export function PaymentMethods({ pincodeCod }: { pincodeCod: boolean }) {
-  const draft = useCheckout()
-  const setDraft = useCheckout((s) => s.set)
+export function PaymentMethods({
+  pincodeCod,
+  payment,
+  setPayment,
+  upiVpa,
+  onUpiChange,
+  cardNumber,
+  onCardChange,
+  cardExpiry,
+  onExpiryChange,
+  cardCvc,
+  onCvcChange,
+  bank,
+  onBankChange,
+}: {
+  pincodeCod: boolean
+  payment: PaymentMethod
+  setPayment: (m: PaymentMethod) => void
+  upiVpa: string
+  onUpiChange: (v: string) => void
+  cardNumber: string
+  onCardChange: (v: string) => void
+  cardExpiry: string
+  onExpiryChange: (v: string) => void
+  cardCvc: string
+  onCvcChange: (v: string) => void
+  bank: string
+  onBankChange: (v: string) => void
+}) {
+  const upiInvalid = upiVpa.length > 0 && !validateUpi(upiVpa)
 
-  const methods = [
-    { id: 'upi' as const, label: 'UPI', line: 'Pay by any UPI app' },
-    { id: 'card' as const, label: 'Card', line: 'Visa, Mastercard, RuPay' },
-    { id: 'netbanking' as const, label: 'Netbanking', line: 'All major banks' },
-    { id: 'cod' as const, label: 'Cash on delivery', line: `${formatMoney(brand.shipping.codFeePaise)} fee · up to ${formatMoney(brand.shipping.codLimitPaise)}` },
+  const methods: { id: PaymentMethod; label: string; line: string; disabled?: boolean }[] = [
+    { id: 'upi', label: 'UPI', line: 'Pay by any UPI app' },
+    { id: 'card', label: 'Card', line: 'Visa, Mastercard, RuPay' },
+    { id: 'netbanking', label: 'Netbanking', line: 'All major banks' },
+    {
+      id: 'cod',
+      label: 'Cash on delivery',
+      line: `${formatMoney(brand.shipping.codFeePaise)} fee · up to ${formatMoney(brand.shipping.codLimitPaise)}`,
+      disabled: !pincodeCod,
+    },
   ]
 
   return (
     <div>
       <div className="grid gap-1.5 sm:grid-cols-2">
-        {methods.map((method) => {
-          const disabled = method.id === 'cod' && !pincodeCod
-          return (
-            <label
-              key={method.id}
-              className={cn(
-                'flex items-start gap-2.5 rounded-[8px] border p-3 transition-colors',
-                draft.payment === method.id ? 'border-clay-800/40 bg-white' : 'border-hairline-light',
-                disabled ? 'cursor-not-allowed opacity-45' : 'cursor-pointer',
-              )}
-            >
-              <input
-                type="radio"
-                name="payment"
-                checked={draft.payment === method.id}
-                disabled={disabled}
-                onChange={() => setDraft({ payment: method.id })}
-                className="mt-0.5 accent-ink-900"
-              />
-              <span className="text-[12.5px] leading-snug text-clay-800">
-                {method.label}
-                <span className="block text-[11px] text-clay-600">
-                  {disabled ? 'Not available at this pincode' : method.line}
-                </span>
+        {methods.map((method) => (
+          <label
+            key={method.id}
+            className={cn(
+              'flex cursor-pointer items-start gap-2.5 rounded-[8px] border p-3 transition-colors',
+              payment === method.id ? 'border-kumkum-500/50 bg-sandal-50' : 'border-hairline-light',
+              method.disabled && 'cursor-not-allowed opacity-45',
+            )}
+          >
+            <input
+              type="radio"
+              name="payment"
+              checked={payment === method.id}
+              disabled={method.disabled}
+              onChange={() => setPayment(method.id)}
+              className="mt-0.5 accent-kumkum-500"
+            />
+            <span className="text-[12.5px] leading-snug text-clay-800">
+              {method.label}
+              <span className="block text-[11.5px] text-clay-600">
+                {method.disabled ? 'Not available at this pincode' : method.line}
               </span>
-            </label>
-          )
-        })}
+            </span>
+          </label>
+        ))}
       </div>
 
       <div className="mt-4">
-        {draft.payment === 'upi' ? (
+        {payment === 'upi' ? (
           <div>
             <label htmlFor="upi" className="text-[12px] font-medium text-clay-800">
               UPI ID
@@ -59,18 +89,24 @@ export function PaymentMethods({ pincodeCod }: { pincodeCod: boolean }) {
             <Input
               id="upi"
               tone="light"
-              value={draft.upiVpa}
-              onChange={(e) => setDraft({ upiVpa: e.target.value })}
+              value={upiVpa}
+              onChange={(e) => onUpiChange(e.target.value)}
               placeholder="name@bank"
               className="mt-1.5 h-10 text-[14px]"
               aria-describedby="upi-note"
+              aria-invalid={upiInvalid || undefined}
               autoComplete="off"
             />
-            <p id="upi-note" className="mt-1.5 text-[11px] text-clay-600">
-              Demo: <span className="font-mono">demo@okhdfc</span> succeeds; a VPA containing “fail” declines.
+            <p
+              id="upi-note"
+              className={cn('mt-1.5 text-[11.5px]', upiInvalid ? 'text-kumkum-500' : 'text-clay-600')}
+            >
+              {upiInvalid
+                ? 'Enter a UPI ID in the form name@bank.'
+                : 'Demo: demo@okhdfc succeeds. A VPA containing “fail” declines.'}
             </p>
           </div>
-        ) : draft.payment === 'card' ? (
+        ) : payment === 'card' ? (
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="cardNumber" className="text-[12px] font-medium text-clay-800">
@@ -79,15 +115,15 @@ export function PaymentMethods({ pincodeCod }: { pincodeCod: boolean }) {
               <Input
                 id="cardNumber"
                 tone="light"
-                value={draft.cardNumber}
+                value={cardNumber}
                 onChange={(e) =>
-                  setDraft({
-                    cardNumber: e.target.value
+                  onCardChange(
+                    e.target.value
                       .replace(/\D/g, '')
                       .slice(0, 16)
                       .replace(/(.{4})/g, '$1 ')
                       .trim(),
-                  })
+                  )
                 }
                 placeholder="4111 1111 1111 1111"
                 inputMode="numeric"
@@ -102,8 +138,8 @@ export function PaymentMethods({ pincodeCod }: { pincodeCod: boolean }) {
               <Input
                 id="cardExpiry"
                 tone="light"
-                value={draft.cardExpiry}
-                onChange={(e) => setDraft({ cardExpiry: e.target.value.slice(0, 5) })}
+                value={cardExpiry}
+                onChange={(e) => onExpiryChange(e.target.value.slice(0, 5))}
                 placeholder="MM/YY"
                 inputMode="numeric"
                 className="mt-1.5 h-10 text-[14px]"
@@ -117,38 +153,38 @@ export function PaymentMethods({ pincodeCod }: { pincodeCod: boolean }) {
               <Input
                 id="cardCvc"
                 tone="light"
-                value={draft.cardCvc}
-                onChange={(e) => setDraft({ cardCvc: e.target.value.replace(/\D/g, '').slice(0, 4) })}
+                value={cardCvc}
+                onChange={(e) => onCvcChange(e.target.value.replace(/\D/g, '').slice(0, 4))}
                 placeholder="123"
                 inputMode="numeric"
                 className="mt-1.5 h-10 text-[14px]"
                 autoComplete="cc-csc"
               />
             </div>
-            <p className="text-[11px] text-clay-600 sm:col-span-2">
-              Demo card <span className="font-mono">4111 1111 1111 1111</span> succeeds. A card ending 0002 declines.
+            <p className="text-[11.5px] text-clay-600 sm:col-span-2">
+              Demo card 4111 1111 1111 1111 succeeds. A card ending 0002 declines.
             </p>
           </div>
-        ) : draft.payment === 'netbanking' ? (
+        ) : payment === 'netbanking' ? (
           <div>
             <label htmlFor="bank" className="text-[12px] font-medium text-clay-800">
               Bank
             </label>
             <select
               id="bank"
-              value={draft.bank}
-              onChange={(e) => setDraft({ bank: e.target.value })}
-              className="mt-1.5 h-10 w-full rounded-[8px] border border-hairline-light bg-white px-3 text-[14px] text-clay-800 outline-none focus:border-clay-800/40"
+              value={bank}
+              onChange={(e) => onBankChange(e.target.value)}
+              className="mt-1.5 h-10 w-full rounded-[10px] border border-hairline-light bg-white px-3 text-[14px] text-clay-800 outline-none focus:border-kumkum-500/60"
             >
-              {banks.map((bank) => (
-                <option key={bank}>{bank}</option>
+              {banks.map((b) => (
+                <option key={b}>{b}</option>
               ))}
             </select>
           </div>
         ) : (
-          <p className="rounded-[8px] border border-hairline-light bg-sandal-100/60 p-3 text-[12.5px] leading-relaxed text-clay-600">
-            Pay {formatMoney(brand.shipping.codFeePaise)} in cash when the order arrives. Keep the outer carton
-            until you have checked the piece.
+          <p className="rounded-[8px] border border-hairline-light bg-sandal-50 p-3 text-[12px] leading-relaxed text-clay-600">
+            Pay {formatMoney(brand.shipping.codFeePaise)} in cash when the order arrives. Keep the outer
+            carton until you have checked the piece.
           </p>
         )}
       </div>
