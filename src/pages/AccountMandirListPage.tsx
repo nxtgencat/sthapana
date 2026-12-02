@@ -56,7 +56,7 @@ export default function AccountMandirListPage() {
               onClick={() => {
                 void Promise.all(ids.map((id) => toggle(id)))
               }}
-              className="mt-6 text-[11.5px] text-bone-muted/80 underline decoration-hairline-dark underline-offset-4 hover:text-bone"
+              className="mt-6 text-[12px] text-bone-muted/80 underline decoration-hairline-dark underline-offset-4 hover:text-bone"
             >
               Clear the list
             </button>

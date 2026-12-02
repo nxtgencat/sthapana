@@ -41,10 +41,11 @@ public/media/ brand, products, posters, texture
 
 ## Catalogue
 
-Twelve pieces across four realms, with the reference's real prices (₹350–₹3,000), real
-descriptions and one size bucket each (S/M/L). No colour or size variants, by design.
+Twelve pieces across four realms, with the reference's real prices (₹350–₹3,000) and real
+descriptions. There are no variants of any kind: no size, no colour, no finish selection.
 
-Real photography in `public/media/products/<slug>.jpg` and `<slug>-cutout.png`.
+Real photography in `public/media/products/<slug>.jpg`. It is the only product image: the
+cutout PNGs and the procedural stand-in component were deleted.
 
 ## Commerce
 
@@ -52,20 +53,20 @@ Real photography in `public/media/products/<slug>.jpg` and `<slug>-cutout.png`.
 - Coupons `SRISHTI10`, `MANDIR200`, `FESTIVE15`.
 - Checkout is four steps: contact, address and delivery, delivery method, payment with a final review read-back.
 - Payments are a stub; Cashfree replaces `src/data/repositories/payments.ts`.
-- Orders persist to `localStorage` under `srishti-demo-db`, idempotent on a client key.
+- Orders persist to `localStorage` under `srishti-db`, idempotent on a client key.
 
 ## Checks
 
-- `pnpm test` — pricing (coupon caps, minimums, COD, engraving, price drift), cart edges,
-  `placeOrder` idempotency and shipping/COD guards. 46 tests.
+- `pnpm test` — pricing (coupon caps, minimums, COD, price drift), cart edges, `placeOrder`
+  idempotency and shipping/COD guards. 40 tests.
 - `pnpm lint` — oxlint plus `scripts/check-boundaries.mjs`, which fails if UI imports a fixture.
 - `pnpm contrast` — every text pairing asserted against WCAG AA.
-- `pnpm dlx impeccable detect http://localhost:5273` — two remaining findings, both intentional
-  (the italic accent in the hero headline, and the 11.5 px announcement line).
+- `pnpm dlx impeccable detect http://localhost:5273` — one remaining finding, intentional: the
+  gold italic accent in the hero headline, which is the reference's own move.
 
 ## Known limits
 
 - Payments are a demo stub.
-- Festival dates are placeholders and follow a lunar calendar; verify before launch.
-- GSTIN and trade licence strings are placeholders.
-- WhatsApp number is a placeholder (`910000000000`).
+- WhatsApp number is a placeholder (`910000000000`) in `src/data/brand.ts`.
+- GSTIN and trade licence are not shown: fill them in `src/data/brand.ts` when you have them.
+- The contact form notes the message and points to WhatsApp; it does not send mail.

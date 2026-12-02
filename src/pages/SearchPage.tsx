@@ -33,10 +33,10 @@ export default function SearchPage() {
   })
 
   return (
-    <div className="pt-[68px]">
+    <div className="bg-white">
       <div className="container-page py-10 md:py-14">
-        <p className="text-[12px] text-gold-500">Search</p>
-        <h1 className="mt-3 font-display text-[clamp(28px,4vw,44px)] leading-tight text-bone">
+        <p className="text-[12px] font-medium text-kumkum-500">Search</p>
+        <h1 className="mt-2 font-display text-[clamp(28px,4vw,44px)] leading-tight text-clay-800">
           {query ? `Results for “${query}”` : 'Look for an object.'}
         </h1>
 
@@ -46,8 +46,8 @@ export default function SearchPage() {
             id="search-page-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="diya, bell, gift set, housewarming…"
-            className="h-12 w-full rounded-[10px] border border-hairline-dark bg-ink-900 px-4 text-[16px] text-bone outline-none placeholder:text-bone-muted/80 focus:border-gold-500/50"
+            placeholder="nataraja, shiva, lakshmi, gopuram…"
+            className="h-12 w-full rounded-[10px] border border-hairline-light bg-white px-4 text-[16px] text-clay-800 outline-none placeholder:text-clay-600/60 focus:border-kumkum-500/60"
             autoComplete="off"
           />
         </div>
@@ -55,15 +55,17 @@ export default function SearchPage() {
         <div className="mt-10">
           {!query ? (
             <EmptyState
-              title="Type a name, a material, or an occasion"
+              tone="light"
+              title="Type a name, a realm, or a piece"
               body="Search covers the catalogue, the collections and the copy on each product."
             />
           ) : results.isLoading ? (
             <SkeletonGrid count={4} />
           ) : results.isError ? (
-            <ErrorState onRetry={() => void results.refetch()} />
+            <ErrorState tone="light" onRetry={() => void results.refetch()} />
           ) : results.data && results.data.products.length === 0 ? (
             <EmptyState
+              tone="light"
               title={`Nothing matches “${query}”`}
               body="Try a shorter word, or browse the catalogue."
               action={{ label: 'Browse all', onClick: () => window.location.assign('/shop') }}
@@ -72,7 +74,7 @@ export default function SearchPage() {
             <>
               {results.data && results.data.collections.length > 0 ? (
                 <div className="mb-8">
-                  <p className="text-[11px] text-bone-muted">Collections</p>
+                  <p className="text-[11px] text-clay-600">Collections</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {results.data.collections.map((c) => (
                       <CollectionCard key={c.slug} collection={c} compact />
@@ -80,7 +82,7 @@ export default function SearchPage() {
                   </div>
                 </div>
               ) : null}
-              <div className="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
                 {(results.data?.products ?? []).map((product) => (
                   <ProductCard key={product.id} product={product} onQuickAdd={quickAdd} />
                 ))}

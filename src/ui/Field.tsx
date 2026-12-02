@@ -31,14 +31,14 @@ export function Field({ label, hint, error, optional, children, className, tone 
       </label>
       {children({ id, describedBy, invalid: Boolean(error) })}
       {hint && !error ? (
-        <p id={hintId} className={cn('text-[11.5px]', tone === 'dark' ? 'text-white/60' : 'text-clay-600')}>
+        <p id={hintId} className={cn('text-[12px]', tone === 'dark' ? 'text-white/60' : 'text-clay-600')}>
           {hint}
         </p>
       ) : null}
       {error ? (
         <p
           id={errorId}
-          className={cn('text-[11.5px]', tone === 'dark' ? 'text-gold-300' : 'text-kumkum-500')}
+          className={cn('text-[12px]', tone === 'dark' ? 'text-gold-300' : 'text-kumkum-500')}
           role="alert"
         >
           {error}

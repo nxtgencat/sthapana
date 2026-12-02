@@ -1,5 +1,5 @@
 import type { Coupon } from '../schemas'
-import { coupons } from '../db/occasions'
+import { coupons } from '../db/store'
 import { throughNetwork } from '../network'
 
 export async function listCoupons(): Promise<Coupon[]> {

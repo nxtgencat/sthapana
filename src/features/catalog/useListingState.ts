@@ -4,9 +4,7 @@ import type { SortKey } from '@/data/repositories/products'
 
 export interface ListingState {
   collection?: string
-  tier: string[]
   priceBand?: string
-  engravable: boolean
   inStock: boolean
   sort: SortKey
   page: number
@@ -25,9 +23,7 @@ export function useListingState(collection?: string) {
   const state: ListingState = useMemo(
     () => ({
       collection,
-      tier: (params.get('size') ?? '').split(',').filter(Boolean),
       priceBand: params.get('price') ?? undefined,
-      engravable: params.get('engraving') === '1',
       inStock: params.get('stock') === '1',
       sort: (params.get('sort') as SortKey | null) ?? 'featured',
       page: Math.max(1, Number(params.get('page') ?? '1') || 1),
@@ -47,31 +43,30 @@ export function useListingState(collection?: string) {
     [params, setParams],
   )
 
-  const toggleList = useCallback(
-    (key: string, value: string) => {
-      const current = (params.get(key) ?? '').split(',').filter(Boolean)
-      const nextValue = current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
-      setParam(key, nextValue.join(','))
-    },
-    [params, setParam],
-  )
-
   const clearAll = useCallback(() => {
     const next = new URLSearchParams()
     if (params.get('sort')) next.set('sort', params.get('sort')!)
     setParams(next)
   }, [params, setParams])
 
-  const activeCount =
-    state.tier.length + (state.priceBand ? 1 : 0) + (state.engravable ? 1 : 0) + (state.inStock ? 1 : 0)
+  const activeCount = (state.priceBand ? 1 : 0) + (state.inStock ? 1 : 0)
 
   const chips = useMemo(() => {
     const list: { key: string; label: string; onRemove: () => void }[] = []
-    state.tier.forEach((t) =>
-      list.push({ key: `tier-${t}`, label: `Size ${t}`, onRemove: () => toggleList('size', t) }),
-    )
+    if (state.priceBand) {
+      const label =
+        state.priceBand === 'under-1000'
+          ? 'Under ₹1,000'
+          : state.priceBand === '1000-2000'
+            ? '₹1,000 – ₹2,000'
+            : 'Above ₹2,000'
+      list.push({ key: 'price', label, onRemove: () => setParam('price', null) })
+    }
+    if (state.inStock) {
+      list.push({ key: 'stock', label: 'In stock', onRemove: () => setParam('stock', null) })
+    }
     return list
-  }, [state, toggleList])
+  }, [state, setParam])
 
-  return { state, setParam, toggleList, clearAll, activeCount, chips }
+  return { state, setParam, clearAll, activeCount, chips }
 }

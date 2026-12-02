@@ -1,9 +1,5 @@
 import { z } from 'zod'
 
-/** Size bucket from the reference catalogue: one size per piece, no variants. */
-export const tierSchema = z.enum(['S', 'M', 'L'])
-export type Tier = z.infer<typeof tierSchema>
-
 export const collectionSchema = z.object({
   slug: z.string(),
   name: z.string(),
@@ -16,16 +12,6 @@ export const collectionSchema = z.object({
 })
 export type Collection = z.infer<typeof collectionSchema>
 
-export const reviewSchema = z.object({
-  id: z.string(),
-  author: z.string(),
-  rating: z.number().min(1).max(5),
-  title: z.string(),
-  body: z.string(),
-  date: z.string(),
-})
-export type Review = z.infer<typeof reviewSchema>
-
 export const productSchema = z.object({
   id: z.string(),
   slug: z.string(),
@@ -36,41 +22,17 @@ export const productSchema = z.object({
   collectionSlug: z.string(),
   line: z.string(),
   story: z.string(),
-  /** Real product photograph. */
-  image: z.string().nullable(),
-  /** Transparent cutout for the hero. */
-  cutout: z.string().nullable(),
-  /** The single size bucket. */
-  tier: tierSchema,
-  dimensions: z.string(),
-  weightGrams: z.number().int(),
+  /** Product photograph. The only product image in the build. */
+  image: z.string(),
   pricePaise: z.number().int().nonnegative(),
   stock: z.number().int().nonnegative(),
-  sku: z.string(),
   materialNotes: z.string(),
   careNotes: z.string(),
-  occasionSlugs: z.array(z.string()),
-  rating: z.object({ average: z.number(), count: z.number().int(), demo: z.literal(true) }),
-  engravable: z.boolean(),
   featured: z.boolean(),
   heroOrder: z.number().int().optional(),
   tags: z.array(z.string()),
-  reviews: z.array(reviewSchema),
 })
 export type Product = z.infer<typeof productSchema>
-
-export const occasionSchema = z.object({
-  slug: z.string(),
-  name: z.string(),
-  devaName: z.string().optional(),
-  dateLabel: z.string(),
-  dateStart: z.string(),
-  dateEnd: z.string(),
-  verifyBeforeLaunch: z.literal(true),
-  line: z.string(),
-  kind: z.enum(['festival', 'moment']),
-})
-export type Occasion = z.infer<typeof occasionSchema>
 
 export const couponSchema = z.object({
   code: z.string(),
@@ -118,36 +80,18 @@ export const userSchema = z.object({
 })
 export type User = z.infer<typeof userSchema>
 
-export const engravingSchema = z
-  .string()
-  .max(24, 'Up to 24 characters')
-  .refine((v) => !v.split('').some((ch) => ch.charCodeAt(0) < 32), 'No control characters')
-export type Engraving = z.infer<typeof engravingSchema>
-
-export const giftOptionsSchema = z.object({
-  wrap: z.boolean(),
-  message: z.string().max(180, 'Keep the message under 180 characters').optional().default(''),
-  hidePrices: z.boolean().optional().default(false),
-})
-export type GiftOptions = z.infer<typeof giftOptionsSchema>
-
 export const cartLineSchema = z.object({
   productId: z.string(),
   qty: z.number().int().min(1).max(99),
-  engraving: z.string().max(24).optional(),
-  giftWrap: z.boolean().optional(),
 })
 export type CartLine = z.infer<typeof cartLineSchema>
 
 export const orderItemSchema = z.object({
   productId: z.string(),
   name: z.string(),
-  tier: z.string(),
   qty: z.number().int(),
   unitPricePaise: z.number().int(),
   lineTotalPaise: z.number().int(),
-  engraving: z.string().optional(),
-  giftWrap: z.boolean().optional(),
 })
 export type OrderItem = z.infer<typeof orderItemSchema>
 
@@ -175,11 +119,9 @@ export const orderSchema = z.object({
     windowLabel: z.string(),
     feePaise: z.number().int(),
   }),
-  gift: giftOptionsSchema,
   amounts: z.object({
     subtotalPaise: z.number().int(),
     discountPaise: z.number().int(),
-    giftWrapPaise: z.number().int(),
     shippingPaise: z.number().int(),
     codFeePaise: z.number().int(),
     totalPaise: z.number().int(),

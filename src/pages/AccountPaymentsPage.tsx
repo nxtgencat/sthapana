@@ -12,7 +12,7 @@ export default function AccountPaymentsPage() {
     <div>
       <h2 className="font-display text-[24px] text-clay-800">Payment methods</h2>
       <p className="mt-1.5 text-[12.5px] leading-relaxed text-clay-600">
-        One demo UPI handle can be saved for faster checkout. No card numbers are stored in this build.
+        One UPI handle can be saved for faster checkout. No card numbers are stored here.
       </p>
 
       <form
@@ -24,7 +24,7 @@ export default function AccountPaymentsPage() {
             return
           }
           setSaved(vpa)
-          toast('UPI handle saved', { description: 'Demo only, not sent anywhere.' })
+          toast('UPI handle saved')
         }}
       >
         <label htmlFor="saved-vpa" className="text-[12px] font-medium text-clay-800">

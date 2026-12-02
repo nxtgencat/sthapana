@@ -34,10 +34,7 @@ export default function AccountOrdersPage() {
       cartStore.add({
         productId: item.productId,
         qty: item.qty,
-        engraving: item.engraving,
-        giftWrap: item.giftWrap,
         productName: item.name,
-        tier: item.tier,
         unitPaise: item.unitPricePaise,
       })
     })
@@ -75,7 +72,7 @@ export default function AccountOrdersPage() {
           <EmptyState
             tone="light"
             title={filter === 'all' ? 'No orders yet' : `No ${filter} orders`}
-            body="Orders placed in this demo are stored in this browser only."
+            body="Orders placed here are stored in this browser only."
             action={{ label: 'Browse the shop', onClick: () => window.location.assign('/shop') }}
           />
         ) : (

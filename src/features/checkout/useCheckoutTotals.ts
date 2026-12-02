@@ -7,7 +7,6 @@ import { useCartTotals } from '@/features/cart/useCartTotals'
 export interface CheckoutTotals {
   subtotalPaise: number
   discountPaise: number
-  giftWrapPaise: number
   shippingPaise: number
   codFeePaise: number
   totalPaise: number
@@ -34,19 +33,18 @@ export function useCheckoutTotals(input: {
   })
 
   const codCheck = codEligibility({
-    totalPaise: afterDiscount + totals.giftWrapPaise + shipping,
+    totalPaise: afterDiscount + shipping,
     limitPaise: brand.shipping.codLimitPaise,
     pincodeCod: input.pincodeCod,
   })
 
   const codFee = input.payment === 'cod' ? brand.shipping.codFeePaise : 0
-  const total = afterDiscount + totals.giftWrapPaise + shipping + codFee
+  const total = afterDiscount + shipping + codFee
 
   return useMemo(
     () => ({
       subtotalPaise: totals.subtotalPaise,
       discountPaise: totals.discountPaise,
-      giftWrapPaise: totals.giftWrapPaise,
       shippingPaise: shipping,
       codFeePaise: codFee,
       totalPaise: total,

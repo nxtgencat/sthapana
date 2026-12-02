@@ -25,8 +25,6 @@ export async function search(query: string, limit = 20): Promise<SearchResult> {
           product.story,
           product.collectionSlug,
           product.tags.join(' '),
-          product.occasionSlugs.join(' '),
-          product.tier,
         ]
           .join(' ')
           .toLowerCase()

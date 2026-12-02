@@ -59,7 +59,7 @@ export default function AccountAddressesPage() {
           <EmptyState
             tone="light"
             title="No saved addresses"
-            body="Addresses are saved to this browser during the demo. Add one here or at checkout."
+            body="Addresses are saved to this browser. Add one here or at checkout."
             action={{ label: 'Add an address', onClick: startNew }}
           />
         ) : (

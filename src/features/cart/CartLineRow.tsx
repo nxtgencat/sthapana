@@ -7,7 +7,6 @@ import type { CartLineState } from '@/state/cart'
 import { cartStore } from '@/state/cart'
 import { QuantityStepper } from '@/ui/QuantityStepper'
 import { EmptyState } from '@/ui/EmptyState'
-import { tierLabels } from '@/data/repositories/products'
 import { cn } from '@/lib/cn'
 
 export function SummaryRow({
@@ -42,7 +41,7 @@ export function CartLineRow({
     <li className="flex gap-4 py-5">
       <Link
         to={`/product/${line.productSlug ?? product?.slug ?? ''}`}
-        className="crimson-velvet w-[76px] shrink-0 overflow-hidden rounded-[8px] border border-hairline-light md:w-[88px]"
+        className="w-[76px] shrink-0 overflow-hidden rounded-[8px] border border-hairline-light bg-sandal-100 md:w-[88px]"
       >
         {image ? (
           <img src={image} alt={product?.name ?? line.productName ?? ''} className="aspect-square h-full w-full object-cover" />
@@ -58,10 +57,6 @@ export function CartLineRow({
                 {line.productName ?? product?.name}
               </Link>
             </h3>
-            <p className="mt-0.5 text-[12px] text-clay-600">
-              {product ? tierLabels[product.tier] : line.tier}
-              {product ? ` · ${product.dimensions}` : ''}
-            </p>
             {!product ? (
               <p className="mt-1 text-[12px] text-kumkum-500">
                 This piece is no longer available. Remove it to continue.

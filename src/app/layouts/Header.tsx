@@ -12,7 +12,7 @@ import { MegaPanel } from './MegaPanel'
 const nav = [
   { label: 'Shop', to: '/shop' },
   { label: 'Collections', to: '/shop', mega: true },
-  { label: 'Craft', to: '/craft' },
+  { label: 'Our story', to: '/craft' },
 ]
 
 export function Header(_props: { solid?: boolean } = {}) {
@@ -23,9 +23,6 @@ export function Header(_props: { solid?: boolean } = {}) {
   const setSearchOpen = useUi((s) => s.setSearchOpen)
   const setMenuOpen = useUi((s) => s.setMenuOpen)
   const user = useAuth((s) => s.user)
-  // The header is a white bar; the hero sits below it. Text never sits on the velvet.
-  const transparent = false
-
 
   useEffect(() => {
     setMegaOpen(false)
@@ -33,12 +30,7 @@ export function Header(_props: { solid?: boolean } = {}) {
 
   return (
     <header
-      className={cn(
-        'relative z-40 transition-[background-color,border-color] duration-300',
-        transparent
-          ? 'border-b border-transparent bg-transparent'
-          : 'border-b border-hairline-light bg-white',
-      )}
+      className="relative z-40 border-b border-hairline-light bg-white"
       onMouseLeave={() => setMegaOpen(false)}
     >
       <div className="container-page">
@@ -52,7 +44,7 @@ export function Header(_props: { solid?: boolean } = {}) {
                     key={item.label}
                     className={cn(
                       'relative py-2 text-[13.5px] font-medium transition-colors',
-                      transparent ? 'text-white/90 hover:text-white' : 'text-clay-600 hover:text-clay-800',
+                      megaOpen ? 'text-kumkum-500' : 'text-clay-600 hover:text-clay-800',
                     )}
                     onMouseEnter={() => setMegaOpen(true)}
                     onFocus={() => setMegaOpen(true)}
@@ -68,13 +60,7 @@ export function Header(_props: { solid?: boolean } = {}) {
                     className={({ isActive }) =>
                       cn(
                         'relative py-2 text-[13.5px] font-medium transition-colors',
-                        transparent
-                          ? isActive
-                            ? 'text-white'
-                            : 'text-white/85 hover:text-white'
-                          : isActive
-                            ? 'text-kumkum-500'
-                            : 'text-clay-600 hover:text-clay-800',
+                        isActive ? 'text-kumkum-500' : 'text-clay-600 hover:text-clay-800',
                       )
                     }
                     onMouseEnter={() => setMegaOpen(false)}
@@ -90,10 +76,7 @@ export function Header(_props: { solid?: boolean } = {}) {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className={cn(
-                'grid size-10 place-items-center rounded-full transition-colors',
-                transparent ? 'text-white/90 hover:bg-white/10' : 'text-clay-600 hover:bg-sandal-100 hover:text-clay-800',
-              )}
+              className="grid size-10 place-items-center rounded-full text-clay-600 transition-colors hover:bg-sandal-100 hover:text-clay-800"
               aria-label="Search"
             >
               <Search size={17} strokeWidth={1.8} />
@@ -102,30 +85,21 @@ export function Header(_props: { solid?: boolean } = {}) {
               href={brand.socials[0].href}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(
-                'hidden size-10 place-items-center rounded-full transition-colors sm:grid',
-                transparent ? 'text-white/90 hover:bg-white/10' : 'text-clay-600 hover:bg-sandal-100 hover:text-clay-800',
-              )}
+              className="hidden size-10 place-items-center rounded-full text-clay-600 transition-colors hover:bg-sandal-100 hover:text-clay-800 sm:grid"
               aria-label="Srishti Artlier on Instagram"
             >
               <MessageCircle size={17} strokeWidth={1.8} />
             </a>
             <Link
               to="/account/mandir-list"
-              className={cn(
-                'hidden size-10 place-items-center rounded-full transition-colors sm:grid',
-                transparent ? 'text-white/90 hover:bg-white/10' : 'text-clay-600 hover:bg-sandal-100 hover:text-clay-800',
-              )}
+              className="hidden size-10 place-items-center rounded-full text-clay-600 transition-colors hover:bg-sandal-100 hover:text-clay-800 sm:grid"
               aria-label="Saved items"
             >
               <Heart size={17} strokeWidth={1.8} />
             </Link>
             <Link
               to={user ? '/account' : '/login'}
-              className={cn(
-                'hidden size-10 place-items-center rounded-full transition-colors sm:grid',
-                transparent ? 'text-white/90 hover:bg-white/10' : 'text-clay-600 hover:bg-sandal-100 hover:text-clay-800',
-              )}
+              className="hidden size-10 place-items-center rounded-full text-clay-600 transition-colors hover:bg-sandal-100 hover:text-clay-800 sm:grid"
               aria-label={user ? 'Account' : 'Sign in'}
             >
               <User size={17} strokeWidth={1.8} />
@@ -133,10 +107,7 @@ export function Header(_props: { solid?: boolean } = {}) {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className={cn(
-                'relative grid size-10 place-items-center rounded-full transition-colors',
-                transparent ? 'text-white/90 hover:bg-white/10' : 'text-clay-600 hover:bg-sandal-100 hover:text-clay-800',
-              )}
+              className="relative grid size-10 place-items-center rounded-full text-clay-600 transition-colors hover:bg-sandal-100 hover:text-clay-800"
               aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
             >
               <ShoppingBag size={17} strokeWidth={1.8} />
@@ -152,10 +123,7 @@ export function Header(_props: { solid?: boolean } = {}) {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className={cn(
-                'grid size-10 place-items-center rounded-full transition-colors lg:hidden',
-                transparent ? 'text-white/90 hover:bg-white/10' : 'text-clay-600 hover:bg-sandal-100 hover:text-clay-800',
-              )}
+              className="grid size-10 place-items-center rounded-full text-clay-600 transition-colors hover:bg-sandal-100 hover:text-clay-800 lg:hidden"
               aria-label="Open menu"
             >
               <Menu size={19} strokeWidth={1.8} />

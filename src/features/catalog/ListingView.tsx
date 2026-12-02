@@ -6,7 +6,9 @@ import { useProducts } from './queries'
 import { useListingState, SORT_OPTIONS } from './useListingState'
 import { FilterPanel } from './FilterPanel'
 import { ProductCard } from './ProductCard'
+import { useQuickAdd } from '@/features/cart/useQuickAdd'
 import { Sheet } from '@/ui/Sheet'
+import { Select } from '@/ui/Select'
 import { Chip } from '@/ui/Badge'
 import { Button } from '@/ui/Button'
 import { SkeletonGrid } from '@/ui/Skeleton'
@@ -18,12 +20,11 @@ const PER_PAGE = 12
 export function ListingView({ collection }: { collection?: Collection }) {
   const listing = useListingState(collection?.slug)
   const [sheetOpen, setSheetOpen] = useState(false)
+  const quickAdd = useQuickAdd()
   const { data, isLoading, isError, refetch } = useProducts(
     {
       collection: collection?.slug,
-      tier: listing.state.tier.length ? listing.state.tier : undefined,
       priceBand: listing.state.priceBand,
-      engravable: listing.state.engravable || undefined,
       inStock: listing.state.inStock || undefined,
     },
     listing.state.sort,
@@ -54,27 +55,12 @@ export function ListingView({ collection }: { collection?: Collection }) {
           </p>
         </div>
 
-        <div className="relative">
-          <label htmlFor="sort" className="sr-only">Sort</label>
-          <select
-            id="sort"
-            value={listing.state.sort}
-            onChange={(e) => listing.setParam('sort', e.target.value)}
-            className="h-9 appearance-none rounded-full border border-hairline-light bg-white pl-3.5 pr-9 text-[12.5px] text-clay-800 outline-none transition-colors hover:border-clay-800/30 focus:border-kumkum-500"
-          >
-            {SORT_OPTIONS.map((option) => (
-              <option key={option.id} value={option.id}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <ChevronRight
-            size={13}
-            strokeWidth={1.8}
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rotate-90 text-clay-600"
-            aria-hidden="true"
-          />
-        </div>
+        <Select
+          value={listing.state.sort}
+          onValueChange={(value) => listing.setParam('sort', value)}
+          options={SORT_OPTIONS.map((option) => ({ value: option.id, label: option.label }))}
+          aria-label="Sort sculptures"
+        />
       </div>
 
       {listing.chips.length > 0 ? (
@@ -99,7 +85,6 @@ export function ListingView({ collection }: { collection?: Collection }) {
           <div className="sticky top-28">
             <FilterPanel
               state={listing.state}
-              onToggle={listing.toggleList}
               onSet={listing.setParam}
               onClear={listing.clearAll}
               activeCount={listing.activeCount}
@@ -127,7 +112,7 @@ export function ListingView({ collection }: { collection?: Collection }) {
             <>
               <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
                 {shown.map((product: Product) => (
-                  <ProductCard key={product.id} product={product} onQuickAdd={() => {}} />
+                  <ProductCard key={product.id} product={product} onQuickAdd={quickAdd} />
                 ))}
               </div>
 
@@ -180,7 +165,6 @@ export function ListingView({ collection }: { collection?: Collection }) {
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen} title="Filters" side="bottom" tone="light">
         <FilterPanel
           state={listing.state}
-          onToggle={listing.toggleList}
           onSet={listing.setParam}
           onClear={listing.clearAll}
           activeCount={listing.activeCount}

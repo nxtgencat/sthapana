@@ -108,10 +108,10 @@ export async function payWith(input: {
   if (input.method === 'card') {
     const digits = (input.cardNumber ?? '').replace(/\s/g, '')
     if (digits.length !== 16 || !/^\d+$/.test(digits)) {
-      return { ok: false, message: 'Enter a 16-digit demo card number.' }
+      return { ok: false, message: 'Enter a 16-digit card number.' }
     }
     if (digits.endsWith('0002')) {
-      return { ok: false, message: 'The card was declined by the demo issuer. Try another card.' }
+      return { ok: false, message: 'The card was declined. Try another card.' }
     }
     return { ok: true, reference: `CARD-${digits.slice(-4)}`, label: `Card ending ${digits.slice(-4)}` }
   }
@@ -124,7 +124,7 @@ export async function payWith(input: {
 
 export function cartSnapshotSignature(lines: CartLine[]): string {
   return lines
-    .map((l) => `${l.productId}:${l.qty}:${l.engraving ?? ''}:${Number(Boolean(l.giftWrap))}`)
+    .map((l) => `${l.productId}:${l.qty}`)
     .join('|')
 }
 

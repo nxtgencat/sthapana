@@ -5,9 +5,7 @@ import {
   cartSubtotalPaise,
   cartUnits,
   codEligibility,
-  engravingError,
   freeShippingRemainingPaise,
-  giftWrapTotalPaise,
   gstFromInclusivePaise,
   lineTotalPaise,
   pruneLines,
@@ -25,7 +23,6 @@ const product = (over: Partial<PricingProduct> = {}): PricingProduct => ({
   name: 'Nataraja',
   slug: 'nataraja',
   pricePaise: 200_000,
-  engravable: true,
   ...over,
 })
 
@@ -62,15 +59,6 @@ describe('cartUnits', () => {
   })
 })
 
-describe('giftWrapTotalPaise', () => {
-  it('charges the fee once per wrapped unit', () => {
-    const lines = [line({ qty: 2, giftWrap: true }), line({ giftWrap: false })]
-    expect(giftWrapTotalPaise(lines, [product()], 15_000)).toBe(30_000)
-  })
-  it('ignores wrap on orphaned products', () => {
-    expect(giftWrapTotalPaise([line({ productId: 'gone', giftWrap: true })], [product()], 15_000)).toBe(0)
-  })
-})
 
 describe('applyCoupon', () => {
   const coupon: PricingCoupon = {
@@ -202,17 +190,6 @@ describe('gstFromInclusivePaise', () => {
   })
 })
 
-describe('engravingError', () => {
-  it('accepts empty', () => {
-    expect(engravingError('')).toBeNull()
-  })
-  it('accepts 24 characters', () => {
-    expect(engravingError('A'.repeat(24))).toBeNull()
-  })
-  it('rejects 25 characters', () => {
-    expect(engravingError('A'.repeat(25))).toContain('24')
-  })
-})
 
 describe('cart line operations', () => {
   it('adds a new line and merges an identical one', () => {
@@ -222,11 +199,7 @@ describe('cart line operations', () => {
     expect(twice).toHaveLength(1)
     expect(twice[0].qty).toBe(3)
   })
-  it('keeps lines with different engravings apart', () => {
-    const a = addLine([], line({ engraving: 'Om' }))
-    const b = addLine(a, line({ engraving: 'Shanti' }))
-    expect(b).toHaveLength(2)
-  })
+
   it('clamps quantity to 99', () => {
     const a = addLine([], line({ qty: 98 }))
     expect(addLine(a, line({ qty: 5 }))[0].qty).toBe(99)
@@ -237,9 +210,9 @@ describe('cart line operations', () => {
     expect(updateQty(a, 0, 0)).toHaveLength(0)
   })
   it('removes a line by index', () => {
-    const lines = [line({ engraving: 'One' }), line({ engraving: 'Two' })]
+    const lines = [line({ productId: 'p1' }), line({ productId: 'p2' })]
     expect(removeLine(lines, 0)).toHaveLength(1)
-    expect(removeLine(lines, 0)[0].engraving).toBe('Two')
+    expect(removeLine(lines, 0)[0].productId).toBe('p2')
   })
 })
 

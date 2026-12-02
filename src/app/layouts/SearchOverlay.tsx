@@ -149,7 +149,7 @@ export function SearchOverlay() {
             {debounced.trim() === '' ? (
               <div className="grid gap-6 p-2 sm:grid-cols-2">
                 <div>
-                  <p className="text-[11.5px] font-medium text-clay-600">Recent</p>
+                  <p className="text-[12px] font-medium text-clay-600">Recent</p>
                   <div className="mt-2 flex flex-col">
                     {recent.length === 0 ? (
                       <p className="text-[13px] text-clay-600">No recent searches on this device.</p>
@@ -168,7 +168,7 @@ export function SearchOverlay() {
                   </div>
                 </div>
                 <div>
-                  <p className="text-[11.5px] font-medium text-clay-600">Often looked for</p>
+                  <p className="text-[12px] font-medium text-clay-600">Often looked for</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {(popular.data ?? []).map((term) => (
                       <button

@@ -80,8 +80,8 @@ export function PaymentStep({
       <Button variant="light" block size="lg" className="mt-5" onClick={onPlace} disabled={processing}>
         {processing ? 'Placing order…' : 'Place order'}
       </Button>
-      <p className="mt-2.5 text-center text-[11.5px] leading-snug text-clay-600">
-        Demo checkout. No real payment is taken. {brand.shipping.promise}.
+      <p className="mt-2.5 text-center text-[12px] leading-snug text-clay-600">
+        {brand.shipping.promise}. {brand.shipping.note}
       </p>
     </div>
   )

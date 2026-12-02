@@ -12,6 +12,7 @@ const ShopPage = lazy(() => import('@/pages/ShopPage'))
 const CollectionPage = lazy(() => import('@/pages/CollectionPage'))
 const ProductPage = lazy(() => import('@/pages/ProductPage'))
 const CraftPage = lazy(() => import('@/pages/CraftPage'))
+const ContactPage = lazy(() => import('@/pages/ContactPage'))
 const SearchPage = lazy(() => import('@/pages/SearchPage'))
 const CartPage = lazy(() => import('@/pages/CartPage'))
 const CheckoutPage = lazy(() => import('@/pages/CheckoutPage'))
@@ -42,6 +43,7 @@ export function AppRouter() {
                 <Route path="collections/:slug" element={<CollectionPage />} />
                 <Route path="product/:slug" element={<ProductPage />} />
                 <Route path="craft" element={<CraftPage />} />
+                <Route path="contact" element={<ContactPage />} />
                 <Route path="search" element={<SearchPage />} />
                 <Route path="cart" element={<CartPage />} />
                 <Route path="login" element={<LoginPage />} />
@@ -49,7 +51,6 @@ export function AppRouter() {
                 <Route path="shipping" element={<StaticPage page="shipping" />} />
                 <Route path="returns" element={<StaticPage page="returns" />} />
                 <Route path="care" element={<StaticPage page="care" />} />
-                <Route path="contact" element={<StaticPage page="contact" />} />
                 <Route path="terms" element={<StaticPage page="terms" />} />
                 <Route path="privacy" element={<StaticPage page="privacy" />} />
                 <Route path="help" element={<StaticPage page="help" />} />

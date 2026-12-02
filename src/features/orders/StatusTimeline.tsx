@@ -111,7 +111,7 @@ export function StatusTimelineCompact({ steps, tone = 'light' }: { steps: Timeli
         ))}
       </div>
       {current ? (
-        <p className={cn('mt-2 text-[11.5px]', tone === 'dark' ? 'text-bone-muted' : 'text-clay-600')}>
+        <p className={cn('mt-2 text-[12px]', tone === 'dark' ? 'text-bone-muted' : 'text-clay-600')}>
           {labels[current.status] ?? current.label}
         </p>
       ) : null}

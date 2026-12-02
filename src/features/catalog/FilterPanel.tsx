@@ -3,13 +3,11 @@ import { cn } from '@/lib/cn'
 
 export function FilterPanel({
   state,
-  onToggle,
   onSet,
   onClear,
   activeCount,
 }: {
-  state: { tier: string[]; priceBand?: string; engravable: boolean; inStock: boolean }
-  onToggle: (key: string, value: string) => void
+  state: { priceBand?: string; inStock: boolean }
   onSet: (key: string, value: string | null) => void
   onClear: () => void
   activeCount: number
@@ -30,30 +28,6 @@ export function FilterPanel({
           </button>
         ) : null}
       </div>
-
-      <Group title="Size">
-        <div className="flex flex-wrap gap-1.5">
-          {(['S', 'M', 'L'] as const).map((tier) => {
-            const active = state.tier.includes(tier)
-            return (
-              <button
-                key={tier}
-                type="button"
-                onClick={() => onToggle('size', tier)}
-                aria-pressed={active}
-                className={cn(
-                  'h-9 min-w-11 rounded-[8px] border px-3 text-[12.5px] transition-colors',
-                  active
-                    ? 'border-kumkum-500 bg-kumkum-500 text-white'
-                    : 'border-hairline-light text-clay-600 hover:border-clay-800/30 hover:text-clay-800',
-                )}
-              >
-                {tier}
-              </button>
-            )
-          })}
-        </div>
-      </Group>
 
       <Group title="Price">
         <div className="flex flex-col gap-1">
@@ -87,13 +61,11 @@ export function FilterPanel({
       </Group>
 
       <Group title="Availability">
-        <div className="flex flex-col gap-2.5">
-          <CheckRow
-            label="In stock only"
-            checked={state.inStock}
-            onChange={() => onSet('stock', state.inStock ? null : '1')}
-          />
-        </div>
+        <CheckRow
+          label="In stock only"
+          checked={state.inStock}
+          onChange={() => onSet('stock', state.inStock ? null : '1')}
+        />
       </Group>
     </div>
   )
@@ -108,7 +80,6 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   )
 }
 
-/** A checkbox, not a switch: two-state filters read as checks, and it cannot overflow. */
 function CheckRow({
   label,
   checked,

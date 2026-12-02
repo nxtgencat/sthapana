@@ -18,8 +18,8 @@ const columns = [
     title: 'Explore',
     links: [
       { label: 'Our story', to: '/craft' },
-      { label: 'Care guide', to: '/care' },
       { label: 'Contact', to: '/contact' },
+      { label: 'Care guide', to: '/care' },
     ],
   },
   {
@@ -65,7 +65,7 @@ export function Footer() {
                 <Camera size={16} strokeWidth={1.8} />
               </a>
               <a
-                href="https://wa.me/910000000000"
+                href={brand.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="grid size-9 place-items-center rounded-full border border-white/25 text-white/85 transition-colors hover:border-gold-300 hover:text-gold-300"
@@ -110,7 +110,7 @@ export function Footer() {
         <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11.5px] text-white/60">Pay with</span>
+              <span className="text-[12px] text-white/60">Pay with</span>
               {['UPI', 'Visa', 'Mastercard', 'RuPay', 'Netbanking', 'COD'].map((p) => (
                 <span
                   key={p}
@@ -137,8 +137,7 @@ export function Footer() {
             </div>
           </div>
           <p className="text-[12.5px] leading-relaxed text-white/55">
-            {brand.legal.entity}. GSTIN and trade licence to be added before launch. Prices include
-            GST. Festival dates are placeholders and follow a lunar calendar; verify before publishing.
+            {brand.legal.entity}. Prices include GST. Free standard delivery on orders over ₹2,000.
           </p>
         </div>
       </div>

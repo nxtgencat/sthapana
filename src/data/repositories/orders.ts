@@ -11,7 +11,6 @@ export interface PlaceOrderInput {
   address: Address
   contact: Order['contact']
   delivery: Order['delivery']
-  gift: Order['gift']
   amounts: Order['amounts']
   couponCode: string | null
   payment: Order['payment']
@@ -69,7 +68,6 @@ export async function placeOrder(input: PlaceOrderInput): Promise<Order> {
       address: input.address,
       contact: input.contact,
       delivery: input.delivery,
-      gift: input.gift,
       amounts: input.amounts,
       couponCode: input.couponCode,
       payment: input.payment,

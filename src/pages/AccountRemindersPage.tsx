@@ -2,16 +2,29 @@ import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { listOccasions } from '@/data/repositories/occasions'
 import { deleteReminder, listReminders, saveReminder } from '@/data/repositories/users'
 import { formatDate } from '@/lib/money'
 import { Button } from '@/ui/Button'
 import { Input } from '@/ui/Field'
+import { Select } from '@/ui/Select'
 import { Skeleton } from '@/ui/Skeleton'
 import { EmptyState } from '@/ui/EmptyState'
 
+const occasions = [
+  { value: 'diwali', label: 'Diwali' },
+  { value: 'navratri', label: 'Navratri' },
+  { value: 'mahashivratri', label: 'Mahashivratri' },
+  { value: 'ganesh-chaturthi', label: 'Ganesh Chaturthi' },
+  { value: 'dussehra', label: 'Dussehra' },
+  { value: 'janmashtami', label: 'Janmashtami' },
+  { value: 'hanuman-jayanti', label: 'Hanuman Jayanti' },
+  { value: 'pongal', label: 'Pongal' },
+  { value: 'ugadi', label: 'Ugadi' },
+  { value: 'birthday', label: 'Birthday' },
+  { value: 'anniversary', label: 'Anniversary' },
+]
+
 export default function AccountRemindersPage() {
-  const occasions = useQuery({ queryKey: ['occasions'], queryFn: listOccasions, staleTime: 10 * 60_000 })
   const reminders = useQuery({ queryKey: ['reminders'], queryFn: listReminders })
   const client = useQueryClient()
   const [name, setName] = useState('')
@@ -27,14 +40,14 @@ export default function AccountRemindersPage() {
     void client.invalidateQueries({ queryKey: ['reminders'] })
     setName('')
     setDate('')
-    toast('Reminder saved', { description: 'Demo only, nothing is sent by email or SMS.' })
+    toast('Reminder saved')
   }
 
   return (
     <div>
       <h2 className="font-display text-[24px] text-clay-800">Occasion reminders</h2>
       <p className="mt-1.5 text-[12.5px] leading-relaxed text-clay-600">
-        A note of who you buy for, and when. Nothing is sent in this demo.
+        A note of who you buy for, and when.
       </p>
 
       <div className="mt-5 rounded-[12px] border border-hairline-light bg-white p-5">
@@ -46,16 +59,14 @@ export default function AccountRemindersPage() {
           </div>
           <div>
             <label htmlFor="rem-occasion" className="sr-only">Occasion</label>
-            <select
+            <Select
               id="rem-occasion"
               value={occasion}
-              onChange={(e) => setOccasion(e.target.value)}
-              className="h-12 w-full rounded-[10px] border border-hairline-light bg-white px-3 text-[16px] text-clay-800 outline-none focus:border-clay-800/40"
-            >
-              {(occasions.data ?? []).map((o) => (
-                <option key={o.slug} value={o.slug}>{o.name}</option>
-              ))}
-            </select>
+              onValueChange={setOccasion}
+              options={occasions}
+              aria-label="Occasion"
+              className="h-11 w-full rounded-[10px] px-3 text-[14px]"
+            />
           </div>
           <div>
             <label htmlFor="rem-date" className="sr-only">Date</label>
@@ -79,7 +90,7 @@ export default function AccountRemindersPage() {
               <div>
                 <p className="text-[13px] text-clay-800">{reminder.name}</p>
                 <p className="text-[12px] text-clay-600">
-                  {occasions.data?.find((o) => o.slug === reminder.occasionSlug)?.name ?? reminder.occasionSlug} ·{' '}
+                  {occasions.find((o) => o.value === reminder.occasionSlug)?.label ?? reminder.occasionSlug} ·{' '}
                   {formatDate(reminder.date)}
                 </p>
               </div>

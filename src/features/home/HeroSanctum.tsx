@@ -6,7 +6,7 @@ import { formatMoney } from '@/lib/money'
 
 /**
  * Hero: the reference's editorial layout on the crimson velvet, with the real sculpture
- * cutout. No canvas, so first paint is instant.
+ * photograph in a gold-framed panel. No canvas, so first paint is instant.
  */
 export function HeroSanctum() {
   const { data: hero = [] } = useHeroProducts()
@@ -25,7 +25,7 @@ export function HeroSanctum() {
       className="crimson-velvet relative isolate min-h-[calc(100svh-108px)] overflow-hidden"
       aria-labelledby="hero-heading"
     >
-      <div className="container-page relative z-10 grid min-h-[calc(100svh-108px)] grid-cols-1 items-center gap-6 pb-20 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4 lg:pb-14">
+      <div className="container-page relative z-10 grid min-h-[calc(100svh-108px)] grid-cols-1 items-center gap-10 pb-20 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pb-14">
         <div className="max-w-[34rem]">
           <p className="mb-4 flex items-center gap-3 text-[12px] font-medium text-white/85">
             <span className="inline-block h-px w-8 bg-gold-300/60" aria-hidden="true" />
@@ -69,37 +69,41 @@ export function HeroSanctum() {
           </div>
         </div>
 
-        <div className="relative h-[42svh] min-h-[260px] sm:h-[52svh] lg:h-full lg:min-h-[520px]">
+        <div className="relative mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end">
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-velvet-glow)_30%,transparent),transparent_68%)] blur-2xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[86%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-velvet-glow)_30%,transparent),transparent_68%)] blur-2xl"
             aria-hidden="true"
           />
           {active ? (
             <Link
               to={`/product/${active.slug}`}
-              className="group absolute inset-0 grid place-items-center"
+              className="group relative block overflow-hidden rounded-[16px] border border-gold-300/40 shadow-[0_30px_70px_-30px_var(--color-velvet-ink)]"
               aria-label={`${active.name}, ${formatMoney(active.pricePaise)}`}
             >
-              <img
-                key={active.id}
-                src={active.cutout ?? active.image ?? ''}
-                alt={active.name}
-                className="h-[92%] w-auto max-w-full object-contain drop-shadow-[0_26px_38px_var(--color-velvet-ink)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-              />
+              <div className="aspect-square w-full overflow-hidden bg-velvet-deep">
+                <img
+                  key={active.id}
+                  src={active.image}
+                  alt={active.name}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-velvet-ink/85 via-velvet-ink/35 to-transparent px-4 pb-4 pt-16">
+                <div className="min-w-0">
+                  <p className="truncate font-display text-[16px] leading-tight text-white">{active.name}</p>
+                  <p className="num mt-0.5 text-[12.5px] text-white/75">{formatMoney(active.pricePaise)}</p>
+                </div>
+                <span className="grid size-8 shrink-0 place-items-center rounded-full border border-gold-300/50 text-gold-300 transition-colors group-hover:border-gold-300 group-hover:bg-gold-300 group-hover:text-velvet-ink">
+                  <ArrowUpRight size={14} strokeWidth={2} />
+                </span>
+              </div>
             </Link>
-          ) : null}
-
-          {active ? (
-            <div className="absolute right-0 top-0 text-right">
-              <p className="font-display text-[15px] text-white">{active.name}</p>
-              <p className="num mt-0.5 text-[12.5px] text-white/75">{formatMoney(active.pricePaise)}</p>
-            </div>
           ) : null}
         </div>
       </div>
 
       <div className="container-page pointer-events-none absolute inset-x-0 bottom-6 z-10">
-        <div className="flex items-center gap-2.5 text-[11.5px] text-white/70">
+        <div className="flex items-center gap-2.5 text-[12px] text-white/70">
           <span className="num text-gold-300">{String(Math.min(index + 1, hero.length)).padStart(2, '0')}</span>
           <span aria-hidden="true">/</span>
           <span className="num">{String(Math.max(hero.length, 1)).padStart(2, '0')}</span>
@@ -109,7 +113,7 @@ export function HeroSanctum() {
       </div>
 
       {hero.length > 1 ? (
-        <div className="absolute bottom-6 right-5 z-20 flex gap-1.5 md:right-10">
+        <div className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 md:left-auto md:right-10 md:translate-x-0">
           {hero.map((p, i) => (
             <button
               key={p.id}

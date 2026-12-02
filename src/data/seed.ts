@@ -1,13 +1,13 @@
-import type { Collection, Coupon, Faq, Occasion, Order, Pincode, Product, Reminder, User } from './schemas'
+import type { Collection, Coupon, Faq, Order, Pincode, Product, Reminder, User } from './schemas'
 
 /**
- * Demo persistence. Everything mutable lives here and is hydrated from localStorage
+ * Local persistence. Everything mutable lives here and is hydrated from localStorage
  * under one versioned key. Swapping this module for a server is described in data/README.md.
  */
-const KEY = 'srishti-demo-db'
+const KEY = 'srishti-db'
 const VERSION = 3
 
-export interface DemoDb {
+export interface StoreDb {
   version: number
   orders: Order[]
   addresses: import('./schemas').Address[]
@@ -17,7 +17,7 @@ export interface DemoDb {
   idempotency: Record<string, string>
 }
 
-function emptyDb(): DemoDb {
+function emptyDb(): StoreDb {
   return {
     version: VERSION,
     orders: [],
@@ -29,10 +29,10 @@ function emptyDb(): DemoDb {
   }
 }
 
-let cache: DemoDb | null = null
+let cache: StoreDb | null = null
 const listeners = new Set<() => void>()
 
-function read(): DemoDb {
+function read(): StoreDb {
   if (cache) return cache
   if (typeof localStorage === 'undefined') {
     cache = emptyDb()
@@ -44,7 +44,7 @@ function read(): DemoDb {
       cache = emptyDb()
       return cache
     }
-    const parsed = JSON.parse(raw) as DemoDb
+    const parsed = JSON.parse(raw) as StoreDb
     if (parsed.version !== VERSION) {
       cache = emptyDb()
       return cache
@@ -57,13 +57,13 @@ function read(): DemoDb {
   }
 }
 
-function write(next: DemoDb): void {
+function write(next: StoreDb): void {
   cache = next
   if (typeof localStorage !== 'undefined') {
     try {
       localStorage.setItem(KEY, JSON.stringify(next))
     } catch {
-      /* quota or private mode: the demo keeps working in memory */
+      /* quota or private mode: the store keeps working in memory */
     }
   }
   listeners.forEach((fn) => fn())
@@ -75,8 +75,8 @@ export const db = {
     listeners.add(fn)
     return () => listeners.delete(fn)
   },
-  mutate(fn: (draft: DemoDb) => void) {
-    const next: DemoDb = structuredClone(read())
+  mutate(fn: (draft: StoreDb) => void) {
+    const next: StoreDb = structuredClone(read())
     fn(next)
     write(next)
   },
@@ -85,4 +85,4 @@ export const db = {
   },
 }
 
-export type { Collection, Coupon, Faq, Occasion, Order, Pincode, Product, Reminder, User }
+export type { Collection, Coupon, Faq, Order, Pincode, Product, Reminder, User }

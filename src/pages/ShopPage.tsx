@@ -10,10 +10,7 @@ export default function ShopPage() {
       />
       <div className="container-page py-10 md:py-14">
         <ListingView />
-          <p className="text-[12px] leading-relaxed text-bone-muted/80">
-          Real catalogue: twelve sculptures across four sacred realms, priced from ₹350.
-        </p>
       </div>
-    </> 
+    </>
   )
 }

@@ -23,7 +23,6 @@ function baseInput(overrides: Partial<PlaceOrderInput> = {}): PlaceOrderInput {
       {
         productId: 'nataraja',
         name: 'Nataraja',
-        tier: 'L',
         qty: 1,
         unitPricePaise: 200_000,
         lineTotalPaise: 200_000,
@@ -32,11 +31,9 @@ function baseInput(overrides: Partial<PlaceOrderInput> = {}): PlaceOrderInput {
     address,
     contact: { name: 'Ananya Rao', phone: '9876543210' },
     delivery: { method: 'standard', label: 'Standard', windowLabel: '5–7 days', feePaise: 0 },
-    gift: { wrap: false, message: '', hidePrices: false },
     amounts: {
       subtotalPaise: 200_000,
       discountPaise: 0,
-      giftWrapPaise: 0,
       shippingPaise: 0,
       codFeePaise: 0,
       totalPaise: 200_000,
@@ -85,7 +82,6 @@ describe('placeOrder', () => {
           amounts: {
             subtotalPaise: 50_000,
             discountPaise: 0,
-            giftWrapPaise: 0,
             shippingPaise: 0,
             codFeePaise: 0,
             totalPaise: 50_000,
@@ -107,7 +103,6 @@ describe('placeOrder', () => {
           amounts: {
             subtotalPaise: 2_000_000,
             discountPaise: 0,
-            giftWrapPaise: 0,
             shippingPaise: 24_900,
             codFeePaise: 7_500,
             totalPaise: 2_032_400,

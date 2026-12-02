@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { checkPincode } from '../../data/repositories/occasions'
+import { checkPincode } from '../../data/repositories/pincodes'
 
 export const pincodeKey = (pincode: string) => ['pincode', pincode] as const
 

@@ -18,6 +18,7 @@ export default function CollectionPage() {
     return (
       <div className="container-page pt-32">
         <ErrorState
+          tone="light"
           title="That collection is not here"
           body="It may have been renamed. Browse the full catalogue instead."
           onRetry={() => void refetch()}
@@ -31,9 +32,9 @@ export default function CollectionPage() {
       <ListingHeader eyebrow={collection.shortName} title={collection.name} line={collection.line} />
       <div className="container-page py-10 md:py-14">
         <ListingView collection={collection} />
-        <div className="mt-16 rounded-[14px] border border-hairline-dark bg-ink-900/60 p-6 md:p-8">
-          <p className="text-[12px] text-gold-500">About this collection</p>
-          <p className="mt-3 max-w-[62ch] text-[14px] leading-[1.75] text-bone-muted">{collection.description}</p>
+        <div className="mt-14 rounded-[14px] border border-hairline-light bg-sandal-50 p-6 md:p-8">
+          <p className="text-[12px] font-medium text-kumkum-500">About this collection</p>
+          <p className="mt-2.5 max-w-[62ch] text-[14px] leading-[1.75] text-clay-600">{collection.description}</p>
         </div>
       </div>
     </>

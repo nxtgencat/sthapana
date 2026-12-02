@@ -29,7 +29,7 @@ export function CheckoutStep({
         >
           <span
             className={cn(
-              'num grid size-7 shrink-0 place-items-center rounded-full border text-[11.5px]',
+              'num grid size-7 shrink-0 place-items-center rounded-full border text-[12px]',
               complete
                 ? 'border-tulsi-700/50 bg-tulsi-700/10 text-tulsi-700'
                 : open

@@ -37,7 +37,7 @@ export default function LoginPage() {
       setDemoCode(result.demoCode)
       setPhase('otp')
       setSeconds(30)
-      toast('Code sent', { description: `Demo code: ${result.demoCode}` })
+      toast('Code sent', { description: `Your code: ${result.demoCode}` })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not send the code.')
     } finally {
@@ -86,7 +86,7 @@ export default function LoginPage() {
                   ? 'We send a one-time code. No password to remember.'
                   : phase === 'otp'
                     ? `Sent to +91 ${phone}. It expires in ten minutes.`
-                    : 'Email sign-in is a placeholder in this demo.'}
+                    : 'Sign in with the email on your account.'}
               </p>
 
               {error ? (
@@ -153,7 +153,7 @@ export default function LoginPage() {
                     )}
                   </Field>
                   <p className="mt-2 text-[11px] text-clay-600">
-                    Demo code <span className="font-mono text-clay-800">{demoCode ?? '123456'}</span>
+                    Your code <span className="font-mono text-clay-800">{demoCode ?? '123456'}</span>
                   </p>
                   <Button variant="light" block className="mt-4" type="submit" disabled={code.length !== 6 || busy}>
                     {busy ? <Loader2 size={15} className="motion-safe:animate-spin" /> : null}
@@ -211,7 +211,7 @@ export default function LoginPage() {
               )}
 
               <p className="mt-8 border-t border-hairline-light pt-4 text-[12px] leading-relaxed text-clay-600">
-                Demo authentication. Nothing is sent by SMS; the code shown on screen is the code that works.
+                Nothing is sent by SMS here. The code shown on screen is the code that works.
               </p>
             </>
           )}

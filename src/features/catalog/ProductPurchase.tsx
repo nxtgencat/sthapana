@@ -1,31 +1,25 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { Heart, ShoppingBag, ChevronRight, PackageCheck, Truck } from 'lucide-react'
-import { toast } from 'sonner'
+import { Heart, ShoppingBag, ChevronRight, PackageCheck } from 'lucide-react'
 import type { Product } from '@/data/schemas'
 import { brand } from '@/data/brand'
-import { formatMoney, deliveryWindow } from '@/lib/money'
-import { tierLabels, categoryLabels } from '@/data/repositories/products'
+import { formatMoney } from '@/lib/money'
+import { categoryLabels } from '@/data/repositories/products'
 import { cartStore } from '@/state/cart'
 import { useUi } from '@/state/ui'
 import { useWishlist, useWishlistToggle } from '@/features/account/useWishlist'
-import { usePincode } from '@/features/checkout/usePincode'
 import { Button } from '@/ui/Button'
 import { QuantityStepper } from '@/ui/QuantityStepper'
 import { Accordion, AccordionItem } from '@/ui/Accordion'
 import { Badge } from '@/ui/Badge'
-import { Input } from '@/ui/Field'
 import { cn } from '@/lib/cn'
 
 export function ProductPurchase({ product }: { product: Product }) {
   const [qty, setQty] = useState(1)
-  const [pin, setPin] = useState('')
   const setCartOpen = useUi((s) => s.setCartOpen)
   const wishlist = useWishlist()
   const toggleWish = useWishlistToggle()
   const saved = (wishlist.data ?? []).includes(product.id)
-  const pincodeQuery = usePincode(pin)
-  const serviceable = pincodeQuery.data
   const stock = product.stock
 
   function addToCart() {
@@ -35,14 +29,10 @@ export function ProductPurchase({ product }: { product: Product }) {
       qty,
       productName: product.name,
       productSlug: product.slug,
-      tier: tierLabels[product.tier],
       unitPaise: product.pricePaise,
       image: product.image,
     })
     setCartOpen(true)
-    toast(`${product.name} added`, {
-      description: `${tierLabels[product.tier]} · ${formatMoney(product.pricePaise)}`,
-    })
   }
 
   return (
@@ -100,9 +90,6 @@ export function ProductPurchase({ product }: { product: Product }) {
         ) : (
           <Badge tone="success">In stock</Badge>
         )}
-        <span className="text-[12px] text-clay-600">
-          {product.rating.average.toFixed(1)} · {product.rating.count} reviews (demo)
-        </span>
       </div>
 
       <div className="my-6 h-px bg-hairline-light" />
@@ -116,12 +103,8 @@ export function ProductPurchase({ product }: { product: Product }) {
           label={`quantity of ${product.name}`}
         />
         {stock === 0 ? (
-          <Button
-            variant="light-outline"
-            className="flex-1"
-            onClick={() => toast('We will let you know', { description: 'Notify-me is a demo action in this build.' })}
-          >
-            Notify me when it returns
+          <Button variant="light-outline" className="flex-1" disabled>
+            Sold out
           </Button>
         ) : (
           <Button variant="light" className="min-w-[190px] flex-1" onClick={addToCart}>
@@ -134,52 +117,6 @@ export function ProductPurchase({ product }: { product: Product }) {
         <PackageCheck size={13} strokeWidth={1.7} />
         {brand.shipping.promise}. {brand.shipping.note}
       </p>
-
-      <div className="mt-6 rounded-[10px] border border-hairline-light p-4">
-        <label htmlFor="pincode" className="flex items-center gap-1.5 text-[12.5px] font-medium text-clay-800">
-          <Truck size={13} strokeWidth={1.7} />
-          Check delivery
-        </label>
-        <div className="mt-2 flex gap-2">
-          <Input
-            id="pincode"
-            tone="light"
-            value={pin}
-            onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
-            placeholder="6-digit pincode"
-            inputMode="numeric"
-            className="h-10 text-[14px]"
-            aria-describedby="pincode-note"
-          />
-          <Button
-            variant="light-outline"
-            size="sm"
-            className="h-10 shrink-0 px-4"
-            onClick={() => void pincodeQuery.refetch()}
-            disabled={pin.length !== 6 || pincodeQuery.isFetching}
-          >
-            {pincodeQuery.isFetching ? 'Checking' : 'Check'}
-          </Button>
-        </div>
-        <p id="pincode-note" className="mt-2 text-[12px] leading-snug" aria-live="polite">
-          {pin.length === 6 && pincodeQuery.isSuccess && !serviceable ? (
-            <span className="text-kumkum-500">
-              We do not deliver to {pin} yet. Write to us and we will look at it.
-            </span>
-          ) : serviceable ? (
-            <span className="text-tulsi-700">
-              Delivers to {serviceable.city} in {serviceable.etaStandardDays}–{serviceable.etaStandardDays + 1}{' '}
-              days{serviceable.express ? ' · express available' : ''}
-              {serviceable.cod ? ' · COD available' : ''}.
-            </span>
-          ) : (
-            <span className="text-clay-600">
-              Dispatched in {brand.shipping.dispatchDays}–3 business days. Standard delivery{' '}
-              {deliveryWindow(brand.shipping.standardDays)}.
-            </span>
-          )}
-        </p>
-      </div>
 
       <Accordion type="multiple" className="mt-6 border-t border-hairline-light">
         <AccordionItem tone="light" value="material" trigger="Material and finish">

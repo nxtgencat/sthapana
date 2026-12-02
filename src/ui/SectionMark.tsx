@@ -7,7 +7,7 @@ export function SectionMark({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-2.5 text-[11.5px] text-gold-500 ${className ?? ''}`}
+      className={`inline-flex items-center gap-2.5 text-[12px] text-gold-500 ${className ?? ''}`}
     >
       <span className="inline-block h-px w-6 bg-gold-500/50" aria-hidden="true" />
       {children}

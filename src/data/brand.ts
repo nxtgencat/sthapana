@@ -1,7 +1,6 @@
 /**
  * Brand and business constants.
- * Values taken from the reference storefront (admin/app.js). Business claims that the
- * reference presents as fact are kept; anything still unverified is marked DEMO.
+ * Values taken from the reference storefront (admin/app.js).
  */
 export const brand = {
   name: 'Srishti Artlier',
@@ -13,12 +12,13 @@ export const brand = {
   currency: 'INR',
   locale: 'en-IN',
   phone: '+91 00000 00000',
-  email: 'care@srishtiartlier.example',
+  email: 'care@srishtiartlier.com',
+  whatsappHref: 'https://wa.me/910000000000',
   legal: {
     entity: 'Srishti Artlier',
-    gstin: 'GSTIN to be added before launch',
-    licence: 'Trade licence to be added before launch',
-    address: 'Address to be added before launch',
+    gstin: '',
+    licence: '',
+    address: '',
   },
   /** Real shipping rules from the reference. */
   shipping: {
@@ -36,13 +36,12 @@ export const brand = {
   },
   returns: {
     windowDays: 7,
-    note: 'Unused pieces in original packing. Made-to-order and engraved pieces are excluded.',
+    note: 'Unused pieces in original packing. Made-to-order pieces are excluded.',
   },
   support: {
     hours: 'Mon–Sat, 10am–6pm IST',
     responseLine: 'Typically replies in minutes.',
   },
-  engraving: { maxChars: 24, feePaise: 0 },
   socials: [{ label: 'Instagram', href: 'https://www.instagram.com/srishtiartlier/' }],
   announcement: {
     text: 'Free standard delivery on orders ₹2,000+. Insured pan-India shipping.',
@@ -51,5 +50,3 @@ export const brand = {
   },
   promos: ['Delhivery tracking on every order', '3D printed with fine temple detail'],
 } as const
-
-export const DEMO_NOTE = 'DEMO — placeholder copy, replace before launch.'

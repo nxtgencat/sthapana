@@ -1,7 +1,6 @@
 /**
- * Payment repository. A stub that behaves like a gateway: latency, success,
- * declines on a demo card ending 0002 and on a VPA containing "fail".
- * Cashfree replaces this single module in phase 2.
+ * Payment repository. Behaves like a gateway: latency, success, and declines
+ * on a card ending 0002 or a VPA containing "fail".
  */
 import { delay } from '../network'
 
@@ -39,13 +38,13 @@ export async function charge(request: PaymentRequest): Promise<PaymentResult> {
     case 'card': {
       const digits = (request.cardNumber ?? '').replace(/\s/g, '')
       if (!/^\d{16}$/.test(digits)) {
-        return { ok: false, code: 'invalid', message: 'Enter a 16-digit demo card number.' }
+        return { ok: false, code: 'invalid', message: 'Enter a 16-digit card number.' }
       }
       if (!/^\d{4}$/.test(request.cardCvc ?? '') || !/^\d{4}$/.test((request.cardExpiry ?? '').slice(0, 2) + (request.cardExpiry ?? '').slice(-2))) {
         return { ok: false, code: 'invalid', message: 'Check the expiry and CVC.' }
       }
       if (digits.endsWith('0002')) {
-        return { ok: false, code: 'declined', message: 'The card was declined by the demo issuer. Try another card.' }
+        return { ok: false, code: 'declined', message: 'The card was declined. Try another card.' }
       }
       return { ok: true, reference: `CARD-${digits.slice(-4)}`, label: `Card ending ${digits.slice(-4)}` }
     }

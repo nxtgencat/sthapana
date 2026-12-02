@@ -1,6 +1,5 @@
 import { useParams } from 'react-router'
 import { ShoppingBag } from 'lucide-react'
-import { toast } from 'sonner'
 import type { Product } from '@/data/schemas'
 import { useProduct, useRelated } from '@/features/catalog/queries'
 import { ProductPurchase } from '@/features/catalog/ProductPurchase'
@@ -9,7 +8,6 @@ import { useQuickAdd } from '@/features/cart/useQuickAdd'
 import { Skeleton } from '@/ui/Skeleton'
 import { ErrorState } from '@/ui/EmptyState'
 import { formatMoney } from '@/lib/money'
-import { tierLabels } from '@/data/repositories/products'
 import { cartStore } from '@/state/cart'
 import { useUi } from '@/state/ui'
 import { Button } from '@/ui/Button'
@@ -52,19 +50,13 @@ export default function ProductPage() {
     <div className="container-page py-8 lg:py-10">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:h-fit">
-          <div className="crimson-velvet overflow-hidden rounded-[14px] border border-hairline-light">
-            <div className="relative aspect-square max-h-[62svh] w-full">
-              <div
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(56%_46%_at_50%_58%,color-mix(in_srgb,var(--color-velvet-glow)_26%,transparent),transparent_72%)]"
-                aria-hidden="true"
+          <div className="overflow-hidden rounded-[14px] border border-hairline-light bg-sandal-100">
+            <div className="relative aspect-square w-full">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-full w-full object-cover"
               />
-              {product.image ? (
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="relative h-full w-full object-contain p-[6%]"
-                />
-              ) : null}
             </div>
           </div>
         </div>
@@ -112,12 +104,10 @@ function MobileBar({ product, setCartOpen }: { product: Product; setCartOpen: (v
               qty: 1,
               productName: product.name,
               productSlug: product.slug,
-              tier: tierLabels[product.tier],
               unitPaise: product.pricePaise,
               image: product.image,
             })
             setCartOpen(true)
-            toast(`${product.name} added`)
           }}
         >
           <ShoppingBag size={14} strokeWidth={1.9} />

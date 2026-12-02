@@ -8,14 +8,11 @@ export interface PricingProduct {
   name: string
   slug: string
   pricePaise: number
-  engravable: boolean
 }
 
 export interface PricingLine {
   productId: string
   qty: number
-  engraving?: string
-  giftWrap?: boolean
 }
 
 export interface PricingCoupon {
@@ -48,19 +45,6 @@ export function cartSubtotalPaise(lines: PricingLine[], products: PricingProduct
   }, 0)
 }
 
-/** Wrap is charged per wrapped unit, and only for lines that still resolve. */
-export function giftWrapTotalPaise(
-  lines: PricingLine[],
-  products: PricingProduct[],
-  feePaise: number,
-): number {
-  return lines.reduce((sum, line) => {
-    if (!line.giftWrap) return sum
-    if (!resolve(line, products)) return sum
-    const qty = Math.max(0, Math.min(Math.floor(line.qty), MAX_QTY))
-    return sum + qty * feePaise
-  }, 0)
-}
 
 export function cartUnits(lines: PricingLine[], products: PricingProduct[]): number {
   return lines.reduce((sum, line) => {
@@ -156,18 +140,8 @@ export function codEligibility(input: {
   return { ok: true }
 }
 
-export function engravingError(value: string, max = 24): string | null {
-  if (!value) return null
-  if (value.length > max) return `Up to ${max} characters`
-  return null
-}
-
 function sameLine(a: PricingLine, b: PricingLine): boolean {
-  return (
-    a.productId === b.productId &&
-    (a.engraving ?? '') === (b.engraving ?? '') &&
-    Boolean(a.giftWrap) === Boolean(b.giftWrap)
-  )
+  return a.productId === b.productId
 }
 
 export function addLine(lines: PricingLine[], next: PricingLine): PricingLine[] {

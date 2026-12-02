@@ -26,7 +26,6 @@ import { validateUpi, validators } from '@/features/checkout/validate'
 import { charge } from '@/data/repositories/payments'
 import { placeOrder } from '@/data/repositories/orders'
 import { saveAddress } from '@/data/repositories/users'
-import { tierLabels } from '@/data/repositories/products'
 
 export default function CheckoutPage() {
   const navigate = useNavigate()
@@ -123,7 +122,7 @@ export default function CheckoutPage() {
     }
     if (draft.payment === 'card') {
       if (!validators.card(draft.cardNumber)) {
-        setError('Enter a 16-digit demo card number.')
+        setError('Enter a 16-digit card number.')
         return
       }
       if (!/^\d{2}\/\d{2}$/.test(draft.cardExpiry) || !/^\d{3,4}$/.test(draft.cardCvc)) {
@@ -159,7 +158,6 @@ export default function CheckoutPage() {
           return {
             productId: line.productId,
             name: line.productName ?? product?.name ?? '',
-            tier: product ? tierLabels[product.tier] : line.tier ?? '',
             qty: line.qty,
             unitPricePaise: unit,
             lineTotalPaise: unit * line.qty,
@@ -180,11 +178,9 @@ export default function CheckoutPage() {
               : `${brand.shipping.standardDays[0]}–${brand.shipping.standardDays[1]} working days`,
           feePaise: orderTotals.shippingPaise,
         },
-        gift: { wrap: false, message: '', hidePrices: false },
         amounts: {
           subtotalPaise: orderTotals.subtotalPaise,
           discountPaise: orderTotals.discountPaise,
-          giftWrapPaise: 0,
           shippingPaise: orderTotals.shippingPaise,
           codFeePaise: orderTotals.codFeePaise,
           totalPaise: orderTotals.totalPaise,

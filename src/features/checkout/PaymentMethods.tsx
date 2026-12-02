@@ -2,6 +2,7 @@ import { brand } from '@/data/brand'
 import { formatMoney } from '@/lib/money'
 import type { PaymentMethod } from '@/data/repositories/payments'
 import { Input } from '@/ui/Field'
+import { Select } from '@/ui/Select'
 import { cn } from '@/lib/cn'
 import { validateUpi } from './validate'
 
@@ -58,7 +59,7 @@ export function PaymentMethods({
             key={method.id}
             className={cn(
               'flex cursor-pointer items-start gap-2.5 rounded-[8px] border p-3 transition-colors',
-              payment === method.id ? 'border-kumkum-500/50 bg-sandal-50' : 'border-hairline-light',
+              payment === method.id ? 'border-kumkum-500/50 bg-sandal-50' : 'border-hairline-light hover:border-clay-800/25',
               method.disabled && 'cursor-not-allowed opacity-45',
             )}
           >
@@ -72,7 +73,7 @@ export function PaymentMethods({
             />
             <span className="text-[12.5px] leading-snug text-clay-800">
               {method.label}
-              <span className="block text-[11.5px] text-clay-600">
+              <span className="block text-[12px] text-clay-600">
                 {method.disabled ? 'Not available at this pincode' : method.line}
               </span>
             </span>
@@ -99,11 +100,9 @@ export function PaymentMethods({
             />
             <p
               id="upi-note"
-              className={cn('mt-1.5 text-[11.5px]', upiInvalid ? 'text-kumkum-500' : 'text-clay-600')}
+              className={cn('mt-1.5 text-[12px]', upiInvalid ? 'text-kumkum-500' : 'text-clay-600')}
             >
-              {upiInvalid
-                ? 'Enter a UPI ID in the form name@bank.'
-                : 'Demo: demo@okhdfc succeeds. A VPA containing “fail” declines.'}
+              {upiInvalid ? 'Enter a UPI ID in the form name@bank.' : 'You will confirm the payment in your UPI app.'}
             </p>
           </div>
         ) : payment === 'card' ? (
@@ -125,7 +124,7 @@ export function PaymentMethods({
                       .trim(),
                   )
                 }
-                placeholder="4111 1111 1111 1111"
+                placeholder="1234 5678 9012 3456"
                 inputMode="numeric"
                 className="mt-1.5 h-10 text-[14px]"
                 autoComplete="cc-number"
@@ -161,25 +160,22 @@ export function PaymentMethods({
                 autoComplete="cc-csc"
               />
             </div>
-            <p className="text-[11.5px] text-clay-600 sm:col-span-2">
-              Demo card 4111 1111 1111 1111 succeeds. A card ending 0002 declines.
-            </p>
           </div>
         ) : payment === 'netbanking' ? (
           <div>
             <label htmlFor="bank" className="text-[12px] font-medium text-clay-800">
               Bank
             </label>
-            <select
-              id="bank"
-              value={bank}
-              onChange={(e) => onBankChange(e.target.value)}
-              className="mt-1.5 h-10 w-full rounded-[10px] border border-hairline-light bg-white px-3 text-[14px] text-clay-800 outline-none focus:border-kumkum-500/60"
-            >
-              {banks.map((b) => (
-                <option key={b}>{b}</option>
-              ))}
-            </select>
+            <div className="mt-1.5">
+              <Select
+                id="bank"
+                value={bank}
+                onValueChange={onBankChange}
+                options={banks.map((b) => ({ value: b, label: b }))}
+                aria-label="Bank"
+                className="h-10 w-full rounded-[10px] px-3"
+              />
+            </div>
           </div>
         ) : (
           <p className="rounded-[8px] border border-hairline-light bg-sandal-50 p-3 text-[12px] leading-relaxed text-clay-600">

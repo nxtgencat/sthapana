@@ -1,14 +1,11 @@
-const STORAGE = 'srishti-cart-v1'
+const STORAGE = 'srishti-cart-v2'
 
 export interface CartLineState {
   productId: string
   qty: number
-  engraving?: string
-  giftWrap?: boolean
   /** Cached display fields so the drawer renders before products load. */
   productName?: string
   productSlug?: string
-  tier?: string
   unitPaise?: number
   image?: string | null
 }
@@ -20,7 +17,7 @@ interface Persisted {
 }
 
 function load(): Persisted {
-  const empty = { lines: [], note: '', couponCode: null }
+  const empty: Persisted = { lines: [], note: '', couponCode: null }
   if (typeof localStorage === 'undefined') return empty
   try {
     const raw = localStorage.getItem(STORAGE)
@@ -58,12 +55,7 @@ export const cartStore = {
     return () => subscribers.delete(fn)
   },
   add(line: CartLineState) {
-    const index = state.lines.findIndex(
-      (l) =>
-        l.productId === line.productId &&
-        (l.engraving ?? '') === (line.engraving ?? '') &&
-        Boolean(l.giftWrap) === Boolean(line.giftWrap),
-    )
+    const index = state.lines.findIndex((l) => l.productId === line.productId)
     if (index === -1) {
       emit({ lines: [...state.lines, { ...line, qty: Math.min(Math.max(line.qty, 1), 99) }] })
       return

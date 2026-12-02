@@ -1,5 +1,4 @@
 import { create } from 'zustand'
-import type { GiftOptions } from '../data/schemas'
 import type { PaymentMethod } from '../data/repositories/payments'
 
 export interface CheckoutDraft {
@@ -16,8 +15,6 @@ export interface CheckoutDraft {
   cardExpiry: string
   cardCvc: string
   bank: string
-  gift: GiftOptions
-  giftWrapAll: boolean
   note: string
   clientKey: string
 }
@@ -46,8 +43,6 @@ export const useCheckout = create<CheckoutState>((set) => ({
   cardExpiry: '',
   cardCvc: '',
   bank: 'HDFC Bank',
-  gift: { wrap: false, message: '', hidePrices: false },
-  giftWrapAll: false,
   note: '',
   clientKey: makeKey(),
   set: (patch) => set(patch),

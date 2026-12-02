@@ -58,10 +58,9 @@ export default function AccountOrderDetailPage() {
                   <div className="min-w-0">
                     <p className="text-[13px] text-clay-800">{item.name}</p>
                     <p className="text-[12px] text-clay-600">
-                      Size {item.tier} · ×{item.qty}
+                      ×{item.qty}
                     </p>
-                    {item.giftWrap ? <p className="text-[11px] text-clay-600">Gift wrapped</p> : null}
-                  </div>
+                        </div>
                   <p className="num shrink-0 text-[12.5px] text-clay-800">{formatMoney(item.lineTotalPaise)}</p>
                 </li>
               ))}
@@ -69,7 +68,6 @@ export default function AccountOrderDetailPage() {
             <div className="mt-2 space-y-1.5 border-t border-hairline-light pt-3 text-[12.5px]">
               <Row label="Subtotal" value={formatMoney(order.amounts.subtotalPaise)} />
               {order.amounts.discountPaise > 0 ? <Row label={`Discount ${order.couponCode ?? ''}`} value={`−${formatMoney(order.amounts.discountPaise)}`} /> : null}
-              {order.amounts.giftWrapPaise > 0 ? <Row label="Gift wrap" value={formatMoney(order.amounts.giftWrapPaise)} /> : null}
               <Row label="Shipping" value={order.amounts.shippingPaise === 0 ? 'Free' : formatMoney(order.amounts.shippingPaise)} />
               {order.amounts.codFeePaise > 0 ? <Row label="COD fee" value={formatMoney(order.amounts.codFeePaise)} /> : null}
               <div className="flex justify-between border-t border-hairline-light pt-2">
@@ -132,7 +130,7 @@ function InvoiceStub() {
       </div>
       {open ? (
         <p className="mt-3 rounded-[6px] bg-sandal-100 p-3 text-[12px] leading-relaxed text-clay-600">
-          DEMO invoice stub. GSTIN, registered address, HSN codes and the tax breakup must be added by the client’s
+          Invoice stub. GSTIN, registered address, HSN codes and the tax breakup are issued with the dispatch note.
           accountant before launch.
         </p>
       ) : null}

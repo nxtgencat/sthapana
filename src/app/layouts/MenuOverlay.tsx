@@ -4,13 +4,14 @@ import { X } from 'lucide-react'
 import { useCollections } from '@/features/catalog/useCollections'
 import { useUi } from '@/state/ui'
 import { useAuth } from '@/state/auth'
+import { brand } from '@/data/brand'
 import { cn } from '@/lib/cn'
 
 const links = [
   { label: 'Shop all', to: '/shop' },
-  { label: 'Craft', to: '/craft' },
+  { label: 'Our story', to: '/craft' },
+  { label: 'Contact', to: '/contact' },
   { label: 'Your account', to: '/account' },
-  { label: 'Help', to: '/help' },
 ]
 
 export function MenuOverlay() {
@@ -93,10 +94,18 @@ export function MenuOverlay() {
         </div>
 
         <div className="mt-auto pb-8 pt-5">
+          <a
+            href={brand.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[14px] font-medium text-kumkum-500"
+          >
+            Message the studio
+          </a>
           <Link
             to={user ? '/account' : '/login'}
             onClick={() => setOpen(false)}
-            className="text-[14px] font-medium text-kumkum-500"
+            className="mt-3 block text-[14px] text-clay-600"
           >
             {user ? 'Your account' : 'Sign in with your phone'}
           </Link>

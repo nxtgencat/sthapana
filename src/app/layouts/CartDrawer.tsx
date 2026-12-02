@@ -9,7 +9,6 @@ import { Sheet } from '@/ui/Sheet'
 import { Button } from '@/ui/Button'
 import { QuantityStepper } from '@/ui/QuantityStepper'
 import { formatMoney } from '@/lib/money'
-import { tierLabels } from '@/data/repositories/products'
 
 export function CartDrawer() {
   const open = useUi((s) => s.cartOpen)
@@ -89,7 +88,7 @@ export function CartDrawer() {
               const image = product?.image ?? line.image ?? null
               return (
                 <li key={`${line.productId}-${index}`} className="flex gap-3 py-4">
-                  <div className="crimson-velvet w-[68px] shrink-0 overflow-hidden rounded-[8px] border border-hairline-light">
+                  <div className="w-[68px] shrink-0 overflow-hidden rounded-[8px] border border-hairline-light bg-sandal-100">
                     {image ? <img src={image} alt="" className="aspect-square h-full w-full object-cover" /> : <div className="aspect-square" />}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -97,9 +96,6 @@ export function CartDrawer() {
                       <div className="min-w-0">
                         <p className="truncate text-[13.5px] font-medium text-clay-800">
                           {line.productName ?? product?.name}
-                        </p>
-                        <p className="mt-0.5 text-[12px] text-clay-600">
-                          {product ? tierLabels[product.tier] : line.tier}
                         </p>
                       </div>
                       <button

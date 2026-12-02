@@ -30,7 +30,7 @@ export default function OrderConfirmationPage() {
       <div className="container-page py-20">
         <ErrorState
           title="That order is not on this device"
-          body="Orders are stored in this browser for the demo. If you cleared site data, the order is gone."
+          body="Orders are stored in this browser. If you cleared site data, the order is gone."
         />
         <div className="mt-6">
           <Link to="/shop" className="text-[13px] text-gold-700 underline decoration-hairline-light underline-offset-4">
@@ -95,7 +95,7 @@ export default function OrderConfirmationPage() {
                   <div className="min-w-0">
                     <p className="text-[13.5px] text-clay-800">{item.name}</p>
                     <p className="text-[12px] text-clay-600">
-                      Size {item.tier} · ×{item.qty}
+                      ×{item.qty}
                     </p>
                   </div>
                   <p className="num shrink-0 text-[13px] text-clay-800">{formatMoney(item.lineTotalPaise)}</p>
@@ -107,7 +107,6 @@ export default function OrderConfirmationPage() {
               {order.amounts.discountPaise > 0 ? (
                 <SummaryRow label={`Discount ${order.couponCode ?? ''}`} value={`−${formatMoney(order.amounts.discountPaise)}`} />
               ) : null}
-              {order.amounts.giftWrapPaise > 0 ? <SummaryRow label="Gift wrap" value={formatMoney(order.amounts.giftWrapPaise)} /> : null}
               <SummaryRow label={`${order.delivery.label} shipping`} value={order.amounts.shippingPaise === 0 ? 'Free' : formatMoney(order.amounts.shippingPaise)} />
               {order.amounts.codFeePaise > 0 ? <SummaryRow label="COD fee" value={formatMoney(order.amounts.codFeePaise)} /> : null}
               <div className="flex items-baseline justify-between border-t border-hairline-light pt-2.5">
@@ -136,9 +135,6 @@ export default function OrderConfirmationPage() {
               <p className="text-[11px] text-clay-600">Dispatch</p>
               <p className="mt-2 text-[13px] leading-relaxed text-clay-800">{order.delivery.windowLabel}</p>
               <p className="mt-1 text-[12px] text-clay-600">{order.delivery.label} · processed within two working days.</p>
-              {order.gift.message ? (
-                <p className="mt-3 border-t border-hairline-light pt-2 text-[12px] italic text-clay-600">“{order.gift.message}”</p>
-              ) : null}
             </div>
           </div>
 

@@ -1,7 +1,6 @@
 import type { Collection } from '../schemas'
 
 const img = (id: string) => `/media/products/${id}.jpg`
-const cut = (id: string) => `/media/products/${id}-cutout.png`
 
 /**
  * The four sacred realms from the reference storefront.
@@ -54,4 +53,4 @@ export const collections: Collection[] = [
   },
 ]
 
-export { img, cut }
+export { img }

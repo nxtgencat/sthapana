@@ -1,15 +1,13 @@
 import { useNavigate } from 'react-router'
-import { useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import type { Product } from '@/data/schemas'
+import { formatMoney } from '@/lib/money'
 import { cartStore } from '@/state/cart'
 import { useUi } from '@/state/ui'
-import { tierLabels } from '@/data/repositories/products'
 
 export function useQuickAdd() {
   const navigate = useNavigate()
   const setCartOpen = useUi((s) => s.setCartOpen)
-  const client = useQueryClient()
 
   return (product: Product) => {
     if (product.stock === 0) {
@@ -24,14 +22,14 @@ export function useQuickAdd() {
       qty: 1,
       productName: product.name,
       productSlug: product.slug,
-      tier: tierLabels[product.tier],
       unitPaise: product.pricePaise,
       image: product.image,
     })
-    void client.invalidateQueries({ queryKey: ['catalog'] })
-    setCartOpen(true)
+    // From a card, the drawer would cover the grid the customer is browsing.
+    // A toast confirms the add and offers the cart in one step.
     toast(`${product.name} added`, {
-      description: `${tierLabels[product.tier]} · ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(product.pricePaise / 100)}`,
+      description: `${formatMoney(product.pricePaise)} · 1 piece`,
+      action: { label: 'View cart', onClick: () => setCartOpen(true) },
     })
   }
 }

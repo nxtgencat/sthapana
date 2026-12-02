@@ -7,7 +7,6 @@ import { useCheckoutTotals } from './useCheckoutTotals'
 import { useCheckout } from '@/state/checkout'
 import { Button } from '@/ui/Button'
 import { cn } from '@/lib/cn'
-import { tierLabels } from '@/data/repositories/products'
 
 export function OrderSummary({
   onPlaceOrder,
@@ -53,7 +52,7 @@ export function OrderSummary({
             const unit = product?.pricePaise ?? line.unitPaise ?? 0
             return (
               <li key={`${line.productId}-${i}`} className="flex gap-3 py-3 first:pt-0">
-                <div className="crimson-velvet w-12 shrink-0 overflow-hidden rounded-[6px] border border-hairline-light">
+                <div className="w-12 shrink-0 overflow-hidden rounded-[6px] border border-hairline-light bg-sandal-100">
                   {product?.image ?? line.image ? (
                     <img src={product?.image ?? line.image ?? ''} alt="" className="aspect-square h-full w-full object-cover" />
                   ) : (
@@ -63,7 +62,7 @@ export function OrderSummary({
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[12.5px] text-clay-800">{line.productName ?? product?.name}</p>
                   <p className="text-[12px] text-clay-600">
-                    {product ? tierLabels[product.tier] : line.tier} · ×{line.qty}
+                    ×{line.qty}
                   </p>
                 </div>
                 <p className="num shrink-0 text-[12.5px] text-clay-800">{formatMoney(unit * line.qty)}</p>
@@ -130,9 +129,6 @@ export function OrderSummary({
 
         <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-clay-600">
           <ShieldCheck size={13} strokeWidth={1.7} className="mt-0.5 shrink-0" />
-          Demo checkout. No real payment is taken and no card details leave this page.
-        </p>
-        <p className="mt-1.5 text-[12px] leading-snug text-clay-600">
           {brand.shipping.promise}. {brand.shipping.note}
         </p>
       </div>

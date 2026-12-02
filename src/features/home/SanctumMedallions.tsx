@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { useCollections } from '@/features/catalog/useCollections'
 import { useQuery } from '@tanstack/react-query'
-import { getHomepool } from '@/data/repositories/products'
+import { getAllProducts } from '@/data/repositories/products'
 import { Reveal } from '@/motion/Reveal'
 
 /** A thin gold prabhavali ring drawn as SVG, rotating on hover. */
@@ -40,7 +40,7 @@ function Halo() {
 
 export function SanctumMedallions() {
   const collections = useCollections()
-  const products = useQuery({ queryKey: ['sanctum-pool'], queryFn: getHomepool, staleTime: 10 * 60_000 })
+  const products = useQuery({ queryKey: ['sanctum-pool'], queryFn: getAllProducts, staleTime: 10 * 60_000 })
   const countFor = (slug: string) => (products.data ?? []).filter((p) => p.collectionSlug === slug).length
 
   return (

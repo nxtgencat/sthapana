@@ -6,8 +6,6 @@ export interface ProductFilters {
   collection?: string
   priceBand?: string
   inStock?: boolean
-  engravable?: boolean
-  tier?: string[]
 }
 
 export type SortKey = 'featured' | 'price-asc' | 'price-desc' | 'name'
@@ -22,13 +20,6 @@ export function stockState(product: Product): 'in-stock' | 'low-stock' | 'out-of
   if (product.stock === 0) return 'out-of-stock'
   if (product.stock <= 3) return 'low-stock'
   return 'in-stock'
-}
-
-/** Size bucket labels, exposed so UI never imports the fixture. */
-export const tierLabels: Record<string, string> = {
-  S: 'Small',
-  M: 'Medium',
-  L: 'Large',
 }
 
 export const categoryLabels: Record<string, string> = {
@@ -46,9 +37,7 @@ export const PRICE_BANDS = [
 
 function matches(product: Product, filters: ProductFilters): boolean {
   if (filters.collection && product.collectionSlug !== filters.collection) return false
-  if (filters.engravable && !product.engravable) return false
   if (filters.inStock && product.stock === 0) return false
-  if (filters.tier?.length && !filters.tier.includes(product.tier)) return false
   if (filters.priceBand) {
     const band = PRICE_BANDS.find((b) => b.id === filters.priceBand)
     if (band && (product.pricePaise < band.min || product.pricePaise > band.max)) return false
@@ -112,9 +101,12 @@ export async function getProductsByIds(ids: string[]): Promise<Product[]> {
 }
 
 export async function getFeatured(limit = 4): Promise<Product[]> {
-  return throughNetwork(() =>
-    products.filter((p) => p.featured).sort((a, b) => b.rating.average - a.rating.average).slice(0, limit),
-  )
+  return throughNetwork(() => products.filter((p) => p.featured).slice(0, limit))
+}
+
+/** Every product, in catalogue order. Used for counts and hero rotation. */
+export async function getAllProducts(): Promise<Product[]> {
+  return throughNetwork(() => [...products])
 }
 
 export async function getRelated(slug: string, limit = 4): Promise<Product[]> {
@@ -127,14 +119,10 @@ export async function getRelated(slug: string, limit = 4): Promise<Product[]> {
   })
 }
 
-export async function getHomepool(): Promise<Product[]> {
-  return throughNetwork(() => sortProducts(products, 'featured'))
-}
-
 export async function getHeroProducts(): Promise<Product[]> {
   return throughNetwork(() =>
     products
-      .filter((p) => p.cutout && p.heroOrder !== undefined)
+      .filter((p) => p.heroOrder !== undefined)
       .sort((a, b) => (a.heroOrder ?? 99) - (b.heroOrder ?? 99)),
   )
 }

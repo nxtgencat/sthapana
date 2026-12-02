@@ -88,7 +88,7 @@ export default function AccountPage() {
           {[
             { to: '/account/addresses', label: 'Save a delivery address' },
             { to: '/account/reminders', label: 'Add an occasion reminder' },
-            { to: '/account/payments', label: 'A demo UPI handle' },
+            { to: '/account/payments', label: 'Save a UPI handle' },
             { to: '/account/help', label: 'Get help with an order' },
           ].map((item) => (
             <Link
