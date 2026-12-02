@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@import '@fontsource/marcellus/400.css';
+@import '@fontsource/tiro-devanagari-hindi/400.css';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+
+@import './tokens.css';
+@import './base.css';
+@import './grain.css';

@@ -1,0 +1,55 @@
+/* Sanctum / Sandal tokens. One source of truth; nothing hardcodes a hex outside this file. */
+@theme {
+  --color-ink-950: #0e0907;
+  --color-ink-900: #150d0a;
+  --color-ink-800: #1e1310;
+  --color-ink-700: #2a1b16;
+  --color-kumkum-700: #7e1618;
+  --color-kumkum-500: #a3201f;
+  --color-kumkum-300: #e4695f; /* error text on dark: 6.11:1 on ink-950 */
+  --color-saffron-500: #e8871e;
+  --color-ember-400: #f2a33a;
+  --color-gold-300: #e4c98a;
+  --color-gold-500: #c9a24a;
+  --color-gold-700: #7a5c18;
+  --color-tulsi-700: #2f4a3a;
+
+  --color-sandal-50: #faf3e6;
+  --color-sandal-100: #f4e9d6;
+  --color-sandal-200: #e6d5b8;
+  --color-sandal-300: #cdb78f;
+  --color-clay-600: #6b5646;
+  --color-clay-800: #3b261b;
+
+  --color-bone: #f1e6d2;
+  --color-bone-muted: #b8a78c;
+
+  --color-hairline-dark: rgb(228 201 138 / 0.18);
+  --color-hairline-light: rgb(59 38 27 / 0.14);
+
+  --font-display: 'Marcellus', 'Tiro Devanagari Hindi', serif;
+  --font-deva: 'Tiro Devanagari Hindi', serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', monospace;
+
+  --radius-card: 14px;
+  --radius-inner: 8px;
+  --radius-ctl: 10px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-sanctum: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-lit:
+    0 0 0 1px rgb(228 201 138 / 0.16), inset 0 1px 0 rgb(255 240 210 / 0.06),
+    0 24px 60px -24px rgb(232 135 30 / 0.28);
+  --shadow-lit-hover:
+    0 0 0 1px rgb(228 201 138 / 0.34), inset 0 1px 0 rgb(255 240 210 / 0.1),
+    0 30px 80px -24px rgb(232 135 30 / 0.45);
+  --shadow-sandal:
+    0 0 0 1px rgb(59 38 27 / 0.08), 0 1px 2px rgb(59 38 27 / 0.08),
+    0 14px 30px -14px rgb(59 38 27 / 0.28);
+  --shadow-deep: 0 40px 120px -40px rgb(0 0 0 / 0.9);
+
+  --container-page: 90rem;
+}

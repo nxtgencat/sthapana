@@ -1,0 +1,48 @@
+/* Static grain: one feTurbulence tile, no animation. Prevents banding on the dark gradient fields. */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+.ember-glow {
+  background:
+    radial-gradient(
+      60% 50% at 50% 58%,
+      rgb(232 135 30 / calc(0.28 * var(--flame))),
+      rgb(163 32 31 / calc(0.12 * var(--flame))) 45%,
+      transparent 72%
+    ),
+    var(--color-ink-950);
+}
+
+.vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.55));
+}
+
+.gold-rule {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #c9a24a 20%, #e4c98a 50%, #8a6a1f 75%, transparent);
+  opacity: 0.55;
+}
+
+.media-outline-dark {
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+.media-outline-light {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
