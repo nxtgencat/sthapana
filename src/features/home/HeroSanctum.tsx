@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import { useHeroProducts } from '@/features/catalog/queries'
-import { formatMoney } from '@/lib/money'
 
 /**
  * Hero: the reference's editorial layout on the crimson velvet, with the real sculpture
@@ -78,7 +77,7 @@ export function HeroSanctum() {
             <Link
               to={`/product/${active.slug}`}
               className="group relative block overflow-hidden rounded-[16px] border border-gold-300/40 shadow-[0_30px_70px_-30px_var(--color-velvet-ink)]"
-              aria-label={`${active.name}, ${formatMoney(active.pricePaise)}`}
+              aria-label={active.name}
             >
               <div className="aspect-square w-full overflow-hidden bg-velvet-deep">
                 <img
@@ -89,10 +88,7 @@ export function HeroSanctum() {
                 />
               </div>
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-velvet-ink/85 via-velvet-ink/35 to-transparent px-4 pb-4 pt-16">
-                <div className="min-w-0">
-                  <p className="truncate font-display text-[16px] leading-tight text-white">{active.name}</p>
-                  <p className="num mt-0.5 text-[12.5px] text-white/75">{formatMoney(active.pricePaise)}</p>
-                </div>
+                <p className="min-w-0 truncate font-display text-[16px] leading-tight text-white">{active.name}</p>
                 <span className="grid size-8 shrink-0 place-items-center rounded-full border border-gold-300/50 text-gold-300 transition-colors group-hover:border-gold-300 group-hover:bg-gold-300 group-hover:text-velvet-ink">
                   <ArrowUpRight size={14} strokeWidth={2} />
                 </span>
