@@ -8,10 +8,8 @@ import { useUi } from '@/state/ui'
 import { Sheet } from '@/ui/Sheet'
 import { Button } from '@/ui/Button'
 import { QuantityStepper } from '@/ui/QuantityStepper'
-import { MediaPlaceholder } from '@/ui/Placeholder'
 import { formatMoney } from '@/lib/money'
-import { finishLabel } from '@/three/materials'
-import type { FinishId } from '@/data/schemas'
+import { tierLabels } from '@/data/repositories/products'
 
 export function CartDrawer() {
   const open = useUi((s) => s.cartOpen)
@@ -20,29 +18,43 @@ export function CartDrawer() {
   const totals = useCartTotals()
   const navigate = useNavigate()
   const remaining = totals.freeShippingRemainingPaise
-  const progress = Math.min(100, ((brand.shipping.freeThresholdPaise - remaining) / brand.shipping.freeThresholdPaise) * 100)
+  const progress = Math.min(
+    100,
+    ((brand.shipping.freeThresholdPaise - remaining) / brand.shipping.freeThresholdPaise) * 100,
+  )
 
   return (
-    <Sheet open={open} onOpenChange={setOpen} title="Your cart" description={cart.lines.length ? `${cart.lines.length} ${cart.lines.length === 1 ? 'line' : 'lines'}` : 'Empty for now'} side="right">
+    <Sheet
+      open={open}
+      onOpenChange={setOpen}
+      title="Your cart"
+      description={
+        cart.lines.length
+          ? `${cart.lines.length} ${cart.lines.length === 1 ? 'line' : 'lines'}`
+          : 'Empty for now'
+      }
+      side="right"
+      tone="light"
+    >
       {cart.lines.length === 0 ? (
         <div className="flex flex-col items-start gap-5 py-6">
-          <ShoppingBag size={26} strokeWidth={1.2} className="text-gold-500" />
-          <p className="text-[14px] leading-relaxed text-bone-muted">
-            Nothing here yet. Begin with a diya, or a set for a new home.
+          <ShoppingBag size={26} strokeWidth={1.5} className="text-kumkum-500" />
+          <p className="text-[14px] leading-relaxed text-clay-600">
+            Nothing here yet. Begin with a sculpture for the mandir.
           </p>
           <div className="flex flex-col gap-2">
             <Button
-              variant="primary"
+              variant="light"
               size="sm"
               onClick={() => {
                 setOpen(false)
-                navigate('/collections/diyas-and-lamps')
+                navigate('/collections/lord-shiva')
               }}
             >
-              Diyas and lamps
+              Lord Shiva
             </Button>
             <Button
-              variant="ghost"
+              variant="light-outline"
               size="sm"
               onClick={() => {
                 setOpen(false)
@@ -55,67 +67,62 @@ export function CartDrawer() {
         </div>
       ) : (
         <div className="flex min-h-full flex-col">
-          <div className="border-b border-hairline-dark pb-4">
-            <div className="flex items-center justify-between text-[12px] text-bone-muted">
+          <div className="border-b border-hairline-light pb-4">
+            <div className="flex items-center justify-between text-[12px] text-clay-600">
               <span>
-                {remaining === 0 ? 'Free shipping unlocked' : `${formatMoney(remaining)} to free shipping`}
+                {remaining === 0 ? 'Free delivery unlocked' : `${formatMoney(remaining)} to free delivery`}
               </span>
               <span className="num">{Math.round(progress)}%</span>
             </div>
-            <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-ink-700">
+            <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-sandal-200">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-gold-700 to-gold-300 transition-[inline-size] duration-500 ease-out"
+                className="h-full rounded-full bg-kumkum-500 transition-[inline-size] duration-500 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
           </div>
 
-          <ul className="flex flex-col divide-y divide-hairline-dark">
+          <ul className="flex flex-col divide-y divide-hairline-light">
             {cart.lines.map((line, index) => {
               const product = totals.products.find((p) => p.id === line.productId)
-              const variant = product?.variants.find((v) => v.id === line.variantId)
+              const unit = product?.pricePaise ?? line.unitPaise ?? 0
+              const image = product?.image ?? line.image ?? null
               return (
-                <li key={`${line.variantId}-${index}`} className="flex gap-3 py-4">
-                  <div className="w-[74px] shrink-0 overflow-hidden rounded-[8px] border border-hairline-dark">
-                    <MediaPlaceholder
-                      kind={line.imageHint ?? product?.procedural ?? 'diya'}
-                      aspect="square"
-                      className="rounded-[8px]"
-                    />
+                <li key={`${line.productId}-${index}`} className="flex gap-3 py-4">
+                  <div className="crimson-velvet w-[68px] shrink-0 overflow-hidden rounded-[8px] border border-hairline-light">
+                    {image ? <img src={image} alt="" className="aspect-square h-full w-full object-cover" /> : <div className="aspect-square" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="truncate text-[13.5px] font-medium text-bone">{line.productName ?? product?.name}</p>
-                        <p className="mt-0.5 text-[11.5px] text-bone-muted">
-                          {line.sizeLabel ?? variant?.sizeLabel}
-                          {line.finish ? ` · ${finishLabel(line.finish as FinishId)}` : variant ? ` · ${finishLabel(variant.finish)}` : ''}
+                        <p className="truncate text-[13.5px] font-medium text-clay-800">
+                          {line.productName ?? product?.name}
+                        </p>
+                        <p className="mt-0.5 text-[12px] text-clay-600">
+                          {product ? tierLabels[product.tier] : line.tier}
                         </p>
                         {line.engraving ? (
-                          <p className="mt-1 text-[11px] text-gold-300/80">Engraved: “{line.engraving}”</p>
+                          <p className="mt-1 text-[11px] text-gold-700">Engraved: “{line.engraving}”</p>
                         ) : null}
-                        {line.giftWrap ? (
-                          <p className="mt-0.5 text-[12px] text-bone-muted">Gift wrapped</p>
-                        ) : null}
+                        {line.giftWrap ? <p className="mt-0.5 text-[11px] text-clay-600">Gift wrapped</p> : null}
                       </div>
                       <button
                         type="button"
                         onClick={() => cartStore.remove(index)}
-                        className="shrink-0 text-[12px] text-bone-muted underline decoration-hairline-dark underline-offset-2 hover:text-bone"
+                        className="shrink-0 text-[12px] text-clay-600 underline decoration-hairline-light underline-offset-2 hover:text-clay-800"
                       >
                         Remove
                       </button>
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <QuantityStepper
+                        tone="light"
                         compact
                         value={line.qty}
                         onChange={(v) => cartStore.setQty(index, v)}
-                        label={`quantity of ${line.productName ?? product?.name ?? 'item'}`}
+                        label={`quantity of ${line.productName ?? 'item'}`}
                       />
-                      <span className="num text-[13px] text-bone">
-                        {formatMoney((variant?.pricePaise ?? 0) * line.qty)}
-                      </span>
+                      <span className="num text-[13px] text-clay-800">{formatMoney(unit * line.qty)}</span>
                     </div>
                   </div>
                 </li>
@@ -123,14 +130,15 @@ export function CartDrawer() {
             })}
           </ul>
 
-          <div className="mt-auto border-t border-hairline-dark pt-5">
+          <div className="mt-auto border-t border-hairline-light pt-5">
             <div className="flex items-baseline justify-between">
-              <span className="text-[13px] text-bone-muted">Subtotal</span>
-              <span className="num text-[18px] text-bone">{formatMoney(totals.subtotalPaise)}</span>
+              <span className="text-[13px] text-clay-600">Subtotal</span>
+              <span className="num text-[18px] text-clay-800">{formatMoney(totals.subtotalPaise)}</span>
             </div>
-            <p className="mt-1 text-[12px] text-bone-muted">Inclusive of GST. Shipping calculated at checkout.</p>
+            <p className="mt-1 text-[12px] text-clay-600">Inclusive of GST. Delivery at checkout.</p>
             <Button
               className="mt-4"
+              variant="light"
               block
               size="md"
               onClick={() => {
@@ -143,7 +151,7 @@ export function CartDrawer() {
             <Button
               className="mt-2"
               block
-              variant="outline"
+              variant="light-outline"
               size="md"
               onClick={() => {
                 setOpen(false)
@@ -155,7 +163,7 @@ export function CartDrawer() {
             <Link
               to="/shop"
               onClick={() => setOpen(false)}
-              className="mt-4 block text-center text-[12px] text-bone-muted underline decoration-hairline-dark underline-offset-4 hover:text-bone"
+              className="mt-4 block text-center text-[12px] text-clay-600 underline decoration-hairline-light underline-offset-4 hover:text-clay-800"
             >
               Continue looking
             </Link>

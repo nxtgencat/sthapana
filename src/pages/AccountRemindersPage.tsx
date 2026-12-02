@@ -78,7 +78,7 @@ export default function AccountRemindersPage() {
             <div key={reminder.id} className="flex items-center justify-between gap-3 rounded-[10px] border border-hairline-light bg-white px-4 py-3">
               <div>
                 <p className="text-[13px] text-clay-800">{reminder.name}</p>
-                <p className="text-[11.5px] text-clay-600">
+                <p className="text-[12px] text-clay-600">
                   {occasions.data?.find((o) => o.slug === reminder.occasionSlug)?.name ?? reminder.occasionSlug} ·{' '}
                   {formatDate(reminder.date)}
                 </p>

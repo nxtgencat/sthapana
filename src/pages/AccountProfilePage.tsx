@@ -55,7 +55,7 @@ export default function AccountProfilePage() {
       </form>
 
       <div className={cn('mt-6 max-w-md rounded-[12px] border border-dashed border-hairline-light p-4')}>
-        <p className="text-[11.5px] leading-relaxed text-clay-600">
+        <p className="text-[12.5px] leading-relaxed text-clay-600">
           Demo session. Profile details are stored in this browser only and are not sent anywhere.
         </p>
       </div>

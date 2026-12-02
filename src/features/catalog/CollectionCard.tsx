@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import type { Collection } from '@/data/schemas'
-import { Silhouette } from '@/ui/Placeholder'
 import { cn } from '@/lib/cn'
 
 export function CollectionCard({ collection, compact }: { collection: Collection; compact?: boolean }) {
@@ -8,11 +7,8 @@ export function CollectionCard({ collection, compact }: { collection: Collection
     return (
       <Link
         to={`/collections/${collection.slug}`}
-        className="inline-flex items-center gap-2 rounded-full border border-hairline-dark px-3 py-1.5 text-[12px] text-bone-muted transition-colors hover:border-gold-500/40 hover:text-bone"
+        className="inline-flex items-center gap-2 rounded-full border border-hairline-light px-3 py-1.5 text-[12px] text-clay-600 transition-colors hover:border-kumkum-500/40 hover:text-clay-800"
       >
-        <span className="size-4">
-          <Silhouette kind={collection.silhouette} />
-        </span>
         {collection.name}
       </Link>
     )
@@ -20,19 +16,22 @@ export function CollectionCard({ collection, compact }: { collection: Collection
   return (
     <Link
       to={`/collections/${collection.slug}`}
-      className={cn(
-        'group relative isolate flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[14px] border border-hairline-dark bg-ink-900 p-5',
-      )}
+      className={cn('group relative isolate flex min-h-[240px] flex-col justify-end overflow-hidden rounded-[14px] border border-hairline-light')}
     >
-      <div className="ember-glow absolute inset-0 opacity-50 transition-opacity duration-500 group-hover:opacity-90" />
-      <div className="absolute inset-0 grid place-items-center">
-        <div className="h-[58%] w-[38%] transition-transform duration-700 group-hover:-translate-y-1">
-          <Silhouette kind={collection.silhouette} />
-        </div>
-      </div>
-      <div className="relative">
-        <h3 className="font-display text-[20px] text-bone">{collection.name}</h3>
-        <p className="mt-1 text-[12px] text-bone-muted">{collection.line}</p>
+      {collection.cover ? (
+        <img
+          src={collection.cover}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+        />
+      ) : (
+        <div className="crimson-velvet absolute inset-0" />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-velvet-ink/85 via-velvet-ink/25 to-transparent" />
+      <div className="relative p-5">
+        <h3 className="font-display text-[20px] text-white">{collection.name}</h3>
+        <p className="mt-1 text-[12px] text-white/80">{collection.line}</p>
       </div>
     </Link>
   )

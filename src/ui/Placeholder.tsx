@@ -120,6 +120,8 @@ export function MediaPlaceholder({
   className,
   aspect = 'square',
   objectScale = 0.62,
+  src,
+  alt,
 }: {
   kind: 'diya' | 'lamp' | 'bell' | 'kalash' | 'plate' | 'stack'
   tone?: 'dark' | 'light'
@@ -127,6 +129,9 @@ export function MediaPlaceholder({
   className?: string
   aspect?: 'square' | 'portrait' | 'wide' | 'tall'
   objectScale?: number
+  /** Real product photograph. When present it replaces the SVG stand-in. */
+  src?: string | null
+  alt?: string
 }) {
   const aspects = {
     square: 'aspect-square',
@@ -143,17 +148,32 @@ export function MediaPlaceholder({
         className,
       )}
     >
-      {tone === 'dark' ? (
-        <div className="ember-glow absolute inset-0 opacity-80" aria-hidden="true" />
-      ) : null}
-      <div className="relative" style={{ height: `${objectScale * 100}%`, width: '46%' }}>
-        <Silhouette kind={kind} tone={tone} />
-      </div>
+      {src ? (
+        <img
+          src={src}
+          alt={alt ?? ''}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: 'center 42%' }}
+        />
+      ) : (
+        <>
+          {tone === 'dark' ? (
+            <div className="ember-glow absolute inset-0 opacity-80" aria-hidden="true" />
+          ) : null}
+          <div className="relative" style={{ height: `${objectScale * 100}%`, width: '46%' }}>
+            <Silhouette kind={kind} tone={tone} />
+          </div>
+        </>
+      )}
       {label ? (
         <span
           className={cn(
             'absolute bottom-3 left-3 rounded-full border px-2 py-0.5 text-[11px]',
-            tone === 'dark' ? 'border-hairline-dark text-bone-muted/80' : 'border-hairline-light text-clay-600',
+            tone === 'dark'
+              ? 'border-hairline-dark bg-ink-950/70 text-bone-muted'
+              : 'border-hairline-light bg-sandal-50/85 text-clay-600',
           )}
         >
           {label}

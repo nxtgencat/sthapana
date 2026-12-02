@@ -1,4 +1,4 @@
-import type { Address, CartLine, FinishId, Product, Reminder, User } from '../schemas'
+import type { Address, CartLine, Product, Reminder, User } from '../schemas'
 import { db } from '../seed'
 import { throughNetwork, delay } from '../network'
 
@@ -124,15 +124,11 @@ export async function payWith(input: {
 
 export function cartSnapshotSignature(lines: CartLine[]): string {
   return lines
-    .map((l) => `${l.productId}:${l.variantId}:${l.qty}:${l.engraving ?? ''}:${Number(Boolean(l.giftWrap))}`)
+    .map((l) => `${l.productId}:${l.qty}:${l.engraving ?? ''}:${Number(Boolean(l.giftWrap))}`)
     .join('|')
 }
 
-export function variantPrice(products: Product[], line: CartLine): number | null {
+export function productPrice(products: Product[], line: CartLine): number | null {
   const product = products.find((p) => p.id === line.productId)
-  if (!product) return null
-  const variant = product.variants.find((v) => v.id === line.variantId)
-  return variant ? variant.pricePaise : null
+  return product ? product.pricePaise : null
 }
-
-export const finishOrder: FinishId[] = ['antique-brass', 'matte-obsidian', 'ivory-stone', 'rosewood']

@@ -1,10 +1,8 @@
 import { z } from 'zod'
 
-export const finishIdSchema = z.enum(['antique-brass', 'matte-obsidian', 'ivory-stone', 'rosewood'])
-export type FinishId = z.infer<typeof finishIdSchema>
-
-export const proceduralKindSchema = z.enum(['diya', 'lamp', 'bell', 'kalash', 'plate', 'stack'])
-export type ProceduralKind = z.infer<typeof proceduralKindSchema>
+/** Size bucket from the reference catalogue: one size per piece, no variants. */
+export const tierSchema = z.enum(['S', 'M', 'L'])
+export type Tier = z.infer<typeof tierSchema>
 
 export const collectionSchema = z.object({
   slug: z.string(),
@@ -12,27 +10,11 @@ export const collectionSchema = z.object({
   shortName: z.string(),
   line: z.string(),
   description: z.string(),
-  /** Asymmetric home grid placement. */
-  span: z.enum(['wide', 'tall', 'standard']),
-  /** Abstract silhouette used by the CSS placeholder. */
-  silhouette: proceduralKindSchema,
   order: z.number().int(),
+  cover: z.string().nullable(),
+  thumbs: z.array(z.string()),
 })
 export type Collection = z.infer<typeof collectionSchema>
-
-export const variantSchema = z.object({
-  id: z.string(),
-  finish: finishIdSchema,
-  sizeLabel: z.string(),
-  sizeInches: z.number(),
-  dimensions: z.string(),
-  weightGrams: z.number().int(),
-  pricePaise: z.number().int().nonnegative(),
-  compareAtPaise: z.number().int().nonnegative().nullable(),
-  stock: z.number().int().nonnegative(),
-  sku: z.string(),
-})
-export type Variant = z.infer<typeof variantSchema>
 
 export const reviewSchema = z.object({
   id: z.string(),
@@ -49,23 +31,29 @@ export const productSchema = z.object({
   slug: z.string(),
   name: z.string(),
   devaName: z.string().optional(),
+  subtitle: z.string().optional(),
+  badge: z.string().optional(),
   collectionSlug: z.string(),
   line: z.string(),
   story: z.string(),
-  /** Path to a real GLB. When null the procedural form is used. */
-  model: z.string().nullable(),
-  procedural: proceduralKindSchema,
-  variants: z.array(variantSchema).min(1),
+  /** Real product photograph. */
+  image: z.string().nullable(),
+  /** Transparent cutout for the hero. */
+  cutout: z.string().nullable(),
+  /** The single size bucket. */
+  tier: tierSchema,
+  dimensions: z.string(),
+  weightGrams: z.number().int(),
+  pricePaise: z.number().int().nonnegative(),
+  stock: z.number().int().nonnegative(),
+  sku: z.string(),
   materialNotes: z.string(),
   careNotes: z.string(),
   occasionSlugs: z.array(z.string()),
-  rating: z.object({
-    average: z.number(),
-    count: z.number().int(),
-    demo: z.literal(true),
-  }),
+  rating: z.object({ average: z.number(), count: z.number().int(), demo: z.literal(true) }),
   engravable: z.boolean(),
   featured: z.boolean(),
+  heroOrder: z.number().int().optional(),
   tags: z.array(z.string()),
   reviews: z.array(reviewSchema),
 })
@@ -75,7 +63,6 @@ export const occasionSchema = z.object({
   slug: z.string(),
   name: z.string(),
   devaName: z.string().optional(),
-  /** DEMO placeholder range. Lunar calendar — verify before launch. */
   dateLabel: z.string(),
   dateStart: z.string(),
   dateEnd: z.string(),
@@ -135,7 +122,6 @@ export const engravingSchema = z
   .string()
   .max(24, 'Up to 24 characters')
   .refine((v) => !v.split('').some((ch) => ch.charCodeAt(0) < 32), 'No control characters')
-  .refine((v) => v.trim().length === 0 || v.trim().length >= 1, 'Enter text or leave empty')
 export type Engraving = z.infer<typeof engravingSchema>
 
 export const giftOptionsSchema = z.object({
@@ -147,7 +133,6 @@ export type GiftOptions = z.infer<typeof giftOptionsSchema>
 
 export const cartLineSchema = z.object({
   productId: z.string(),
-  variantId: z.string(),
   qty: z.number().int().min(1).max(99),
   engraving: z.string().max(24).optional(),
   giftWrap: z.boolean().optional(),
@@ -156,10 +141,8 @@ export type CartLine = z.infer<typeof cartLineSchema>
 
 export const orderItemSchema = z.object({
   productId: z.string(),
-  variantId: z.string(),
   name: z.string(),
-  sizeLabel: z.string(),
-  finishLabel: z.string(),
+  tier: z.string(),
   qty: z.number().int(),
   unitPricePaise: z.number().int(),
   lineTotalPaise: z.number().int(),

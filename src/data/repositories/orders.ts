@@ -1,4 +1,5 @@
 import { formatMoney } from '../../lib/money'
+import { brand } from '../brand'
 import type { Address, Order } from '../schemas'
 import { db } from '../seed'
 import { throughNetwork, NotFoundError } from '../network'
@@ -50,9 +51,9 @@ export async function placeOrder(input: PlaceOrderInput): Promise<Order> {
         ? shippingFor({
             subtotalAfterDiscountPaise: input.subtotalPaise,
             method: 'standard',
-            thresholdPaise: 299_900,
-            standardPaise: 9_900,
-            expressPaise: 24_900,
+            thresholdPaise: brand.shipping.freeThresholdPaise,
+            standardPaise: brand.shipping.standardPaise,
+            expressPaise: brand.shipping.expressPaise,
           })
         : input.delivery.feePaise
     if (Math.abs(expectedShipping - input.amounts.shippingPaise) > 1) {

@@ -1,28 +1,18 @@
 /**
  * Money math. Everything is integer paise. No floats touch a total.
- * These functions are pure so the UI, cart and checkout cannot disagree.
+ * One price per product; no variant or size pricing.
  */
-
-export interface PricingVariant {
-  id: string
-  finish: string
-  sizeLabel: string
-  pricePaise: number
-  stock: number
-  weightGrams: number
-}
 
 export interface PricingProduct {
   id: string
   name: string
   slug: string
-  variants: PricingVariant[]
+  pricePaise: number
   engravable: boolean
 }
 
 export interface PricingLine {
   productId: string
-  variantId: string
   qty: number
   engraving?: string
   giftWrap?: boolean
@@ -47,26 +37,14 @@ export function lineTotalPaise(unitPricePaise: number, qty: number): number {
 }
 
 function resolve(line: PricingLine, products: PricingProduct[]) {
-  const product = products.find((p) => p.id === line.productId)
-  if (!product) return null
-  const variant = product.variants.find((v) => v.id === line.variantId)
-  if (!variant) return null
-  return { product, variant }
+  return products.find((p) => p.id === line.productId) ?? null
 }
 
 export function cartSubtotalPaise(lines: PricingLine[], products: PricingProduct[]): number {
   return lines.reduce((sum, line) => {
-    const hit = resolve(line, products)
-    if (!hit) return sum
-    return sum + lineTotalPaise(hit.variant.pricePaise, Math.min(line.qty, MAX_QTY))
-  }, 0)
-}
-
-export function cartWeightGrams(lines: PricingLine[], products: PricingProduct[]): number {
-  return lines.reduce((sum, line) => {
-    const hit = resolve(line, products)
-    if (!hit) return sum
-    return sum + hit.variant.weightGrams * Math.min(line.qty, MAX_QTY)
+    const product = resolve(line, products)
+    if (!product) return sum
+    return sum + lineTotalPaise(product.pricePaise, Math.min(line.qty, MAX_QTY))
   }, 0)
 }
 
@@ -81,6 +59,13 @@ export function giftWrapTotalPaise(
     if (!resolve(line, products)) return sum
     const qty = Math.max(0, Math.min(Math.floor(line.qty), MAX_QTY))
     return sum + qty * feePaise
+  }, 0)
+}
+
+export function cartUnits(lines: PricingLine[], products: PricingProduct[]): number {
+  return lines.reduce((sum, line) => {
+    if (!resolve(line, products)) return sum
+    return sum + Math.min(line.qty, MAX_QTY)
   }, 0)
 }
 
@@ -102,7 +87,12 @@ export function applyCoupon(coupon: PricingCoupon, subtotalPaise: number, nowIso
 
 export type CouponResult =
   | { ok: true; code: string }
-  | { ok: false; reason: 'invalid' | 'expired' | 'minimum' | 'inactive'; message: string; minSubtotalPaise?: number }
+  | {
+      ok: false
+      reason: 'invalid' | 'expired' | 'minimum' | 'inactive'
+      message: string
+      minSubtotalPaise?: number
+    }
 
 export function validateCoupon(
   coupon: PricingCoupon,
@@ -175,7 +165,6 @@ export function engravingError(value: string, max = 24): string | null {
 function sameLine(a: PricingLine, b: PricingLine): boolean {
   return (
     a.productId === b.productId &&
-    a.variantId === b.variantId &&
     (a.engraving ?? '') === (b.engraving ?? '') &&
     Boolean(a.giftWrap) === Boolean(b.giftWrap)
   )
@@ -206,10 +195,7 @@ export interface PrunedCart {
   changed: { line: PricingLine; previousUnitPaise: number; unitPaise: number }[]
 }
 
-/**
- * Drops lines whose product or variant disappeared and reports price drift
- * so checkout can warn before taking money.
- */
+/** Drops lines whose product disappeared and reports price drift. */
 export function pruneLines(
   lines: PricingLine[],
   products: PricingProduct[],
@@ -219,15 +205,15 @@ export function pruneLines(
   const removed: PricingLine[] = []
   const changed: PrunedCart['changed'] = []
   for (const line of lines) {
-    const hit = resolve(line, products)
-    if (!hit) {
+    const product = resolve(line, products)
+    if (!product) {
       removed.push(line)
       continue
     }
     kept.push(line)
-    const before = previousPrices?.[line.variantId]
-    if (before !== undefined && before !== hit.variant.pricePaise) {
-      changed.push({ line, previousUnitPaise: before, unitPaise: hit.variant.pricePaise })
+    const before = previousPrices?.[line.productId]
+    if (before !== undefined && before !== product.pricePaise) {
+      changed.push({ line, previousUnitPaise: before, unitPaise: product.pricePaise })
     }
   }
   return { lines: kept, removed, changed }

@@ -26,7 +26,7 @@ export async function search(query: string, limit = 20): Promise<SearchResult> {
           product.collectionSlug,
           product.tags.join(' '),
           product.occasionSlugs.join(' '),
-          product.variants.map((v) => `${v.finish} ${v.sizeLabel}`).join(' '),
+          product.tier,
         ]
           .join(' ')
           .toLowerCase()
@@ -49,5 +49,5 @@ export async function search(query: string, limit = 20): Promise<SearchResult> {
 }
 
 export async function popularSearches(): Promise<string[]> {
-  return throughNetwork(() => ['diya', 'standing lamp', 'brass', 'gift set', 'housewarming', 'kalash'])
+  return throughNetwork(() => ['nataraja', 'shiva', 'lakshmi', 'temple art', 'hanuman', 'gopuram'])
 }

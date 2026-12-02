@@ -1,70 +1,57 @@
 import type { Collection } from '../schemas'
 
+const img = (id: string) => `/media/products/${id}.jpg`
+const cut = (id: string) => `/media/products/${id}-cutout.png`
+
+/**
+ * The four sacred realms from the reference storefront.
+ * Cover and thumbnails are real product photography.
+ */
 export const collections: Collection[] = [
   {
-    slug: 'murtis',
-    name: 'Murtis',
-    shortName: 'Murtis',
-    line: 'Seated and standing forms for the home mandir.',
+    slug: 'lord-shiva',
+    name: 'Lord Shiva',
+    shortName: 'Shiva',
+    line: 'The destroyer, the dancer, the first yogi.',
     description:
-      'Quiet silhouettes in brass, stone and rosewood. Each piece begins as a digital sculpt and is finished by hand after printing. Studio photography and the client’s real models replace the placeholders shown here.',
-    span: 'tall',
-    silhouette: 'stack',
+      'Adiyogi in meditation, Nataraja mid-dance, and Adhikara Nandi carrying the divine couple. Each piece is printed with fine crown and ornament detail, then inspected by hand.',
     order: 1,
+    cover: img('nataraja'),
+    thumbs: [img('aadi-yogi'), img('adhikara-nandi'), img('nataraja')],
   },
   {
-    slug: 'diyas-and-lamps',
-    name: 'Diyas and Lamps',
-    shortName: 'Diyas',
-    line: 'One flame, held steady.',
+    slug: 'devi-shakti',
+    name: 'Devi Shakti',
+    shortName: 'Devi',
+    line: 'The mother, in her many forms.',
     description:
-      'Lathe-turned diyas and standing lamps. The flame sits low and protected, so the light stays where you place it.',
-    span: 'wide',
-    silhouette: 'diya',
+      'Durga on her lion, Lakshmi with her overflowing pots, Varahi commanding the divine forces. Radiant halos and weapon detail, printed at scale.',
     order: 2,
+    cover: img('durga-ammavaru'),
+    thumbs: [img('dandanatha-varahi'), img('kanakadhara-lakshmi'), img('durga-ammavaru')],
   },
   {
-    slug: 'yantras-and-plates',
-    name: 'Yantras and Plates',
-    shortName: 'Yantras',
-    line: 'Geometry cut thin into metal.',
+    slug: 'vishnu-bhakti',
+    name: 'Vishnu & Bhakti',
+    shortName: 'Vishnu',
+    line: 'Preservation, devotion and play.',
     description:
-      'Engraved plates for a shelf or a puja table. Line work only — no printed colour, no applied imagery.',
-    span: 'standard',
-    silhouette: 'plate',
+      'Krishna triumphant over Kaliya, Hanuman in devotion, Hayagriva with the sacred book, Venkateswara of Tirumala. The bhakti line, in miniature.',
     order: 3,
+    cover: img('kaliya-krishna'),
+    thumbs: [img('sri-hanuman'), img('hayagriva'), img('sri-venkateswara-swamy')],
   },
   {
-    slug: 'bells-and-kalash',
-    name: 'Bells and Kalash',
-    shortName: 'Bells',
-    line: 'Sound and vessel.',
+    slug: 'temple-art',
+    name: 'Temple Art',
+    shortName: 'Temple',
+    line: 'Architecture, carried home.',
     description:
-      'Hand-bell forms and kalash vessels with a turned shoulder and a weighted base. The bell is tuned for a low, short ring.',
-    span: 'standard',
-    silhouette: 'bell',
+      'A two-in-one gopuram tower and the mythical Yali guardian. Compact pieces of temple architecture, printed on carved bases.',
     order: 4,
-  },
-  {
-    slug: 'temple-miniatures',
-    name: 'Temple Miniatures',
-    shortName: 'Temples',
-    line: 'A small architecture for a small room.',
-    description:
-      'Miniature sanctums and wall shelves that hold one object and one light. Built in sections, assembled by hand.',
-    span: 'standard',
-    silhouette: 'stack',
-    order: 5,
-  },
-  {
-    slug: 'gift-sets',
-    name: 'Gift Sets',
-    shortName: 'Gifts',
-    line: 'Packed to arrive without ceremony.',
-    description:
-      'A diya, a bell and a plate, boxed together with a written card. Choose the finish once and the set follows.',
-    span: 'wide',
-    silhouette: 'stack',
-    order: 6,
+    cover: img('indrajith'),
+    thumbs: [img('yelli'), img('indrajith'), img('yelli')],
   },
 ]
+
+export { img, cut }

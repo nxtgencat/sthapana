@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import { useCollections } from '@/features/catalog/useCollections'
-import { Silhouette } from '@/ui/Placeholder'
 import { cn } from '@/lib/cn'
 
 export function MegaPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -9,14 +8,14 @@ export function MegaPanel({ open, onClose }: { open: boolean; onClose: () => voi
     <div
       id="mega-panel"
       className={cn(
-        'absolute inset-x-0 top-full hidden origin-top border-b border-hairline-dark bg-ink-950/97 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] lg:block',
-        open ? 'pointer-events-auto opacity-100 translate-y-0' : 'pointer-events-none opacity-0 -translate-y-1',
+        'absolute inset-x-0 top-full hidden origin-top border-b border-hairline-light bg-white shadow-lit transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.2,0,0,1)] lg:block',
+        open ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none -translate-y-1 opacity-0',
       )}
       aria-hidden={!open}
       onMouseLeave={onClose}
     >
-      <div className="container-page py-8">
-        <div className="grid grid-cols-6 gap-5">
+      <div className="container-page py-7">
+        <div className="grid grid-cols-4 gap-5">
           {(data ?? []).map((collection) => (
             <Link
               key={collection.slug}
@@ -25,19 +24,20 @@ export function MegaPanel({ open, onClose }: { open: boolean; onClose: () => voi
               tabIndex={open ? 0 : -1}
               onClick={onClose}
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] border border-hairline-dark bg-ink-900">
-                <div className="ember-glow absolute inset-0 opacity-50 transition-opacity duration-500 group-hover:opacity-90" />
-                <div className="relative grid h-full place-items-center">
-                  <div className="h-[58%] w-[46%] transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-translate-y-1">
-                    <Silhouette kind={collection.silhouette} />
-                  </div>
-                </div>
+              <div className="crimson-velvet relative aspect-[4/3] overflow-hidden rounded-[10px]">
+                {collection.cover ? (
+                  <img
+                    src={collection.cover}
+                    alt=""
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                  />
+                ) : null}
               </div>
               <div>
-                <p className="font-display text-[16px] text-bone transition-colors group-hover:text-gold-300">
+                <p className="font-display text-[16px] text-clay-800 transition-colors group-hover:text-kumkum-500">
                   {collection.name}
                 </p>
-                <p className="mt-1 text-[12px] leading-snug text-bone-muted">{collection.line}</p>
+                <p className="mt-1 text-[12px] leading-snug text-clay-600">{collection.line}</p>
               </div>
             </Link>
           ))}

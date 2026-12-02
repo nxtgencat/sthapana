@@ -14,7 +14,7 @@ export async function listShippingMethods(input?: {
       {
         id: 'standard',
         label: 'Standard',
-        line: 'Fragile-safe packing, dispatched in 2 working days.',
+        line: 'Shock-proof foam packing, dispatched in 2–3 business days.',
         feePaise: subtotal === 0 || freeStandard ? 0 : brand.shipping.standardPaise,
         etaLabel: deliveryWindow(brand.shipping.standardDays),
         available: true,
@@ -22,7 +22,7 @@ export async function listShippingMethods(input?: {
       {
         id: 'express',
         label: 'Express',
-        line: 'Priority dispatch, same fragile-safe packing.',
+        line: 'Priority dispatch, same shock-proof packing.',
         feePaise: brand.shipping.expressPaise,
         etaLabel: deliveryWindow(brand.shipping.expressDays),
         available: input?.expressAvailable ?? true,

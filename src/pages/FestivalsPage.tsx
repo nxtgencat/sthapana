@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 import { listOccasions } from '@/data/repositories/occasions'
-import { EmberField } from '@/features/home/EmberField'
 import { Silhouette } from '@/ui/Placeholder'
 import { formatDate } from '@/lib/money'
 import { Skeleton } from '@/ui/Skeleton'
@@ -14,10 +13,9 @@ export default function FestivalsPage() {
 
   return (
     <>
-      <header className="grain relative isolate overflow-hidden border-b border-hairline-dark bg-ink-950">
+      <header className="crimson-velvet grain relative isolate overflow-hidden border-b border-hairline-dark">
         <div className="ember-glow absolute inset-0 opacity-55" aria-hidden="true" />
         <div className="vignette absolute inset-0" aria-hidden="true" />
-        <EmberField className="absolute inset-0" count={20} intensity={0.7} />
         <div className="container-page relative z-10 pb-14 pt-32 md:pt-40">
           <p className="text-[12px] text-gold-500">Festivals</p>
           <h1 className="mt-3 max-w-[20ch] font-display text-[clamp(34px,5.2vw,62px)] leading-[1.02] text-bone">

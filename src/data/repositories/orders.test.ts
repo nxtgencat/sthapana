@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import type { Order } from '@/data/schemas'
 import { placeOrder, type PlaceOrderInput } from './orders'
 import { db } from '../seed'
 
@@ -22,32 +21,30 @@ function baseInput(overrides: Partial<PlaceOrderInput> = {}): PlaceOrderInput {
     clientKey: 'ck-test-1',
     items: [
       {
-        productId: 'diya-ayana',
-        variantId: 'diya-ayana-antique-brass-4',
-        name: 'Ayana Diya',
-        sizeLabel: '4 in',
-        finishLabel: 'Antique Brass',
+        productId: 'nataraja',
+        name: 'Nataraja',
+        tier: 'L',
         qty: 1,
-        unitPricePaise: 89_900,
-        lineTotalPaise: 89_900,
+        unitPricePaise: 200_000,
+        lineTotalPaise: 200_000,
       },
     ],
     address,
     contact: { name: 'Ananya Rao', phone: '9876543210' },
-    delivery: { method: 'standard', label: 'Standard', windowLabel: '4–7 days', feePaise: 9_900 },
+    delivery: { method: 'standard', label: 'Standard', windowLabel: '5–7 days', feePaise: 0 },
     gift: { wrap: false, message: '', hidePrices: false },
     amounts: {
-      subtotalPaise: 89_900,
+      subtotalPaise: 200_000,
       discountPaise: 0,
       giftWrapPaise: 0,
-      shippingPaise: 9_900,
+      shippingPaise: 0,
       codFeePaise: 0,
-      totalPaise: 99_800,
-      gstIncludedPaise: 4_752,
+      totalPaise: 200_000,
+      gstIncludedPaise: 9_524,
     },
     couponCode: null,
     payment: { method: 'upi', label: 'UPI', reference: 'UPI-TEST' },
-    subtotalPaise: 89_900,
+    subtotalPaise: 200_000,
     method: 'standard',
     pincodeCod: true,
     codLimitPaise: 1_000_000,
@@ -84,7 +81,16 @@ describe('placeOrder', () => {
     await expect(
       placeOrder(
         baseInput({
-          amounts: { ...baseInput().amounts, shippingPaise: 0, totalPaise: 89_900 },
+          subtotalPaise: 50_000,
+          amounts: {
+            subtotalPaise: 50_000,
+            discountPaise: 0,
+            giftWrapPaise: 0,
+            shippingPaise: 0,
+            codFeePaise: 0,
+            totalPaise: 50_000,
+            gstIncludedPaise: 2_381,
+          },
         }),
       ),
     ).rejects.toThrow(/Shipping changed/)
@@ -95,6 +101,9 @@ describe('placeOrder', () => {
       placeOrder(
         baseInput({
           payment: { method: 'cod', label: 'Cash on delivery', reference: 'COD-TEST' },
+          subtotalPaise: 2_000_000,
+          method: 'express',
+          delivery: { method: 'express', label: 'Express', windowLabel: '2–4 days', feePaise: 24_900 },
           amounts: {
             subtotalPaise: 2_000_000,
             discountPaise: 0,
@@ -104,9 +113,6 @@ describe('placeOrder', () => {
             totalPaise: 2_032_400,
             gstIncludedPaise: 96_781,
           },
-          subtotalPaise: 2_000_000,
-          method: 'express',
-          delivery: { method: 'express', label: 'Express', windowLabel: '2–3 days', feePaise: 24_900 },
         }),
       ),
     ).rejects.toThrow(/Cash on delivery is limited/)
@@ -123,5 +129,3 @@ describe('placeOrder', () => {
     ).rejects.toThrow(/not available at this pincode/)
   })
 })
-
-export type { Order }

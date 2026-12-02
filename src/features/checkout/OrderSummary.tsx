@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { Loader2, ShieldCheck } from 'lucide-react'
 import { brand } from '@/data/brand'
 import { formatMoney } from '@/lib/money'
@@ -8,9 +7,7 @@ import { useCheckoutTotals } from './useCheckoutTotals'
 import { useCheckout } from '@/state/checkout'
 import { Button } from '@/ui/Button'
 import { cn } from '@/lib/cn'
-import { MediaPlaceholder } from '@/ui/Placeholder'
-import { finishLabel } from '@/three/materials'
-import type { FinishId } from '@/data/schemas'
+import { tierLabels } from '@/data/repositories/products'
 
 export function OrderSummary({
   onPlaceOrder,
@@ -36,14 +33,14 @@ export function OrderSummary({
   const [openItems, setOpenItems] = useState(false)
 
   return (
-    <div className={cn('on-sandal', sticky && 'lg:sticky lg:top-6')}>
-      <div className="rounded-[14px] bg-sandal-100 p-5 shadow-sandal md:p-6">
+    <div className={cn(sticky && 'lg:sticky lg:top-6')}>
+      <div className="rounded-[14px] border border-hairline-light bg-white p-5 shadow-lit md:p-6">
         <div className="flex items-baseline justify-between">
-          <p className="text-[12px] text-gold-700">Order summary</p>
+          <p className="font-display text-[17px] text-clay-800">Order summary</p>
           <button
             type="button"
             onClick={() => setOpenItems((v) => !v)}
-            className="text-[11.5px] text-clay-600 underline decoration-hairline-light underline-offset-2 lg:hidden"
+            className="text-[12px] text-clay-600 underline decoration-hairline-light underline-offset-2 lg:hidden"
             aria-expanded={openItems}
           >
             {count} {count === 1 ? 'item' : 'items'}
@@ -51,23 +48,29 @@ export function OrderSummary({
         </div>
 
         <ul className={cn('mt-4 flex-col divide-y divide-hairline-light', openItems ? 'flex' : 'hidden lg:flex')}>
-          {cart.lines.map((line, i) => (
-            <li key={`${line.variantId}-${i}`} className="flex gap-3 py-3 first:pt-0">
-              <div className="w-12 shrink-0">
-                <MediaPlaceholder kind={line.imageHint ?? 'diya'} aspect="square" tone="light" className="rounded-[6px]" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[12.5px] text-clay-800">{line.productName}</p>
-                <p className="text-[11px] text-clay-600">
-                  {line.sizeLabel} · {finishLabel((line.finish as FinishId) ?? 'antique-brass')} · ×{line.qty}
-                </p>
-                {line.engraving ? <p className="text-[12px] text-gold-700">“{line.engraving}”</p> : null}
-              </div>
-              <p className="num shrink-0 text-[12.5px] text-clay-800">
-                {formatMoney((line.unitPaise ?? 0) * line.qty)}
-              </p>
-            </li>
-          ))}
+          {cart.lines.map((line, i) => {
+            const product = totals.products.find((p) => p.id === line.productId)
+            const unit = product?.pricePaise ?? line.unitPaise ?? 0
+            return (
+              <li key={`${line.productId}-${i}`} className="flex gap-3 py-3 first:pt-0">
+                <div className="crimson-velvet w-12 shrink-0 overflow-hidden rounded-[6px] border border-hairline-light">
+                  {product?.image ?? line.image ? (
+                    <img src={product?.image ?? line.image ?? ''} alt="" className="aspect-square h-full w-full object-cover" />
+                  ) : (
+                    <div className="aspect-square" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[12.5px] text-clay-800">{line.productName ?? product?.name}</p>
+                  <p className="text-[12px] text-clay-600">
+                    {product ? tierLabels[product.tier] : line.tier} · ×{line.qty}
+                  </p>
+                  {line.engraving ? <p className="text-[11px] text-gold-700">“{line.engraving}”</p> : null}
+                </div>
+                <p className="num shrink-0 text-[12.5px] text-clay-800">{formatMoney(unit * line.qty)}</p>
+              </li>
+            )
+          })}
         </ul>
 
         <dl className="mt-4 space-y-2 border-t border-hairline-light pt-4 text-[13px]">
@@ -88,7 +91,7 @@ export function OrderSummary({
             </div>
           ) : null}
           <div className="flex justify-between">
-            <dt className="text-clay-600">{draft.delivery === 'express' ? 'Express shipping' : 'Shipping'}</dt>
+            <dt className="text-clay-600">{draft.delivery === 'express' ? 'Express delivery' : 'Delivery'}</dt>
             <dd className="num text-clay-800">
               {totals.shippingPaise === 0 ? 'Free' : formatMoney(totals.shippingPaise)}
             </dd>
@@ -103,14 +106,19 @@ export function OrderSummary({
 
         <div className="mt-4 flex items-baseline justify-between border-t border-hairline-light pt-4">
           <span className="font-display text-[16px] text-clay-800">Total</span>
-          <span className="num font-display text-[28px] leading-none text-clay-800">
+          <span className="num font-display text-[26px] leading-none text-clay-800">
             {formatMoney(totals.totalPaise)}
           </span>
         </div>
-        <p className="mt-1.5 text-[11px] text-clay-600">Includes {formatMoney(totals.gstIncludedPaise)} GST.</p>
+        <p className="mt-1.5 text-[12px] text-clay-600">
+          Includes {formatMoney(totals.gstIncludedPaise)} GST.
+        </p>
 
         {error ? (
-          <p className="mt-3 rounded-[8px] border border-kumkum-500/30 bg-kumkum-500/5 p-2.5 text-[12px] text-kumkum-500" role="alert">
+          <p
+            className="mt-3 rounded-[8px] border border-kumkum-500/30 bg-kumkum-500/5 p-2.5 text-[12px] text-kumkum-500"
+            role="alert"
+          >
             {error}
           </p>
         ) : null}
@@ -127,7 +135,7 @@ export function OrderSummary({
         </Button>
 
         <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-snug text-clay-600">
-          <ShieldCheck size={12} strokeWidth={1.6} className="mt-0.5 shrink-0" />
+          <ShieldCheck size={13} strokeWidth={1.7} className="mt-0.5 shrink-0" />
           Demo checkout. No real payment is taken and no card details leave this page.
         </p>
         <p className="mt-1.5 text-[12px] leading-snug text-clay-600">
@@ -136,19 +144,4 @@ export function OrderSummary({
       </div>
     </div>
   )
-}
-
-export function useDeliveryDateEstimate(delivery: 'standard' | 'express') {
-  const days = delivery === 'express' ? brand.shipping.expressDays : brand.shipping.standardDays
-  return useQuery({
-    queryKey: ['delivery-window', delivery],
-    queryFn: async () => {
-      const start = new Date()
-      start.setDate(start.getDate() + days[0])
-      const end = new Date()
-      end.setDate(end.getDate() + days[1])
-      return { start, end, days }
-    },
-    staleTime: Infinity,
-  })
 }

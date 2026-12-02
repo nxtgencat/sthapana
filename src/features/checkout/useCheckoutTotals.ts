@@ -12,7 +12,8 @@ export interface CheckoutTotals {
   codFeePaise: number
   totalPaise: number
   gstIncludedPaise: number
-  weightGrams: number
+  units: number
+  products: import('@/data/schemas').Product[]
   codCheck: ReturnType<typeof codEligibility>
 }
 
@@ -50,7 +51,8 @@ export function useCheckoutTotals(input: {
       codFeePaise: codFee,
       totalPaise: total,
       gstIncludedPaise: totals.gstIncludedPaise,
-      weightGrams: totals.weightGrams,
+      units: totals.units,
+      products: totals.products,
       codCheck,
     }),
     [totals, shipping, codFee, total, codCheck],

@@ -4,8 +4,6 @@ import { ChevronRight } from 'lucide-react'
 import { useOrder } from '@/features/orders/queries'
 import { getStatusTimeline } from '@/data/repositories/orders'
 import { formatDate, formatMoney } from '@/lib/money'
-import { finishLabel } from '@/three/materials'
-import type { FinishId } from '@/data/schemas'
 import { StatusTimeline } from '@/features/orders/StatusTimeline'
 import { Skeleton } from '@/ui/Skeleton'
 import { ErrorState } from '@/ui/EmptyState'
@@ -32,7 +30,7 @@ export default function AccountOrderDetailPage() {
 
   return (
     <div>
-      <nav className="flex items-center gap-1.5 text-[11.5px] text-clay-600">
+      <nav className="flex items-center gap-1.5 text-[12px] text-clay-600">
         <Link to="/account/orders" className="hover:text-clay-800">Orders</Link>
         <ChevronRight size={11} className="text-clay-600" />
         <span className="num text-clay-800">{order.id}</span>
@@ -56,11 +54,11 @@ export default function AccountOrderDetailPage() {
             <p className="text-[11px] text-clay-600">Items and bill</p>
             <ul className="mt-3 divide-y divide-hairline-light">
               {order.items.map((item, i) => (
-                <li key={`${item.variantId}-${i}`} className="flex justify-between gap-4 py-3 first:pt-0">
+                <li key={`${item.productId}-${i}`} className="flex justify-between gap-4 py-3 first:pt-0">
                   <div className="min-w-0">
                     <p className="text-[13px] text-clay-800">{item.name}</p>
-                    <p className="text-[11.5px] text-clay-600">
-                      {item.sizeLabel} · {finishLabel(item.finishLabel as FinishId)} · ×{item.qty}
+                    <p className="text-[12px] text-clay-600">
+                      Size {item.tier} · ×{item.qty}
                     </p>
                     {item.engraving ? <p className="text-[12px] text-gold-700">“{item.engraving}”</p> : null}
                     {item.giftWrap ? <p className="text-[11px] text-clay-600">Gift wrapped</p> : null}
@@ -95,7 +93,7 @@ export default function AccountOrderDetailPage() {
               <br />
               {order.address.city}, {order.address.state} {order.address.pincode}
             </p>
-            <p className="mt-3 text-[11.5px] text-clay-600">{order.delivery.label} · {order.delivery.windowLabel}</p>
+            <p className="mt-3 text-[12px] text-clay-600">{order.delivery.label} · {order.delivery.windowLabel}</p>
             {order.note ? <p className="mt-3 border-t border-hairline-light pt-2 text-[12px] text-clay-600">Note: {order.note}</p> : null}
           </div>
 
@@ -127,7 +125,7 @@ function InvoiceStub() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="text-[11.5px] text-clay-600 underline decoration-hairline-light underline-offset-4"
+          className="text-[12px] text-clay-600 underline decoration-hairline-light underline-offset-4"
           aria-expanded={open}
         >
           {open ? 'Hide' : 'Preview stub'}

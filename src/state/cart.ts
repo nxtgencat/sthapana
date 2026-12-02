@@ -1,37 +1,34 @@
-import type { Product } from '../data/schemas'
-
-const STORAGE = 'sthapana-cart-v1'
+const STORAGE = 'srishti-cart-v1'
 
 export interface CartLineState {
   productId: string
-  variantId: string
   qty: number
   engraving?: string
   giftWrap?: boolean
   /** Cached display fields so the drawer renders before products load. */
   productName?: string
   productSlug?: string
-  sizeLabel?: string
-  finish?: string
+  tier?: string
   unitPaise?: number
-  imageHint?: Product['procedural']
+  image?: string | null
 }
 
 interface Persisted {
   lines: CartLineState[]
   note: string
   couponCode: string | null
-  giftWrapAll: boolean
 }
 
 function load(): Persisted {
-  if (typeof localStorage === 'undefined') return { lines: [], note: '', couponCode: null, giftWrapAll: false }
+  const empty = { lines: [], note: '', couponCode: null }
+  if (typeof localStorage === 'undefined') return empty
   try {
     const raw = localStorage.getItem(STORAGE)
-    if (!raw) return { lines: [], note: '', couponCode: null, giftWrapAll: false }
-    return JSON.parse(raw) as Persisted
+    if (!raw) return empty
+    const parsed = JSON.parse(raw) as Persisted
+    return { ...empty, ...parsed }
   } catch {
-    return { lines: [], note: '', couponCode: null, giftWrapAll: false }
+    return empty
   }
 }
 
@@ -64,7 +61,6 @@ export const cartStore = {
     const index = state.lines.findIndex(
       (l) =>
         l.productId === line.productId &&
-        l.variantId === line.variantId &&
         (l.engraving ?? '') === (line.engraving ?? '') &&
         Boolean(l.giftWrap) === Boolean(line.giftWrap),
     )
@@ -97,11 +93,8 @@ export const cartStore = {
   setCoupon(code: string | null) {
     emit({ couponCode: code })
   },
-  setGiftWrapAll(giftWrapAll: boolean) {
-    emit({ giftWrapAll, lines: state.lines.map((l) => ({ ...l, giftWrap: giftWrapAll })) })
-  },
   clear() {
-    state = { lines: [], note: '', couponCode: null, giftWrapAll: false }
+    state = { lines: [], note: '', couponCode: null }
     persist()
   },
   count(): number {

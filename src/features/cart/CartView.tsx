@@ -28,36 +28,36 @@ export function CartView() {
   )
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.9fr)] lg:gap-16">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.9fr)] lg:gap-14">
       <div>
-        <div className="rounded-[10px] border border-hairline-dark p-4">
-          <div className="flex items-center justify-between text-[12.5px] text-bone-muted">
+        <div className="rounded-[10px] border border-hairline-light bg-white p-4">
+          <div className="flex items-center justify-between text-[12.5px] text-clay-600">
             <span>
               {totals.freeShippingRemainingPaise === 0
-                ? 'Free standard shipping unlocked'
-                : `Add ${formatMoney(totals.freeShippingRemainingPaise)} for free shipping`}
+                ? 'Free standard delivery unlocked'
+                : `Add ${formatMoney(totals.freeShippingRemainingPaise)} for free delivery`}
             </span>
             <span className="num">{Math.round(progress)}%</span>
           </div>
           <div
-            className="mt-2.5 h-1 overflow-hidden rounded-full bg-ink-700"
+            className="mt-2.5 h-1 overflow-hidden rounded-full bg-sandal-200"
             role="progressbar"
             aria-valuenow={Math.round(progress)}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Progress to free shipping"
+            aria-label="Progress to free delivery"
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-gold-700 via-gold-500 to-gold-300 transition-[inline-size] duration-500 ease-out"
+              className="h-full rounded-full bg-kumkum-500 transition-[inline-size] duration-500 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
 
-        <ul className="mt-2 divide-y divide-hairline-dark">
+        <ul className="mt-2 divide-y divide-hairline-light">
           {cart.lines.map((line, index) => (
             <CartLineRow
-              key={`${line.variantId}-${index}`}
+              key={`${line.productId}-${index}`}
               line={line}
               index={index}
               product={totals.products.find((p) => p.id === line.productId)}
@@ -66,8 +66,8 @@ export function CartView() {
         </ul>
 
         <div className="mt-6">
-          <label htmlFor="order-note" className="text-[12px] font-medium text-bone">
-            Order note <span className="font-normal text-bone-muted/80">optional</span>
+          <label htmlFor="order-note" className="text-[12.5px] font-medium text-clay-800">
+            Order note <span className="font-normal text-clay-600">optional</span>
           </label>
           <textarea
             id="order-note"
@@ -77,16 +77,16 @@ export function CartView() {
             rows={2}
             maxLength={240}
             placeholder="A delivery instruction, or something we should know"
-            className="mt-2 w-full resize-y rounded-[10px] border border-hairline-dark bg-ink-900 px-3.5 py-2.5 text-[16px] text-bone outline-none transition-colors placeholder:text-bone-muted/60 focus:border-gold-500/50"
+            className="mt-2 w-full resize-y rounded-[10px] border border-hairline-light bg-white px-3.5 py-2.5 text-[16px] text-clay-800 outline-none transition-colors placeholder:text-clay-600/60 focus:border-kumkum-500/60"
           />
         </div>
       </div>
 
-      <aside className="lg:sticky lg:top-24 lg:h-fit">
-        <div className="on-sandal rounded-[14px] bg-sandal-50 p-6 text-clay-800 shadow-sandal md:p-7">
-          <p className="text-[12px] text-gold-700">Summary</p>
+      <aside className="lg:sticky lg:top-28 lg:h-fit">
+        <div className="rounded-[14px] border border-hairline-light bg-white p-6 shadow-lit md:p-7">
+          <p className="font-display text-[18px] text-clay-800">Order summary</p>
           <dl className="mt-5 space-y-2.5 text-[13.5px]">
-            <SummaryRow label="Subtotal" value={formatMoney(totals.subtotalPaise)} />
+            <SummaryRow label={`Subtotal (${totals.units} ${totals.units === 1 ? 'piece' : 'pieces'})`} value={formatMoney(totals.subtotalPaise)} />
             {totals.discountPaise > 0 ? (
               <SummaryRow
                 label={<span className="text-kumkum-500">Discount ({cart.couponCode})</span>}
@@ -97,7 +97,7 @@ export function CartView() {
               <SummaryRow label="Gift wrap" value={formatMoney(totals.giftWrapPaise)} />
             ) : null}
             <SummaryRow
-              label="Shipping"
+              label="Delivery"
               value={totals.freeShippingRemainingPaise === 0 ? 'Free' : 'At checkout'}
               muted
             />
@@ -111,7 +111,7 @@ export function CartView() {
               </span>
             </div>
             <p className="mt-1.5 text-[12px] text-clay-600">
-              Includes {formatMoney(totals.gstIncludedPaise)} GST. Shipping is calculated at checkout.
+              Includes {formatMoney(totals.gstIncludedPaise)} GST. Delivery is calculated at checkout.
             </p>
           </div>
 
@@ -130,13 +130,13 @@ export function CartView() {
                     void apply()
                   }
                 }}
-                placeholder="SHUBH10"
-                className="h-10 w-full rounded-[8px] border border-hairline-light bg-white px-3 text-[16px] tracking-[0.04em] text-clay-800 uppercase outline-none focus:border-clay-800/40"
+                placeholder="SRISHTI10"
+                className="h-10 w-full rounded-[8px] border border-hairline-light bg-white px-3 text-[16px] tracking-[0.03em] text-clay-800 uppercase outline-none focus:border-kumkum-500/60"
                 aria-describedby="coupon-message"
                 aria-invalid={state === 'invalid' || state === 'expired' || state === 'minimum'}
               />
               <Button
-                variant="light"
+                variant="light-outline"
                 size="sm"
                 className="h-10 shrink-0 px-4"
                 onClick={() => void apply()}
@@ -169,14 +169,14 @@ export function CartView() {
                 Remove coupon
               </button>
             ) : null}
-            <p className="mt-2 text-[12px] leading-relaxed text-clay-600">
-              Demo codes: SHUBH10 (10% up to ₹500 over ₹1,999), FIRST250 (₹250 off over ₹1,499).
+            <p className="mt-2 text-[12.5px] leading-relaxed text-clay-600">
+              Try SRISHTI10, MANDIR200 or FESTIVE15.
             </p>
           </div>
 
           <Button variant="light" block size="lg" className="mt-6" onClick={() => navigate('/checkout')}>
             Checkout
-            <ArrowRight size={15} strokeWidth={1.8} />
+            <ArrowRight size={15} strokeWidth={2} />
           </Button>
           <Link
             to="/shop"
@@ -185,7 +185,7 @@ export function CartView() {
             Continue looking
           </Link>
         </div>
-        <p className="mt-3 text-center text-[12px] text-bone-muted/80">
+        <p className="mt-3 text-center text-[12px] text-clay-600">
           {brand.shipping.promise}. {brand.shipping.note}
         </p>
       </aside>

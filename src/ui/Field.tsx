@@ -11,37 +11,34 @@ export interface FieldProps {
   tone?: 'dark' | 'light'
 }
 
-export function Field({ label, hint, error, optional, children, className, tone = 'dark' }: FieldProps) {
+export function Field({ label, hint, error, optional, children, className, tone = 'light' }: FieldProps) {
   const id = useId()
   const hintId = hint ? `${id}-hint` : undefined
   const errorId = error ? `${id}-error` : undefined
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <div className={cn('flex flex-col gap-1.5', className)}>
       <label
         htmlFor={id}
-        className={cn(
-          'text-[13px] font-medium tracking-[0.01em]',
-          tone === 'dark' ? 'text-bone-muted' : 'text-clay-600',
-        )}
+        className={cn('text-[12.5px] font-medium', tone === 'dark' ? 'text-white/80' : 'text-clay-800')}
       >
         {label}
         {optional ? (
-          <span className={cn('ml-1.5 font-normal', tone === 'dark' ? 'text-bone-muted/80' : 'text-clay-600')}>
+          <span className={cn('ml-1.5 font-normal', tone === 'dark' ? 'text-white/50' : 'text-clay-600')}>
             optional
           </span>
         ) : null}
       </label>
       {children({ id, describedBy, invalid: Boolean(error) })}
       {hint && !error ? (
-        <p id={hintId} className={cn('text-[12px]', tone === 'dark' ? 'text-bone-muted' : 'text-clay-600')}>
+        <p id={hintId} className={cn('text-[11.5px]', tone === 'dark' ? 'text-white/60' : 'text-clay-600')}>
           {hint}
         </p>
       ) : null}
       {error ? (
         <p
           id={errorId}
-          className={cn('text-[12px]', tone === 'dark' ? 'text-kumkum-300' : 'text-kumkum-500')}
+          className={cn('text-[11.5px]', tone === 'dark' ? 'text-gold-300' : 'text-kumkum-500')}
           role="alert"
         >
           {error}
@@ -54,46 +51,46 @@ export function Field({ label, hint, error, optional, children, className, tone 
 export const inputBase = [
   'w-full rounded-[10px] border px-3.5 text-[16px] outline-none',
   'transition-[border-color,background-color,box-shadow] duration-150',
-  'placeholder:text-bone-muted/75',
   'disabled:opacity-50',
 ].join(' ')
 
-export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement> & { tone?: 'dark' | 'light'; invalid?: boolean }>(
-  function Input({ className, tone = 'dark', invalid, ...rest }, ref) {
-    return (
-      <input
-        ref={ref}
-        aria-invalid={invalid || undefined}
-        className={cn(
-          inputBase,
-          'h-12',
-          tone === 'dark'
-            ? 'border-hairline-dark bg-ink-900 text-bone focus:border-gold-500/60 focus:bg-ink-800'
-            : 'border-hairline-light bg-white text-clay-800 placeholder:text-clay-600 focus:border-clay-800/40',
-          invalid && (tone === 'dark' ? 'border-kumkum-300/70' : 'border-kumkum-500/70'),
-          className,
-        )}
-        {...rest}
-      />
-    )
-  },
-)
+export const Input = forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement> & { tone?: 'dark' | 'light'; invalid?: boolean }
+>(function Input({ className, tone = 'light', invalid, ...rest }, ref) {
+  return (
+    <input
+      ref={ref}
+      aria-invalid={invalid || undefined}
+      className={cn(
+        inputBase,
+        'h-11',
+        tone === 'dark'
+          ? 'border-white/20 bg-white/5 text-white placeholder:text-white/40 focus:border-gold-300'
+          : 'border-hairline-light bg-white text-clay-800 placeholder:text-clay-600/60 focus:border-kumkum-500/60',
+        invalid && 'border-kumkum-500/70',
+        className,
+      )}
+      {...rest}
+    />
+  )
+})
 
 export const Textarea = forwardRef<
   HTMLTextAreaElement,
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & { tone?: 'dark' | 'light'; invalid?: boolean }
->(function Textarea({ className, tone = 'dark', invalid, ...rest }, ref) {
+>(function Textarea({ className, tone = 'light', invalid, ...rest }, ref) {
   return (
     <textarea
       ref={ref}
       aria-invalid={invalid || undefined}
       className={cn(
         inputBase,
-        'min-h-24 resize-y py-3 leading-relaxed',
+        'min-h-24 resize-y py-2.5 leading-relaxed',
         tone === 'dark'
-          ? 'border-hairline-dark bg-ink-900 text-bone focus:border-gold-500/60 focus:bg-ink-800'
-          : 'border-hairline-light bg-white text-clay-800 placeholder:text-clay-600 focus:border-clay-800/40',
-        invalid && (tone === 'dark' ? 'border-kumkum-300/70' : 'border-kumkum-500/70'),
+          ? 'border-white/20 bg-white/5 text-white placeholder:text-white/40 focus:border-gold-300'
+          : 'border-hairline-light bg-white text-clay-800 placeholder:text-clay-600/60 focus:border-kumkum-500/60',
+        invalid && 'border-kumkum-500/70',
         className,
       )}
       {...rest}
@@ -104,16 +101,16 @@ export const Textarea = forwardRef<
 export const Select = forwardRef<
   HTMLSelectElement,
   React.SelectHTMLAttributes<HTMLSelectElement> & { tone?: 'dark' | 'light' }
->(function Select({ className, tone = 'dark', children, ...rest }, ref) {
+>(function Select({ className, tone = 'light', children, ...rest }, ref) {
   return (
     <select
       ref={ref}
       className={cn(
         inputBase,
-        'h-12 appearance-none pr-10',
+        'h-11 cursor-pointer appearance-none pr-9',
         tone === 'dark'
-          ? 'border-hairline-dark bg-ink-900 text-bone focus:border-gold-500/60'
-          : 'border-hairline-light bg-white text-clay-800 focus:border-clay-800/40',
+          ? 'border-white/20 bg-white/5 text-white focus:border-gold-300'
+          : 'border-hairline-light bg-white text-clay-800 focus:border-kumkum-500/60',
         className,
       )}
       {...rest}

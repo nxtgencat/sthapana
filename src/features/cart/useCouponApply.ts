@@ -3,10 +3,9 @@ import { toast } from 'sonner'
 import { getCoupon } from '@/data/repositories/coupons'
 import { cartStore } from '@/state/cart'
 import { useCart } from '@/state/useCart'
-import { formatMoney } from '@/lib/money'
 import { validateCoupon } from '@/lib/pricing'
 import { useCartTotals } from './useCartTotals'
-import { formatMoney as money } from '@/lib/money'
+import { formatMoney } from '@/lib/money'
 
 type State = 'idle' | 'applying' | 'applied' | 'invalid' | 'expired' | 'minimum'
 
@@ -15,9 +14,7 @@ export function useCouponApply() {
   const totals = useCartTotals()
   const [code, setCode] = useState(cart.couponCode ?? '')
   const [state, setState] = useState<State>(cart.couponCode ? 'applied' : 'idle')
-  const [message, setMessage] = useState(
-    cart.couponCode ? `${cart.couponCode} applied` : '',
-  )
+  const [message, setMessage] = useState(cart.couponCode ? `${cart.couponCode} applied` : '')
 
   async function apply() {
     const trimmed = code.trim().toUpperCase()
@@ -48,16 +45,18 @@ export function useCouponApply() {
         },
         totals.subtotalPaise,
         new Date().toISOString(),
-        money,
+        formatMoney,
       )
       if (!check.ok) {
-        setState(check.reason === 'expired' ? 'expired' : check.reason === 'minimum' ? 'minimum' : 'invalid')
+        setState(
+          check.reason === 'expired' ? 'expired' : check.reason === 'minimum' ? 'minimum' : 'invalid',
+        )
         setMessage(check.message)
         return
       }
       cartStore.setCoupon(trimmed)
       setState('applied')
-      setMessage(`${trimmed} applied — ${coupon.label}`)
+      setMessage(`${trimmed} applied, ${coupon.label}`)
       toast('Coupon applied', { description: coupon.label })
     } catch {
       setState('invalid')
@@ -71,7 +70,5 @@ export function useCouponApply() {
     setMessage('')
   }
 
-  return { code, setCode, apply, remove, state, message, discountPreview: totals.discountPaise, formatMoney }
+  return { code, setCode, apply, remove, state, message }
 }
-
-export { formatMoney }

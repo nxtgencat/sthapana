@@ -1,11 +1,11 @@
 ﻿import { contrast, ratio } from '../src/lib/contrast.ts'
 
 const T = {
-  ink950: '#0E0907', ink900: '#150D0A', ink800: '#1E1310', ink700: '#2A1B16',
-  sandal50: '#FAF3E6', sandal100: '#F4E9D6', sandal200: '#E6D5B8',
-  bone: '#F1E6D2', boneMuted: '#B8A78C', clay600: '#6B5646', clay800: '#3B261B',
-  gold300: '#E4C98A', gold500: '#C9A24A', gold700: '#7A5C18',
-  saffron: '#E8871E', kumkum: '#A3201F', kumkum300: '#E4695F', kumkum700: '#7E1618', tulsi: '#2F4A3A',
+  ink950: '#160305', ink900: '#1F0507', ink800: '#2B0A0C', ink700: '#3A0F12',
+  sandal50: '#FAF6F0', sandal100: '#F5EFE6', sandal200: '#EAE0D2',
+  bone: '#F7EDE3', boneMuted: '#C9B3AC', clay600: '#755658', clay800: '#2A1113',
+  gold300: '#FAE094', gold500: '#D4A038', gold700: '#7E5410',
+  saffron: '#CDA656', ember: '#E0BE74', kumkum: '#94181A', kumkum300: '#E08A7E', kumkum700: '#5E0C0E', tulsi: '#2F4A3A',
 }
 
 const pairs = [
@@ -20,7 +20,8 @@ const pairs = [
   ['gold-300 / ink-950 (large)', 'gold300', 'ink950', 3],
   ['gold-300 / ink-800 (large)', 'gold300', 'ink800', 3],
   ['gold-500 / ink-950 (large)', 'gold500', 'ink950', 3],
-  ['ink-950 on saffron (button)', 'ink950', 'saffron', 4.5],
+  ['ink-950 on saffron CTA', 'ink950', 'saffron', 4.5],
+  ['ink-950 on ember hover', 'ink950', 'ember', 4.5],
   ['kumkum-300 / ink-950 (error on dark)', 'kumkum300', 'ink950', 4.5],
   ['kumkum-300 / ink-800 (error on raised)', 'kumkum300', 'ink800', 4.5],
   ['clay-800 / sandal-50', 'clay800', 'sandal50', 4.5],
@@ -52,3 +53,5 @@ for (const [label, fg, bg, min] of pairs) {
 }
 console.log(failures === 0 ? '\nAll pairings pass.' : `\n${failures} pairing(s) below target.`)
 process.exit(failures === 0 ? 0 : 1)
+
+

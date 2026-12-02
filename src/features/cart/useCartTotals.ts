@@ -1,19 +1,19 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { brand } from '../../data/brand'
-import { getCoupon } from '../../data/repositories/coupons'
-import { useCart } from '../../state/useCart'
+import { brand } from '@/data/brand'
+import { getCoupon } from '@/data/repositories/coupons'
+import { useCart } from '@/state/useCart'
 import { useProductCatalog } from './useProductCatalog'
 import {
   applyCoupon,
   cartSubtotalPaise,
-  cartWeightGrams,
+  cartUnits,
   giftWrapTotalPaise,
   gstFromInclusivePaise,
   validateCoupon,
   type PricingCoupon,
   type PricingLine,
-} from '../../lib/pricing'
+} from '@/lib/pricing'
 
 const cartCouponKey = (code: string | null) => ['cart-coupon', code] as const
 
@@ -32,14 +32,13 @@ export function useCartTotals() {
 
   const lines: PricingLine[] = cart.lines.map((l) => ({
     productId: l.productId,
-    variantId: l.variantId,
     qty: l.qty,
     engraving: l.engraving,
     giftWrap: l.giftWrap,
   }))
 
   const subtotal = cartSubtotalPaise(lines, products)
-  const weight = cartWeightGrams(lines, products)
+  const units = cartUnits(lines, products)
   const wrapTotal = giftWrapTotalPaise(lines, products, brand.giftWrapFeePaise)
 
   const coupon = couponQuery.data ?? null
@@ -55,7 +54,6 @@ export function useCartTotals() {
         label: coupon.label,
       }
     : null
-  // Stable per-cart evaluation: the coupon check runs against the day the cart was reviewed.
   const now = useMemo(() => new Date().toISOString(), [])
   const couponCheck = pricingCoupon ? validateCoupon(pricingCoupon, subtotal, now) : null
   const discount = pricingCoupon && couponCheck?.ok ? applyCoupon(pricingCoupon, subtotal, now) : 0
@@ -67,11 +65,11 @@ export function useCartTotals() {
     products,
     isLoading,
     subtotalPaise: subtotal,
+    units,
     discountPaise: discount,
     couponCheck,
     coupon,
     giftWrapPaise: wrapTotal,
-    weightGrams: weight,
     gstIncludedPaise: gst,
     freeShippingRemainingPaise: Math.max(0, brand.shipping.freeThresholdPaise - afterDiscount),
   }

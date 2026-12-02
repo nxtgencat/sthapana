@@ -7,7 +7,7 @@ interface AuthState {
   signOut: () => void
 }
 
-const KEY = 'sthapana-user'
+const KEY = 'srishti-user'
 
 function readUser(): User | null {
   try {

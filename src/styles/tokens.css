@@ -1,38 +1,49 @@
-/* Sanctum / Sandal tokens. One source of truth; nothing hardcodes a hex outside this file. */
+/* Srishti Artlier tokens. Values sampled from the reference storefront. */
+/* Srishti Artlier palette. Light surfaces, crimson and gold as accents.
+   Values sampled from the reference storefront (admin/styles.css). */
 @theme {
-  --color-ink-950: #0e0907;
-  --color-ink-900: #150d0a;
-  --color-ink-800: #1e1310;
-  --color-ink-700: #2a1b16;
-  --color-kumkum-700: #7e1618;
-  --color-kumkum-500: #a3201f;
-  --color-kumkum-300: #e4695f; /* error text on dark: 6.11:1 on ink-950 */
-  --color-saffron-500: #e8871e;
-  --color-ember-400: #f2a33a;
-  --color-gold-300: #e4c98a;
-  --color-gold-500: #c9a24a;
-  --color-gold-700: #7a5c18;
+  /* Light page surfaces */
+  --color-landing: #ffffff;
+  --color-ink-950: #ffffff;
+  --color-ink-900: #faf6f0;
+  --color-ink-800: #ffffff;
+  --color-ink-700: #f2e9de;
+
+  /* Crimson: primary action, accents, footer */
+  --color-kumkum-700: #5e0c0e;
+  --color-kumkum-500: #94181a;
+  --color-kumkum-300: #a8201f;
+
+  /* Gold: hairlines, metal, the hero CTA */
+  --color-saffron-500: #cda656;
+  --color-ember-400: #dfc073;
+  --color-gold-300: #e8c882;
+  --color-gold-500: #d4a038;
+  --color-gold-700: #7e5410;
+
   --color-tulsi-700: #2f4a3a;
 
-  --color-sandal-50: #faf3e6;
-  --color-sandal-100: #f4e9d6;
-  --color-sandal-200: #e6d5b8;
-  --color-sandal-300: #cdb78f;
-  --color-clay-600: #6b5646;
-  --color-clay-800: #3b261b;
+  /* Pearl / sandal scale */
+  --color-sandal-50: #fbf8f4;
+  --color-sandal-100: #f6f0e8;
+  --color-sandal-200: #f0e6da;
+  --color-sandal-300: #ddd0c0;
+  --color-clay-600: #6f5153;
+  --color-clay-800: #2a1113;
 
-  --color-bone: #f1e6d2;
-  --color-bone-muted: #b8a78c;
+  /* Legacy names kept so no component breaks: on light, "bone" is dark text. */
+  --color-bone: #2a1113;
+  --color-bone-muted: #6f5153;
 
-  --color-hairline-dark: rgb(228 201 138 / 0.18);
-  --color-hairline-light: rgb(59 38 27 / 0.14);
+  --color-hairline-dark: rgb(42 17 19 / 0.16);
+  --color-hairline-light: rgb(42 17 19 / 0.12);
 
   --font-display: 'Marcellus', 'Tiro Devanagari Hindi', serif;
   --font-deva: 'Tiro Devanagari Hindi', serif;
   --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', monospace;
 
-  --radius-card: 14px;
+  --radius-card: 16px;
   --radius-inner: 8px;
   --radius-ctl: 10px;
   --radius-pill: 999px;
@@ -41,15 +52,28 @@
   --ease-sanctum: cubic-bezier(0.16, 1, 0.3, 1);
 
   --shadow-lit:
-    0 0 0 1px rgb(228 201 138 / 0.16), inset 0 1px 0 rgb(255 240 210 / 0.06),
-    0 24px 60px -24px rgb(232 135 30 / 0.28);
+    0 0 0 1px rgb(42 17 19 / 0.08), 0 1px 2px rgb(42 17 19 / 0.05),
+    0 14px 30px -14px rgb(42 17 19 / 0.18);
   --shadow-lit-hover:
-    0 0 0 1px rgb(228 201 138 / 0.34), inset 0 1px 0 rgb(255 240 210 / 0.1),
-    0 30px 80px -24px rgb(232 135 30 / 0.45);
+    0 0 0 1px rgb(148 24 26 / 0.22), 0 2px 4px rgb(42 17 19 / 0.06),
+    0 22px 44px -18px rgb(148 24 26 / 0.3);
   --shadow-sandal:
-    0 0 0 1px rgb(59 38 27 / 0.08), 0 1px 2px rgb(59 38 27 / 0.08),
-    0 14px 30px -14px rgb(59 38 27 / 0.28);
-  --shadow-deep: 0 40px 120px -40px rgb(0 0 0 / 0.9);
+    0 0 0 1px rgb(42 17 19 / 0.08), 0 1px 2px rgb(42 17 19 / 0.08),
+    0 14px 30px -14px rgb(42 17 19 / 0.22);
+  --shadow-deep: 0 30px 80px -32px rgb(42 17 19 / 0.35);
 
-  --container-page: 90rem;
+  --container-page: 87.5rem;
+
+  /* Reference gradients. */
+  --grad-gold: linear-gradient(135deg, #fbe5a2 0%, #e5b856 45%, #b87e22 100%);
+  --grad-crimson: linear-gradient(135deg, #a81c1f 0%, #7d1113 100%);
+
+  /* Crimson velvet, sampled from the reference fabric photograph. */
+  --color-velvet-base: #8e1618;
+  --color-velvet-vein: #b11216;
+  --color-velvet-shadow: #4d0a0c;
+  --color-velvet-deep: #380407;
+  --color-velvet-lift: #c41a1e;
+  --color-velvet-glow: #e0be74;
+  --color-velvet-ink: #0a0102;
 }

@@ -8,7 +8,7 @@ export function Sheet({
   side = 'right',
   title,
   description,
-  tone = 'dark',
+  tone = 'light',
   className,
 }: {
   open: boolean
@@ -23,17 +23,14 @@ export function Sheet({
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} direction={side === 'right' ? 'right' : 'bottom'}>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/70" />
+        <Drawer.Overlay className="fixed inset-0 z-50 bg-clay-800/40" />
         <Drawer.Content
-          aria-describedby={description ? undefined : undefined}
           className={cn(
             'fixed z-50 flex flex-col outline-none',
             side === 'right'
-              ? 'inset-y-0 right-0 w-full max-w-[440px] rounded-l-[16px]'
-              : 'inset-x-0 bottom-0 max-h-[92svh] rounded-t-[18px]',
-            tone === 'dark'
-              ? 'border border-hairline-dark bg-ink-950 text-bone'
-              : 'border border-hairline-light bg-sandal-50 text-clay-800',
+              ? 'inset-y-0 right-0 w-full max-w-[420px] rounded-l-[16px]'
+              : 'inset-x-0 bottom-0 max-h-[90svh] rounded-t-[18px]',
+            tone === 'dark' ? 'bg-clay-800 text-white' : 'border border-hairline-light bg-white text-clay-800',
             className,
           )}
         >
@@ -41,15 +38,15 @@ export function Sheet({
             <div>
               <Drawer.Title
                 className={cn(
-                  'font-display text-[22px] leading-tight',
-                  tone === 'dark' ? 'text-bone' : 'text-clay-800',
+                  'font-display text-[21px] leading-tight',
+                  tone === 'dark' ? 'text-white' : 'text-clay-800',
                 )}
               >
                 {title}
               </Drawer.Title>
               {description ? (
                 <Drawer.Description
-                  className={cn('mt-1 text-[13px]', tone === 'dark' ? 'text-bone-muted' : 'text-clay-600')}
+                  className={cn('mt-1 text-[12.5px]', tone === 'dark' ? 'text-white/70' : 'text-clay-600')}
                 >
                   {description}
                 </Drawer.Description>
@@ -59,13 +56,13 @@ export function Sheet({
               className={cn(
                 'grid size-9 shrink-0 place-items-center rounded-full border transition-colors',
                 tone === 'dark'
-                  ? 'border-hairline-dark text-bone-muted hover:text-bone'
-                  : 'border-hairline-light text-clay-600 hover:text-clay-800',
+                  ? 'border-white/20 text-white/70 hover:text-white'
+                  : 'border-hairline-light text-clay-600 hover:bg-sandal-100 hover:text-clay-800',
               )}
               aria-label="Close"
             >
               <svg viewBox="0 0 14 14" className="size-3" aria-hidden="true">
-                <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
             </Drawer.Close>
           </div>

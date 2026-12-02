@@ -33,13 +33,11 @@ export default function AccountOrdersPage() {
     order.items.forEach((item) => {
       cartStore.add({
         productId: item.productId,
-        variantId: item.variantId,
         qty: item.qty,
         engraving: item.engraving,
         giftWrap: item.giftWrap,
         productName: item.name,
-        sizeLabel: item.sizeLabel,
-        finish: item.finishLabel,
+        tier: item.tier,
         unitPaise: item.unitPricePaise,
       })
     })
@@ -106,7 +104,7 @@ export default function AccountOrdersPage() {
 
                 <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-clay-600">
                   {order.items.slice(0, 3).map((item, i) => (
-                    <li key={`${item.variantId}-${i}`}>
+                    <li key={`${item.productId}-${i}`}>
                       {item.name} <span className="text-clay-600">×{item.qty}</span>
                     </li>
                   ))}

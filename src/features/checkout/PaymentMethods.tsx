@@ -146,7 +146,7 @@ export function PaymentMethods({ pincodeCod }: { pincodeCod: boolean }) {
             </select>
           </div>
         ) : (
-          <p className="rounded-[8px] border border-hairline-light bg-sandal-100/60 p-3 text-[11.5px] leading-relaxed text-clay-600">
+          <p className="rounded-[8px] border border-hairline-light bg-sandal-100/60 p-3 text-[12.5px] leading-relaxed text-clay-600">
             Pay {formatMoney(brand.shipping.codFeePaise)} in cash when the order arrives. Keep the outer carton
             until you have checked the piece.
           </p>

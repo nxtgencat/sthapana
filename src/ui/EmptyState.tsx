@@ -6,7 +6,7 @@ export function EmptyState({
   body,
   action,
   secondary,
-  tone = 'dark',
+  tone = 'light',
   icon,
   className,
 }: {
@@ -22,21 +22,23 @@ export function EmptyState({
     <div
       className={cn(
         'flex flex-col items-start gap-4 rounded-[14px] border p-8 md:p-10',
-        tone === 'dark' ? 'border-hairline-dark bg-ink-900/60' : 'border-hairline-light bg-sandal-100/60',
+        tone === 'dark' ? 'border-white/15 bg-white/5' : 'border-hairline-light bg-white',
         className,
       )}
     >
-      {icon ? <div className={cn(tone === 'dark' ? 'text-gold-500/70' : 'text-gold-700/70')}>{icon}</div> : null}
+      {icon ? <div className={cn(tone === 'dark' ? 'text-gold-300' : 'text-kumkum-500')}>{icon}</div> : null}
       <div className="max-w-md space-y-2">
-        <h3 className={cn('font-display text-[22px] leading-tight', tone === 'dark' ? 'text-bone' : 'text-clay-800')}>
+        <h3 className={cn('font-display text-[21px] leading-tight', tone === 'dark' ? 'text-white' : 'text-clay-800')}>
           {title}
         </h3>
-        <p className={cn('text-[14px] leading-relaxed', tone === 'dark' ? 'text-bone-muted' : 'text-clay-600')}>{body}</p>
+        <p className={cn('text-[13.5px] leading-relaxed', tone === 'dark' ? 'text-white/75' : 'text-clay-600')}>
+          {body}
+        </p>
       </div>
       {action || secondary ? (
         <div className="mt-1 flex flex-wrap gap-3">
           {action ? (
-            <Button variant={tone === 'dark' ? 'primary' : 'light'} size="sm" onClick={action.onClick}>
+            <Button variant={tone === 'dark' ? 'outline' : 'light'} size="sm" onClick={action.onClick}>
               {action.label}
             </Button>
           ) : null}
@@ -55,7 +57,7 @@ export function ErrorState({
   title = 'Something did not load',
   body = 'The catalogue is temporarily unavailable. Please try again.',
   onRetry,
-  tone = 'dark',
+  tone = 'light',
 }: {
   title?: string
   body?: string
@@ -66,12 +68,12 @@ export function ErrorState({
     <div
       className={cn(
         'rounded-[14px] border p-8 md:p-10',
-        tone === 'dark' ? 'border-hairline-dark bg-ink-900/60' : 'border-hairline-light bg-sandal-100/60',
+        tone === 'dark' ? 'border-white/15 bg-white/5' : 'border-hairline-light bg-white',
       )}
       role="alert"
     >
-      <h3 className={cn('font-display text-[22px]', tone === 'dark' ? 'text-bone' : 'text-clay-800')}>{title}</h3>
-      <p className={cn('mt-2 max-w-md text-[14px]', tone === 'dark' ? 'text-bone-muted' : 'text-clay-600')}>{body}</p>
+      <h3 className={cn('font-display text-[21px]', tone === 'dark' ? 'text-white' : 'text-clay-800')}>{title}</h3>
+      <p className={cn('mt-2 max-w-md text-[13.5px]', tone === 'dark' ? 'text-white/75' : 'text-clay-600')}>{body}</p>
       {onRetry ? (
         <Button className="mt-5" variant={tone === 'dark' ? 'outline' : 'light-outline'} size="sm" onClick={onRetry}>
           Try again

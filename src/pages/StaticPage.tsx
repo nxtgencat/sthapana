@@ -85,7 +85,7 @@ export default function StaticPage({ page }: { page: Page }) {
   return (
     <div className="pt-[68px]">
       <div className="container-page max-w-3xl py-16 md:py-24">
-        <p className="text-[12px] text-gold-500">Sthapana</p>
+        <p className="text-[12px] text-gold-500">{brand.name}</p>
         <h1 className="mt-3 font-display text-[clamp(34px,5vw,56px)] leading-[1.05] text-bone">{entry.title}</h1>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-bone-muted">{entry.lead}</p>
         <hr className="gold-rule my-12" />

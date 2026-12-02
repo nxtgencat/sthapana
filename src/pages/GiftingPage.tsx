@@ -6,7 +6,6 @@ import { listOccasions } from '@/data/repositories/occasions'
 import { getHomepool } from '@/data/repositories/products'
 import { ProductCard } from '@/features/catalog/ProductCard'
 import { useQuickAdd } from '@/features/cart/useQuickAdd'
-import { EmberField } from '@/features/home/EmberField'
 import { formatMoney } from '@/lib/money'
 import { Input } from '@/ui/Field'
 import { cn } from '@/lib/cn'
@@ -39,17 +38,16 @@ export default function GiftingPage() {
     return (pool.data ?? []).filter((product) => {
       const matchesOccasion =
         occasion === 'all' || product.occasionSlugs.includes(occasion)
-      const price = Math.min(...product.variants.map((v) => v.pricePaise))
+      const price = product.pricePaise
       return matchesOccasion && price >= band.min && price <= band.max
     })
   }, [pool.data, occasion, budget])
 
   return (
     <>
-      <header className="grain relative isolate overflow-hidden border-b border-hairline-dark bg-ink-950">
+      <header className="crimson-velvet crimson-velvet--alive grain relative isolate overflow-hidden border-b border-hairline-dark">
         <div className="ember-glow absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="vignette absolute inset-0" aria-hidden="true" />
-        <EmberField className="absolute inset-0" count={22} intensity={0.8} />
         <div className="container-page relative z-10 grid gap-10 pb-16 pt-32 md:pt-40 lg:grid-cols-2 lg:items-end">
           <div>
             <p className="text-[12px] text-gold-500">Gifting</p>
@@ -65,7 +63,7 @@ export default function GiftingPage() {
             <p className="text-[11px] text-gold-500/70">Card preview</p>
             <div className={cn('mt-3 rounded-[10px] p-3', wrap === 'ivory' ? 'bg-sandal-200' : wrap === 'ink' ? 'bg-ink-700' : 'bg-ink-800')}>
               <div className="rounded-[6px] bg-white p-5">
-                <p className="font-display text-[11px] text-clay-600">Sthapana</p>
+                <p className="font-display text-[11px] text-clay-600">{brand.name}</p>
                 <p className="mt-4 min-h-[70px] font-display text-[17px] leading-[1.45] text-clay-800">
                   {message || 'Your message appears here.'}
                 </p>
@@ -177,7 +175,7 @@ export default function GiftingPage() {
                     type="checkbox"
                     checked={hidePrices}
                     onChange={(e) => setHidePrices(e.target.checked)}
-                    className="mt-0.5 accent-[#E8871E]"
+                    className="mt-0.5 accent-saffron-500"
                   />
                   <span className="text-[12px] text-bone-muted">
                     Hide prices on the invoice
@@ -194,7 +192,7 @@ export default function GiftingPage() {
             <div>
               <div className="flex items-baseline justify-between gap-3">
                 <p className="text-[12.5px] text-bone-muted" aria-live="polite">
-                  {filtered.length} {filtered.length === 1 ? 'set or object' : 'sets and objects'}
+                  {filtered.length} {filtered.length === 1 ? 'sculpture' : 'sculptures'}
                 </p>
                 <Link to="/shop" className="text-[12px] text-bone-muted underline decoration-hairline-dark underline-offset-4 hover:text-bone">
                   Browse all

@@ -1,25 +1,24 @@
-/* Sthapana — base. Tokens in tokens.css; nothing here invents a colour. */
+/* Srishti Artlier — base. Tokens in tokens.css; nothing here invents a colour. */
 @layer base {
   :root {
-    --flame: 1;
-    --header-h: 68px;
-    color-scheme: dark;
+    --header-h: 72px;
+    color-scheme: light;
   }
 
   * {
-    border-color: var(--color-hairline-dark);
+    border-color: var(--color-hairline-light);
   }
 
   html {
     -webkit-text-size-adjust: 100%;
-    background: var(--color-ink-950);
+    background: var(--color-landing);
     overflow-x: clip;
   }
 
   body {
     margin: 0;
-    background: var(--color-ink-950);
-    color: var(--color-bone);
+    background: var(--color-landing);
+    color: var(--color-clay-800);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.55;
@@ -35,10 +34,11 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 400;
-    line-height: 1.06;
-    letter-spacing: -0.01em;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
     text-wrap: balance;
     margin: 0;
+    color: var(--color-clay-800);
   }
 
   p {
@@ -74,23 +74,19 @@
   }
 
   ::selection {
-    background: rgb(232 135 30 / 0.28);
-    color: var(--color-bone);
+    background: color-mix(in srgb, var(--color-kumkum-500) 16%, transparent);
+    color: var(--color-clay-800);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold-300);
+    outline: 2px solid var(--color-kumkum-500);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 3px;
   }
 
-  .on-sandal :focus-visible,
-  .on-sandal:focus-visible {
-    outline-color: var(--color-ink-900);
-  }
-
-  .on-sandal {
-    color-scheme: light;
+  .crimson-velvet :focus-visible,
+  .bg-clay-800 :focus-visible {
+    outline-color: var(--color-gold-300);
   }
 
   input[type='number']::-webkit-inner-spin-button,
@@ -100,19 +96,19 @@
   }
 
   ::-webkit-scrollbar {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-ink-950);
+    background: var(--color-landing);
   }
   ::-webkit-scrollbar-thumb {
-    background: #3a2a22;
+    background: var(--color-sandal-300);
     border-radius: 999px;
-    border: 3px solid var(--color-ink-950);
+    border: 2px solid var(--color-sandal-50);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #54402f;
+    background: var(--color-sandal-300);
   }
 }
 
@@ -125,7 +121,7 @@
     padding-inline: 32px;
   }
   @media (width >= 1280px) {
-    padding-inline: 48px;
+    padding-inline: 44px;
   }
 }
 

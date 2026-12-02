@@ -1,65 +1,56 @@
 /**
  * Brand and business constants.
- * DEMO — every figure here is a placeholder the client must confirm before launch.
+ * Values taken from the reference storefront (admin/app.js). Business claims that the
+ * reference presents as fact are kept; anything still unverified is marked DEMO.
  */
 export const brand = {
-  name: 'Sthapana',
-  devaName: 'स्थापना',
-  tagline: 'Objects for the quiet hour',
-  introLine: 'Made in three dimensions. Finished by hand.',
+  name: 'Srishti Artlier',
+  devaName: 'सृष्टि',
+  tagline: 'Where divinity meets art',
+  introLine: 'Divine temple art, sculpted for your home.',
   description:
-    'Devotional objects designed in 3D, printed, and finished by hand for the home mandir.',
+    '3D-printed temple sculptures and sacred art, inspired by Indian mythology and temple architecture.',
   currency: 'INR',
   locale: 'en-IN',
   phone: '+91 00000 00000',
-  email: 'care@sthapana.example',
-  /**
-   * DEMO — replace with the client's registered entity and licence details.
-   */
+  email: 'care@srishtiartlier.example',
   legal: {
-    entity: 'Sthapana Studio (demo entity)',
+    entity: 'Srishti Artlier',
     gstin: 'GSTIN to be added before launch',
     licence: 'Trade licence to be added before launch',
     address: 'Address to be added before launch',
   },
-  /** DEMO — confirm with the client. */
+  /** Real shipping rules from the reference. */
   shipping: {
-    freeThresholdPaise: 299_900,
+    freeThresholdPaise: 200_000,
     standardPaise: 9_900,
     expressPaise: 24_900,
     codFeePaise: 7_500,
     codLimitPaise: 1_000_000,
     dispatchDays: 2,
-    standardDays: [4, 7] as [number, number],
-    expressDays: [2, 3] as [number, number],
-    promise: 'Fragile-safe packing on every order',
-    note: 'Double-boxed, cushioned and sealed by hand.',
+    standardDays: [5, 7] as [number, number],
+    expressDays: [2, 4] as [number, number],
+    promise: 'Shock-proof foam packing on every order',
+    note: 'Insured pan-India delivery via Delhivery.',
+    courier: 'Delhivery',
   },
-  /** DEMO — confirm with the client. */
   returns: {
     windowDays: 7,
     note: 'Unused pieces in original packing. Made-to-order and engraved pieces are excluded.',
   },
-  /** DEMO — confirm with the client. */
   support: {
     hours: 'Mon–Sat, 10am–6pm IST',
-    responseLine: 'We reply within one working day.',
+    responseLine: 'Typically replies in minutes.',
   },
-  engraving: {
-    maxChars: 24,
-    feePaise: 0,
-  },
+  engraving: { maxChars: 24, feePaise: 0 },
   giftWrapFeePaise: 15_000,
-  socials: [
-    { label: 'Instagram', href: '#' },
-    { label: 'Pinterest', href: '#' },
-  ],
+  socials: [{ label: 'Instagram', href: 'https://www.instagram.com/srishtiartlier/' }],
   announcement: {
-    text: 'Fragile-safe packing on every order. Free shipping over ₹2,999.',
-    linkLabel: 'How we pack',
+    text: 'Free standard delivery on orders ₹2,000+. Insured pan-India shipping.',
+    linkLabel: 'How we ship',
     linkHref: '/shipping',
   },
-  promos: ['UPI and COD available', 'Engraving available on marked pieces'],
+  promos: ['Delhivery tracking on every order', '3D printed with fine temple detail'],
 } as const
 
 export const DEMO_NOTE = 'DEMO — placeholder copy, replace before launch.'

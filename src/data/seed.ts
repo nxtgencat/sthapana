@@ -4,7 +4,7 @@ import type { Collection, Coupon, Faq, Occasion, Order, Pincode, Product, Remind
  * Demo persistence. Everything mutable lives here and is hydrated from localStorage
  * under one versioned key. Swapping this module for a server is described in data/README.md.
  */
-const KEY = 'sthapana-demo-db'
+const KEY = 'srishti-demo-db'
 const VERSION = 3
 
 export interface DemoDb {

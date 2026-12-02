@@ -1,0 +1,309 @@
+/* Srishti Artlier surfaces.
+   The crimson velvet is a generated texture (layered radial gradients tuned to the
+   reference fabric photograph), not the photo itself. Used by the hero, the footer and
+   the product image wells, so there is one effect, not several. */
+
+.crimson-velvet {
+  --velvet-base: var(--color-velvet-base);
+  --velvet-vein: var(--color-velvet-vein);
+  --velvet-shadow: var(--color-velvet-shadow);
+  --velvet-glow: color-mix(in srgb, var(--color-velvet-glow) 14%, transparent);
+  position: relative;
+  isolation: isolate;
+  background-color: var(--velvet-base);
+  background-image: radial-gradient(
+      circle 620px at 73% 52%,
+      var(--velvet-glow) 0%,
+      color-mix(in srgb, var(--color-velvet-shadow) 55%, transparent) 58%,
+      color-mix(in srgb, var(--color-velvet-deep) 80%, transparent) 100%
+    ),
+    radial-gradient(46% 38% at 22% 18%, color-mix(in srgb, var(--color-velvet-vein) 55%, transparent), transparent 70%),
+    radial-gradient(42% 44% at 78% 74%, color-mix(in srgb, var(--color-velvet-deep) 70%, transparent), transparent 72%),
+    radial-gradient(30% 26% at 62% 22%, color-mix(in srgb, var(--color-velvet-lift) 35%, transparent), transparent 72%),
+    radial-gradient(24% 30% at 38% 82%, color-mix(in srgb, var(--color-velvet-vein) 40%, transparent), transparent 74%),
+    radial-gradient(34% 22% at 86% 36%, color-mix(in srgb, var(--color-velvet-deep) 55%, transparent), transparent 76%);
+  background-size:
+    100% 100%,
+    180% 180%,
+    170% 170%,
+    160% 160%,
+    190% 190%,
+    150% 150%;
+  background-position:
+    center,
+    0% 0%,
+    100% 100%,
+    50% 0%,
+    20% 80%,
+    90% 30%;
+  background-blend-mode: normal, screen, multiply, screen, screen, multiply;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crimson-velvet--alive {
+    animation: velvet-drift 34s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+}
+
+@keyframes velvet-drift {
+  0% {
+    background-position:
+      center,
+      0% 0%,
+      100% 100%,
+      50% 0%,
+      20% 80%,
+      90% 30%;
+  }
+  100% {
+    background-position:
+      center,
+      38% 22%,
+      62% 74%,
+      28% 16%,
+      44% 58%,
+      64% 48%;
+  }
+}
+
+/* The gold hairline rule. Metal only, never text. */
+.gold-rule {
+  height: 1px;
+  border: 0;
+  background: var(--grad-gold);
+  opacity: 0.5;
+}
+
+/* Soft warm lift behind a sculpture on the velvet. */
+.sculpture-lift {
+  background: radial-gradient(
+    56% 46% at 50% 58%,
+    color-mix(in srgb, var(--color-velvet-glow) 26%, transparent),
+    transparent 72%
+  );
+}
+
+/* ---------- Sacred Sanctums: circular prabhavali medallions ---------- */
+
+.sanctum-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 1.375rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .sanctum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+}
+
+.sanctum-portal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.375rem 0.5rem 0.625rem;
+  text-align: center;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sanctum-medallion-stage {
+  position: relative;
+  display: flex;
+  height: 232px;
+  width: 232px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .sanctum-medallion-stage {
+    height: 168px;
+    width: 168px;
+  }
+}
+
+.sanctum-halo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0.85;
+  pointer-events: none;
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease;
+}
+
+.sanctum-portal:hover .sanctum-halo,
+.sanctum-portal:focus-visible .sanctum-halo {
+  opacity: 1;
+  transform: rotate(32deg) scale(1.03);
+}
+
+.sanctum-disc {
+  position: relative;
+  height: 192px;
+  width: 192px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 3px solid var(--color-gold-500);
+  box-shadow: var(--shadow-lit);
+  transition: border-color 0.25s ease;
+}
+
+@media (max-width: 640px) {
+  .sanctum-disc {
+    height: 136px;
+    width: 136px;
+  }
+}
+
+.sanctum-portal:hover .sanctum-disc,
+.sanctum-portal:focus-visible .sanctum-disc {
+  border-color: var(--color-kumkum-500);
+}
+
+.sanctum-disc img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sanctum-portal:hover .sanctum-disc img,
+.sanctum-portal:focus-visible .sanctum-disc img {
+  transform: scale(1.09);
+}
+
+.sanctum-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 38%,
+    transparent 48%,
+    color-mix(in srgb, var(--color-velvet-ink) 62%, transparent) 100%
+  );
+}
+
+.sanctum-medallion-stage::after {
+  content: '';
+  position: absolute;
+  height: 192px;
+  width: 192px;
+  border-radius: 50%;
+  box-shadow:
+    0 16px 36px color-mix(in srgb, var(--color-kumkum-500) 26%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--color-gold-500) 28%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.32s ease;
+}
+
+@media (max-width: 640px) {
+  .sanctum-medallion-stage::after {
+    height: 136px;
+    width: 136px;
+  }
+}
+
+.sanctum-portal:hover .sanctum-medallion-stage::after,
+.sanctum-portal:focus-visible .sanctum-medallion-stage::after {
+  opacity: 1;
+}
+
+.sanctum-thumbs {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 7px;
+}
+
+.sanctum-thumbs img {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--color-landing);
+  object-fit: cover;
+  background: var(--color-sandal-200);
+  box-shadow: var(--shadow-sandal);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.2s ease;
+}
+
+.sanctum-thumbs img:nth-child(2) {
+  transform: translateY(4px);
+}
+
+.sanctum-portal:hover .sanctum-thumbs img:nth-child(1),
+.sanctum-portal:focus-visible .sanctum-thumbs img:nth-child(1) {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.sanctum-portal:hover .sanctum-thumbs img:nth-child(2),
+.sanctum-portal:focus-visible .sanctum-thumbs img:nth-child(2) {
+  transform: translateY(0) scale(1.1);
+  border-color: var(--color-gold-500);
+}
+
+.sanctum-portal:hover .sanctum-thumbs img:nth-child(3),
+.sanctum-portal:focus-visible .sanctum-thumbs img:nth-child(3) {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.sanctum-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-kumkum-500) 30%, transparent);
+  background: color-mix(in srgb, var(--color-kumkum-500) 6%, transparent);
+  padding: 6px 13px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-kumkum-500);
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.sanctum-portal:hover .sanctum-pill,
+.sanctum-portal:focus-visible .sanctum-pill {
+  background-color: var(--color-kumkum-500);
+  border-color: var(--color-kumkum-500);
+  color: var(--color-landing);
+}
+
+.sanctum-arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sanctum-portal:hover .sanctum-arrow,
+.sanctum-portal:focus-visible .sanctum-arrow {
+  transform: translateX(3px);
+}
+
+/* Grain only where a velvet surface needs banding relief. */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}

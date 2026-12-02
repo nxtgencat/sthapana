@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { EmberField } from '@/features/home/EmberField'
 import { Reveal, SplitHeading } from '@/motion/Reveal'
 import { Silhouette } from '@/ui/Placeholder'
 import { cn } from '@/lib/cn'
@@ -34,10 +33,9 @@ export default function CraftPage() {
 
   return (
     <>
-      <header className="grain relative isolate overflow-hidden bg-ink-950">
+      <header className="crimson-velvet grain relative isolate overflow-hidden">
         <div className="ember-glow absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="vignette absolute inset-0" aria-hidden="true" />
-        <EmberField className="absolute inset-0" count={24} intensity={0.7} />
         <div className="container-page relative z-10 pb-20 pt-32 md:pb-28 md:pt-44">
           <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(38px,6vw,78px)] leading-[0.98] text-bone">
             Printed, then touched.
@@ -92,7 +90,7 @@ export default function CraftPage() {
                 className="absolute inset-0 overflow-hidden border-l border-gold-500/50"
                 style={{ clipPath: `inset(0 0 0 ${reveal}%)` }}
               >
-                <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_58%,rgba(232,135,30,0.34),rgba(163,32,31,0.14)_45%,transparent_72%)]" />
+                <div className="crimson-velvet absolute inset-0 opacity-45" />
                 <div className="relative grid h-full place-items-center">
                   <div className="h-[70%] w-[46%] text-gold-300">
                     <Silhouette kind="kalash" />

@@ -1,15 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { Search, ArrowRight } from 'lucide-react'
+import { Search, ArrowRight, X } from 'lucide-react'
 import { search, popularSearches } from '@/data/repositories/search'
 import { useUi } from '@/state/ui'
-import { Silhouette } from '@/ui/Placeholder'
 import { formatMoney } from '@/lib/money'
-import { lowestVariant } from '@/data/repositories/products'
 import { cn } from '@/lib/cn'
 
-const RECENT_KEY = 'sthapana-recent-searches'
+const RECENT_KEY = 'srishti-recent-searches'
 
 function readRecent(): string[] {
   try {
@@ -29,7 +27,12 @@ export function SearchOverlay() {
   const [active, setActive] = useState(-1)
   const [recent, setRecent] = useState<string[]>(readRecent)
 
-  const popular = useQuery({ queryKey: ['popular-searches'], queryFn: popularSearches, enabled: open, staleTime: Infinity })
+  const popular = useQuery({
+    queryKey: ['popular-searches'],
+    queryFn: popularSearches,
+    enabled: open,
+    staleTime: Infinity,
+  })
   const results = useQuery({
     queryKey: ['search', debounced],
     queryFn: () => search(debounced, 6),
@@ -97,7 +100,7 @@ export function SearchOverlay() {
   return (
     <div
       className={cn(
-        'fixed inset-0 z-50 transition-[opacity,visibility] duration-300',
+        'fixed inset-0 z-50 transition-[opacity,visibility] duration-200',
         open ? 'visible opacity-100' : 'invisible opacity-0',
       )}
       role="dialog"
@@ -106,15 +109,15 @@ export function SearchOverlay() {
     >
       <button
         type="button"
-        className="absolute inset-0 bg-ink-950/88 backdrop-blur-[3px]"
+        className="absolute inset-0 bg-clay-800/35"
         onClick={() => setOpen(false)}
         aria-label="Close search"
         tabIndex={-1}
       />
-      <div className="container-page relative pt-[12vh]">
-        <div className="mx-auto max-w-2xl">
-          <div className="flex items-center gap-3 border-b border-gold-500/40 pb-3">
-            <Search size={19} strokeWidth={1.4} className="shrink-0 text-gold-500" />
+      <div className="relative mx-auto mt-[10vh] w-[calc(100%-32px)] max-w-2xl">
+        <div className="overflow-hidden rounded-[14px] border border-hairline-light bg-white shadow-deep">
+          <div className="flex items-center gap-3 border-b border-hairline-light px-4">
+            <Search size={18} strokeWidth={1.7} className="shrink-0 text-clay-600" />
             <input
               ref={inputRef}
               value={query}
@@ -123,8 +126,8 @@ export function SearchOverlay() {
                 setActive(-1)
               }}
               onKeyDown={onKeyDown}
-              placeholder="Search diyas, bells, gift sets…"
-              className="h-12 w-full bg-transparent text-[20px] text-bone outline-none placeholder:text-bone-muted/75"
+              placeholder="Search sculptures, deities, realms…"
+              className="h-14 w-full bg-transparent text-[17px] text-clay-800 outline-none placeholder:text-clay-600/60"
               aria-label="Search the catalogue"
               role="combobox"
               aria-expanded={flat.length > 0}
@@ -135,27 +138,28 @@ export function SearchOverlay() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="shrink-0 rounded-full border border-hairline-dark px-3 py-1 text-[12px] text-bone-muted"
+              className="grid size-8 shrink-0 place-items-center rounded-full text-clay-600 hover:bg-sandal-100 hover:text-clay-800"
+              aria-label="Close search"
             >
-              Esc
+              <X size={16} strokeWidth={1.8} />
             </button>
           </div>
 
-          <div id="search-results" className="mt-6" role="listbox" aria-label="Results">
+          <div id="search-results" className="max-h-[62vh] overflow-y-auto p-3" role="listbox" aria-label="Results">
             {debounced.trim() === '' ? (
-              <div className="grid gap-8 sm:grid-cols-2">
+              <div className="grid gap-6 p-2 sm:grid-cols-2">
                 <div>
-                  <p className="text-[11px] text-bone-muted">Recent</p>
-                  <div className="mt-3 flex flex-col">
+                  <p className="text-[11.5px] font-medium text-clay-600">Recent</p>
+                  <div className="mt-2 flex flex-col">
                     {recent.length === 0 ? (
-                      <p className="text-[13px] text-bone-muted/80">No recent searches on this device.</p>
+                      <p className="text-[13px] text-clay-600">No recent searches on this device.</p>
                     ) : (
                       recent.map((term) => (
                         <button
                           key={term}
                           type="button"
                           onClick={() => commit(term)}
-                          className="py-1.5 text-left text-[14px] text-bone-muted transition-colors hover:text-bone"
+                          className="py-1.5 text-left text-[13.5px] text-clay-600 transition-colors hover:text-clay-800"
                         >
                           {term}
                         </button>
@@ -164,14 +168,14 @@ export function SearchOverlay() {
                   </div>
                 </div>
                 <div>
-                  <p className="text-[11px] text-bone-muted">Often looked for</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <p className="text-[11.5px] font-medium text-clay-600">Often looked for</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
                     {(popular.data ?? []).map((term) => (
                       <button
                         key={term}
                         type="button"
                         onClick={() => commit(term)}
-                        className="rounded-full border border-hairline-dark px-3.5 py-1.5 text-[12.5px] text-bone-muted transition-colors hover:border-gold-500/40 hover:text-bone"
+                        className="rounded-full border border-hairline-light px-3 py-1.5 text-[12.5px] text-clay-600 transition-colors hover:border-kumkum-500/40 hover:text-clay-800"
                       >
                         {term}
                       </button>
@@ -180,25 +184,13 @@ export function SearchOverlay() {
                 </div>
               </div>
             ) : results.isLoading ? (
-              <p className="text-[13px] text-bone-muted">Looking…</p>
+              <p className="p-2 text-[13px] text-clay-600">Looking…</p>
             ) : flat.length === 0 ? (
-              <div>
-                <p className="text-[14px] text-bone">Nothing matches “{debounced}”.</p>
-                <p className="mt-1 text-[13px] text-bone-muted">
-                  Try a piece of the name, a material, or an occasion.
+              <div className="p-2">
+                <p className="text-[14px] text-clay-800">Nothing matches “{debounced}”.</p>
+                <p className="mt-1 text-[13px] text-clay-600">
+                  Try a deity's name, a realm, or a material.
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {(popular.data ?? []).map((term) => (
-                    <button
-                      key={term}
-                      type="button"
-                      onClick={() => commit(term)}
-                      className="rounded-full border border-hairline-dark px-3.5 py-1.5 text-[12.5px] text-bone-muted hover:text-bone"
-                    >
-                      {term}
-                    </button>
-                  ))}
-                </div>
               </div>
             ) : (
               <ul className="flex flex-col">
@@ -209,35 +201,33 @@ export function SearchOverlay() {
                       onClick={() => setOpen(false)}
                       onMouseEnter={() => setActive(i)}
                       className={cn(
-                        'flex items-center gap-4 rounded-[10px] px-3 py-2.5 transition-colors',
-                        active === i ? 'bg-ink-800' : 'hover:bg-ink-900',
+                        'flex items-center gap-3.5 rounded-[10px] px-2.5 py-2 transition-colors',
+                        active === i ? 'bg-sandal-100' : 'hover:bg-sandal-100/70',
                       )}
                     >
-                      <div className="relative size-12 shrink-0 overflow-hidden rounded-[8px] border border-hairline-dark bg-ink-900">
-                        <div className="ember-glow absolute inset-0 opacity-60" />
-                        <div className="relative grid h-full place-items-center p-1.5">
-                          <Silhouette kind={product.procedural} />
-                        </div>
+                      <div className="crimson-velvet size-11 shrink-0 overflow-hidden rounded-[8px] border border-hairline-light">
+                        {product.image ? (
+                          <img src={product.image} alt="" className="h-full w-full object-cover" />
+                        ) : null}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] text-bone">{product.name}</p>
-                        <p className="truncate text-[12px] text-bone-muted">{product.line}</p>
+                        <p className="truncate text-[13.5px] text-clay-800">{product.name}</p>
+                        <p className="truncate text-[12px] text-clay-600">{product.line}</p>
                       </div>
-                      <span className="num text-[13px] text-bone-muted">
-                        {formatMoney(lowestVariant(product).pricePaise)}
+                      <span className="num shrink-0 text-[13px] text-clay-800">
+                        {formatMoney(product.pricePaise)}
                       </span>
-                      <ArrowRight size={14} className="shrink-0 text-bone-muted/75" strokeWidth={1.5} />
                     </Link>
                   </li>
                 ))}
-                <li className="mt-2 border-t border-hairline-dark pt-2">
+                <li className="mt-1 border-t border-hairline-light pt-1">
                   <button
                     type="button"
                     onClick={() => commit(query)}
-                    className="flex w-full items-center justify-between rounded-[10px] px-3 py-2.5 text-left text-[13px] text-gold-300 hover:bg-ink-900"
+                    className="flex w-full items-center justify-between rounded-[10px] px-2.5 py-2.5 text-left text-[13px] text-kumkum-500 hover:bg-sandal-100"
                   >
-                    See all results for “{query.trim()}”
-                    <ArrowRight size={14} strokeWidth={1.5} />
+                    See all results
+                    <ArrowRight size={14} strokeWidth={1.8} />
                   </button>
                 </li>
               </ul>

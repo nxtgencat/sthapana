@@ -58,7 +58,7 @@ export default function AccountPaymentsPage() {
                 setVpa('')
                 toast('Removed')
               }}
-              className="text-[11.5px] text-clay-600 underline decoration-hairline-light underline-offset-4"
+              className="text-[12px] text-clay-600 underline decoration-hairline-light underline-offset-4"
             >
               Remove
             </button>

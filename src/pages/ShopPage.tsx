@@ -1,20 +1,17 @@
-import { useQuickAdd } from '@/features/cart/useQuickAdd'
 import { ListingView, ListingHeader } from '@/features/catalog/ListingView'
 
 export default function ShopPage() {
-  const quickAdd = useQuickAdd()
   return (
     <>
       <ListingHeader
-        eyebrow="All objects"
+        eyebrow="All sculptures"
         title="Everything in the catalogue."
-        line="Six collections, one material language. Every price includes GST, and every order leaves the studio in fragile-safe packing."
+        line="Twelve sculptures across four sacred realms. Every price includes GST, and every order ships insured in shock-proof foam."
       />
       <div className="container-page py-10 md:py-14">
-        <ListingView onQuickAdd={quickAdd} />
-        <p className="mt-10 max-w-[62ch] text-[12px] leading-relaxed text-bone-muted/80">
-          DEMO catalogue. Thirty objects across six collections, four finishes and one or two sizes.
-          Studio photography and the client’s scanned models replace the procedural stand-ins before launch.
+        <ListingView />
+          <p className="text-[12px] leading-relaxed text-bone-muted/80">
+          Real catalogue: twelve sculptures across four sacred realms, priced from ₹350.
         </p>
       </div>
     </> 

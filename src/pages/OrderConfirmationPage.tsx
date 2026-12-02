@@ -6,8 +6,6 @@ import { toast } from 'sonner'
 import { getStatusTimeline } from '@/data/repositories/orders'
 import { useOrder } from '@/features/orders/queries'
 import { formatDate, formatMoney } from '@/lib/money'
-import { finishLabel } from '@/three/materials'
-import type { FinishId } from '@/data/schemas'
 import { DiyaMoment } from '@/features/orders/DiyaMoment'
 import { PetalFall } from '@/features/orders/PetalFall'
 import { StatusTimeline } from '@/features/orders/StatusTimeline'
@@ -93,11 +91,11 @@ export default function OrderConfirmationPage() {
             <p className="text-[11px] text-clay-600">Items</p>
             <ul className="mt-3 divide-y divide-hairline-light">
               {order.items.map((item, i) => (
-                <li key={`${item.variantId}-${i}`} className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                <li key={`${item.productId}-${i}`} className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
                     <p className="text-[13.5px] text-clay-800">{item.name}</p>
-                    <p className="text-[11.5px] text-clay-600">
-                      {item.sizeLabel} · {finishLabel(item.finishLabel as FinishId)} · ×{item.qty}
+                    <p className="text-[12px] text-clay-600">
+                      Size {item.tier} · ×{item.qty}
                     </p>
                     {item.engraving ? (
                       <p className="mt-0.5 text-[11px] text-gold-700">Engraved: “{item.engraving}”</p>
@@ -141,7 +139,7 @@ export default function OrderConfirmationPage() {
             <div className="rounded-[12px] border border-hairline-light bg-white p-5">
               <p className="text-[11px] text-clay-600">Dispatch</p>
               <p className="mt-2 text-[13px] leading-relaxed text-clay-800">{order.delivery.windowLabel}</p>
-              <p className="mt-1 text-[11.5px] text-clay-600">{order.delivery.label} · processed within two working days.</p>
+              <p className="mt-1 text-[12px] text-clay-600">{order.delivery.label} · processed within two working days.</p>
               {order.gift.message ? (
                 <p className="mt-3 border-t border-hairline-light pt-2 text-[12px] italic text-clay-600">“{order.gift.message}”</p>
               ) : null}

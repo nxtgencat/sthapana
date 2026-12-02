@@ -1,635 +1,241 @@
-import type { FinishId, Product, Variant } from '../schemas'
+import type { Product, Tier } from '../schemas'
 
-const finishLabel: Record<FinishId, string> = {
-  'antique-brass': 'Antique Brass',
-  'matte-obsidian': 'Matte Obsidian',
-  'ivory-stone': 'Ivory Stone',
-  rosewood: 'Rosewood',
+/** The single size bucket per piece, as in the reference catalogue. */
+const tierSpec: Record<Tier, { inches: number; dimensions: string; weight: number }> = {
+  S: { inches: 5, dimensions: '≈ 12 × 8 × 8 cm', weight: 380 },
+  M: { inches: 7, dimensions: '≈ 18 × 12 × 10 cm', weight: 720 },
+  L: { inches: 9, dimensions: '≈ 24 × 16 × 12 cm', weight: 1_180 },
 }
 
-export const finishLabels = finishLabel
-
-interface Spec {
-  sizeLabel: string
-  sizeInches: number
-  dimensions: string
-  weightGrams: number
-  stock: number
-}
-
-type Price = Record<FinishId, number>
+const finishNote =
+  'Printed in resin with fine temple detail, then hand-finished in a warm bronze tone. Crown, ornament and base detail are printed at 0.2 mm resolution.'
+const careText = 'Dust with a dry, soft cloth. Keep away from direct sun and standing water.'
 
 interface BuildInput {
   id: string
-  slug: string
   name: string
-  devaName?: string
-  collectionSlug: string
-  line: string
-  story: string
-  procedural: Product['procedural']
-  prices: Price
-  specs: Spec[]
-  materialNotes: string
-  careNotes: string
-  occasionSlugs: string[]
-  rating: [number, number]
-  engravable: boolean
+  subtitle?: string
+  badge?: string
+  category: string
+  tier: Tier
+  /** Real reference price in rupees. */
+  priceRupees: number
+  description: string
   featured?: boolean
-  tags?: string[]
-  model?: string | null
-  reviews?: Product['reviews']
+  heroOrder?: number
+  occasions?: string[]
+  rating?: [number, number]
+  devaName?: string
+  stock?: number
 }
 
-const finishes = Object.keys(finishLabel) as FinishId[]
-
 function build(input: BuildInput): Product {
-  const variants: Variant[] = []
-  input.specs.forEach((spec, specIndex) => {
-    finishes.forEach((finish, finishIndex) => {
-      const base = input.prices[finish]
-      const price = base + Math.round(base * 0.28 * specIndex)
-      const compare = input.tags?.includes('new') ? null : Math.round(price * 1.18)
-      variants.push({
-        id: `${input.id}-${finish}-${spec.sizeInches}`,
-        finish,
-        sizeLabel: spec.sizeLabel,
-        sizeInches: spec.sizeInches,
-        dimensions: spec.dimensions,
-        weightGrams: spec.weightGrams + finishIndex * 15,
-        pricePaise: price,
-        compareAtPaise: compare,
-        stock: spec.stock === 0 ? 0 : Math.max(0, spec.stock - finishIndex),
-        sku: `STH-${input.id.toUpperCase()}-${finish.slice(0, 3).toUpperCase()}-${spec.sizeInches}`,
-      })
-    })
-  })
+  const spec = tierSpec[input.tier]
   return {
     id: input.id,
-    slug: input.slug,
+    slug: input.id,
     name: input.name,
     devaName: input.devaName,
-    collectionSlug: input.collectionSlug,
-    line: input.line,
-    story: input.story,
-    model: input.model ?? null,
-    procedural: input.procedural,
-    variants,
-    materialNotes: input.materialNotes,
-    careNotes: input.careNotes,
-    occasionSlugs: input.occasionSlugs,
-    rating: { average: input.rating[0], count: input.rating[1], demo: true },
-    engravable: input.engravable,
+    subtitle: input.subtitle,
+    badge: input.badge,
+    collectionSlug: input.category,
+    line: input.subtitle ?? input.description.split('.')[0] + '.',
+    story: input.description,
+    image: `/media/products/${input.id}.jpg`,
+    cutout: `/media/products/${input.id}-cutout.png`,
+    tier: input.tier,
+    dimensions: spec.dimensions,
+    weightGrams: spec.weight,
+    pricePaise: input.priceRupees * 100,
+    stock: input.stock ?? 8,
+    sku: `SA-${input.id.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10)}`,
+    materialNotes: finishNote,
+    careNotes: careText,
+    occasionSlugs: input.occasions ?? ['housewarming', 'diwali'],
+    rating: { average: input.rating?.[0] ?? 4.8, count: input.rating?.[1] ?? 12, demo: true },
+    engravable: input.priceRupees >= 1_500,
     featured: input.featured ?? false,
-    tags: input.tags ?? [],
-    reviews: input.reviews ?? [],
+    heroOrder: input.heroOrder,
+    tags: input.badge ? [input.badge.toLowerCase().replace(/\s+/g, '-')] : [],
+    reviews: [],
   }
 }
 
-const cared = 'Dust with a dry, soft cloth. Keep away from direct water and harsh cleaners.'
-const brassNotes = 'Cast in a brass-toned alloy, hand-polished, then sealed. Slight variation in tone is expected.'
-const stoneNotes = 'Printed in a stone-composite material and hand-sanded. A matte, mineral surface.'
-const woodNotes = 'Warm-toned composite with a closed-grain finish, hand-rubbed.'
-const obsidianNotes = 'Deep matte finish with a low sheen. Fingerprints show; buff with a dry cloth.'
-
-const review = (id: string, author: string, rating: number, title: string, body: string, date: string) => ({
-  id,
-  author,
-  rating,
-  title,
-  body,
-  date,
-})
-
+/** The 12 pieces from the reference catalogue, with their real prices and descriptions. */
 export const products: Product[] = [
-  // ---------------- Diyas and lamps ----------------
   build({
-    id: 'diya-ayana',
-    slug: 'ayana-diya',
-    name: 'Ayana Diya',
-    devaName: 'दीप',
-    collectionSlug: 'diyas-and-lamps',
-    line: 'A low, wide bowl with a single lip for the wick.',
-    story:
-      'Turned from a single profile, the Ayana keeps the flame below the rim so the light pools rather than spills. The base is weighted so it stays where it is set.',
-    procedural: 'diya',
-    prices: { 'antique-brass': 89_900, 'matte-obsidian': 84_900, 'ivory-stone': 79_900, rosewood: 94_900 },
-    specs: [
-      { sizeLabel: '4 in', sizeInches: 4, dimensions: '10 × 10 × 4 cm', weightGrams: 310, stock: 24 },
-      { sizeLabel: '6 in', sizeInches: 6, dimensions: '15 × 15 × 5 cm', weightGrams: 520, stock: 12 },
-    ],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['diwali', 'housewarming', 'navratri'],
-    rating: [4.7, 38],
-    engravable: true,
+    id: 'aadi-yogi',
+    name: 'Aadi Yogi',
+    badge: 'Signature Piece',
+    category: 'lord-shiva',
+    tier: 'L',
+    priceRupees: 3000,
+    description:
+      'Serene bust of Adiyogi Shiva with the crescent moon, flowing jata locks and the coiled serpent at his shoulder.',
     featured: true,
-    reviews: [
-      review('r1', 'A demo reviewer', 5, 'Sits beautifully', 'Warm, heavy in the hand, and the flame stays low. Placeholder review text for layout.', '2026-02-14'),
-      review('r2', 'A demo reviewer', 4, 'Smaller than expected', 'The 4 inch is genuinely small. Measure first. Placeholder review text.', '2026-01-30'),
-    ],
+    heroOrder: 2,
+    occasions: ['housewarming', 'wedding-gifting', 'mahashivratri'],
+    rating: [4.9, 38],
+    devaName: 'आदियोगी',
   }),
   build({
-    id: 'diya-sandhya',
-    slug: 'sandhya-diya-trio',
-    name: 'Sandhya Trio',
-    collectionSlug: 'diyas-and-lamps',
-    line: 'Three diyas in descending sizes.',
-    story: 'A graduated set for a five-night arrangement. Each bowl shares the same profile, scaled down twice.',
-    procedural: 'diya',
-    prices: { 'antique-brass': 199_900, 'matte-obsidian': 189_900, 'ivory-stone': 179_900, rosewood: 214_900 },
-    specs: [{ sizeLabel: 'Set of 3', sizeInches: 6, dimensions: '15 / 12 / 9 cm wide', weightGrams: 940, stock: 9 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['diwali', 'navratri'],
-    rating: [4.6, 21],
-    engravable: true,
-    featured: true,
+    id: 'adhikara-nandi',
+    name: 'Adhikara Nandi',
+    category: 'lord-shiva',
+    tier: 'L',
+    priceRupees: 2000,
+    description:
+      'Adhikara Nandi in a graceful dancing stance, carrying Lord Shiva and Parvati on his shoulders, on a lotus pedestal.',
+    heroOrder: 4,
+    occasions: ['housewarming', 'mahashivratri'],
+    rating: [4.7, 21],
   }),
   build({
-    id: 'lamp-stambha',
-    slug: 'stambha-standing-lamp',
-    name: 'Stambha Lamp',
-    collectionSlug: 'diyas-and-lamps',
-    line: 'A standing lamp with a turned stem and a broad drip plate.',
-    story:
-      'The stem is drawn as one continuous curve so the eye travels up to the flame without a break. The plate catches wax and keeps the shelf clean.',
-    procedural: 'lamp',
-    prices: { 'antique-brass': 429_900, 'matte-obsidian': 419_900, 'ivory-stone': 399_900, rosewood: 449_900 },
-    specs: [
-      { sizeLabel: '12 in', sizeInches: 12, dimensions: '30 × 12 × 12 cm', weightGrams: 1_280, stock: 7 },
-      { sizeLabel: '18 in', sizeInches: 18, dimensions: '46 × 14 × 14 cm', weightGrams: 1_940, stock: 3 },
-    ],
-    materialNotes: brassNotes,
-    careNotes: 'Dust with a dry cloth. Remove wax once cool; never scrape with metal.',
-    occasionSlugs: ['diwali', 'housewarming', 'wedding-gifting'],
+    id: 'nataraja',
+    name: 'Nataraja',
+    badge: 'Cover Piece',
+    category: 'lord-shiva',
+    tier: 'L',
+    priceRupees: 2000,
+    description:
+      'Lord Shiva as the cosmic dancer, framed by the flaming Prabhavali ring and standing on a tiered temple base.',
+    featured: true,
+    heroOrder: 1,
+    occasions: ['housewarming', 'diwali', 'wedding-gifting'],
     rating: [4.9, 44],
-    engravable: true,
+    devaName: 'नटराज',
+  }),
+  build({
+    id: 'kaliya-krishna',
+    name: 'Kaliya Krishna',
+    category: 'vishnu-bhakti',
+    tier: 'L',
+    priceRupees: 2000,
+    description:
+      'Young Krishna dancing victoriously on the many hoods of the serpent Kaliya, full of movement and detail.',
     featured: true,
+    heroOrder: 3,
+    occasions: ['janmashtami', 'diwali'],
+    rating: [4.8, 27],
   }),
   build({
-    id: 'lamp-dipa',
-    slug: 'dipa-hanging-lamp',
-    name: 'Dipa Hanging Lamp',
-    collectionSlug: 'diyas-and-lamps',
-    line: 'A suspended bowl for a corner or a stairwell.',
-    story: 'Hangs from a single cord, balanced so the bowl stays level. The underside is closed to hide the fittings.',
-    procedural: 'lamp',
-    prices: { 'antique-brass': 359_900, 'matte-obsidian': 349_900, 'ivory-stone': 329_900, rosewood: 379_900 },
-    specs: [{ sizeLabel: '10 in', sizeInches: 10, dimensions: '26 × 18 × 18 cm drop', weightGrams: 860, stock: 6 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['diwali'],
-    rating: [4.4, 12],
-    engravable: false,
+    id: 'dandanatha-varahi',
+    name: 'Dandanatha Varahi',
+    category: 'devi-shakti',
+    tier: 'M',
+    priceRupees: 2000,
+    description:
+      'Goddess Varahi, commander of the Divine Mother’s forces, seated on a lotus throne holding her sacred weapons.',
+    heroOrder: 6,
+    occasions: ['navratri', 'housewarming'],
+    rating: [4.7, 16],
   }),
   build({
-    id: 'diya-akshara',
-    slug: 'akshara-petals-diya',
-    name: 'Akshara Petal Diyas',
-    collectionSlug: 'diyas-and-lamps',
-    line: 'Four petal-form diyas in a shallow tray.',
-    story: 'The tray is cut as a single shallow dish; the four diyas rest in fitted seats and can be lifted out to clean.',
-    procedural: 'diya',
-    prices: { 'antique-brass': 279_900, 'matte-obsidian': 269_900, 'ivory-stone': 249_900, rosewood: 289_900 },
-    specs: [{ sizeLabel: 'Set of 4', sizeInches: 8, dimensions: '22 × 22 × 4 cm tray', weightGrams: 1_120, stock: 14 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['diwali', 'housewarming'],
-    rating: [4.5, 19],
-    engravable: true,
+    id: 'sri-hanuman',
+    name: 'Sri Hanuman',
+    category: 'vishnu-bhakti',
+    tier: 'L',
+    priceRupees: 1500,
+    description:
+      'Sri Hanuman with a tall temple crown, seated on a rocky mount in a pose of devotion and strength.',
+    occasions: ['hanuman-jayanti', 'diwali', 'housewarming'],
+    rating: [4.8, 31],
+    devaName: 'हनुमान',
   }),
-
-  // ---------------- Bells and kalash ----------------
   build({
-    id: 'bell-ghanta',
-    slug: 'ghanta-hand-bell',
-    name: 'Ghanta Hand Bell',
-    collectionSlug: 'bells-and-kalash',
-    line: 'A short ring, tuned low.',
-    story: 'The wall is turned thicker at the shoulder so the tone drops and closes quickly rather than ringing on.',
-    procedural: 'bell',
-    prices: { 'antique-brass': 169_900, 'matte-obsidian': 159_900, 'ivory-stone': 149_900, rosewood: 179_900 },
-    specs: [
-      { sizeLabel: '5 in', sizeInches: 5, dimensions: '13 × 8 × 8 cm', weightGrams: 420, stock: 18 },
-      { sizeLabel: '7 in', sizeInches: 7, dimensions: '18 × 10 × 10 cm', weightGrams: 680, stock: 8 },
-    ],
-    materialNotes: brassNotes,
-    careNotes: 'Wipe the handle with a dry cloth. Avoid polishing the interior.',
-    occasionSlugs: ['puja-daily', 'housewarming', 'wedding-gifting'],
-    rating: [4.8, 52],
-    engravable: true,
+    id: 'durga-ammavaru',
+    name: 'Durga Ammavaru',
+    category: 'devi-shakti',
+    tier: 'M',
+    priceRupees: 1500,
+    description:
+      'Durga Ammavaru riding her lion, holding the trishul and sword, crowned with a radiant halo.',
     featured: true,
+    heroOrder: 5,
+    occasions: ['navratri', 'dussehra'],
+    rating: [4.9, 34],
+    devaName: 'दुर्गा',
   }),
   build({
-    id: 'bell-ghanti',
-    slug: 'ghanti-temple-bell',
-    name: 'Ghanti Temple Bell',
-    collectionSlug: 'bells-and-kalash',
-    line: 'For a bracket above the door.',
-    story: 'A heavier bell with a cast loop and a chain made in the same finish. The clapper is replaceable.',
-    procedural: 'bell',
-    prices: { 'antique-brass': 289_900, 'matte-obsidian': 279_900, 'ivory-stone': 259_900, rosewood: 299_900 },
-    specs: [{ sizeLabel: '9 in', sizeInches: 9, dimensions: '23 × 12 × 12 cm', weightGrams: 980, stock: 5 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'diwali'],
-    rating: [4.6, 16],
-    engravable: false,
-  }),
-  build({
-    id: 'kalash-soma',
-    slug: 'soma-kalash',
-    name: 'Soma Kalash',
-    collectionSlug: 'bells-and-kalash',
-    line: 'A vessel with a turned shoulder and a fitted lid.',
-    story: 'Drawn as a full lathe profile, the Soma holds water without a liner. The lid seats with a soft stop.',
-    procedural: 'kalash',
-    prices: { 'antique-brass': 319_900, 'matte-obsidian': 309_900, 'ivory-stone': 289_900, rosewood: 339_900 },
-    specs: [
-      { sizeLabel: '6 in', sizeInches: 6, dimensions: '16 × 11 × 11 cm', weightGrams: 740, stock: 11 },
-      { sizeLabel: '9 in', sizeInches: 9, dimensions: '24 × 16 × 16 cm', weightGrams: 1_360, stock: 4 },
-    ],
-    materialNotes: brassNotes,
-    careNotes: 'Empty and dry after use. Do not leave standing water inside.',
-    occasionSlugs: ['housewarming', 'wedding-gifting', 'pongal'],
-    rating: [4.7, 28],
-    engravable: true,
-  }),
-  build({
-    id: 'kalash-ambara',
-    slug: 'ambara-kalash-set',
-    name: 'Ambara Kalash Set',
-    collectionSlug: 'bells-and-kalash',
-    line: 'Kalash, lid, and a shallow base plate.',
-    story: 'A three-part set for a puja table: the plate catches spills, the vessel sits level, the lid keeps dust out.',
-    procedural: 'kalash',
-    prices: { 'antique-brass': 449_900, 'matte-obsidian': 429_900, 'ivory-stone': 409_900, rosewood: 469_900 },
-    specs: [{ sizeLabel: 'Set', sizeInches: 9, dimensions: '24 × 18 × 18 cm', weightGrams: 1_820, stock: 6 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['wedding-gifting', 'housewarming'],
-    rating: [4.9, 14],
-    engravable: false,
-  }),
-  build({
-    id: 'bell-kshana',
-    slug: 'kshana-bell-pair',
-    name: 'Kshana Bell Pair',
-    collectionSlug: 'bells-and-kalash',
-    line: 'Two bells, a tone apart.',
-    story: 'A pair for a doorway: one bell slightly larger, tuned a step below the other. Sold as a pair only.',
-    procedural: 'bell',
-    prices: { 'antique-brass': 239_900, 'matte-obsidian': 229_900, 'ivory-stone': 214_900, rosewood: 249_900 },
-    specs: [{ sizeLabel: 'Pair', sizeInches: 6, dimensions: '16 and 19 cm tall', weightGrams: 1_040, stock: 10 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'raksha-bandhan'],
-    rating: [4.5, 11],
-    engravable: false,
-  }),
-
-  // ---------------- Yantras and plates ----------------
-  build({
-    id: 'plate-shri',
-    slug: 'shri-yantra-plate',
-    name: 'Shri Yantra Plate',
-    collectionSlug: 'yantras-and-plates',
-    line: 'A geometric engraving, cut thin.',
-    story: 'A single line engraving of a nine-triangle composition, cut into a shallow plate. Read it at an angle in low light.',
-    procedural: 'plate',
-    prices: { 'antique-brass': 189_900, 'matte-obsidian': 179_900, 'ivory-stone': 169_900, rosewood: 199_900 },
-    specs: [
-      { sizeLabel: '6 in', sizeInches: 6, dimensions: '15 × 15 × 1 cm', weightGrams: 380, stock: 22 },
-      { sizeLabel: '9 in', sizeInches: 9, dimensions: '23 × 23 × 1.2 cm', weightGrams: 720, stock: 9 },
-    ],
-    materialNotes: obsidianNotes,
-    careNotes: 'Dust the recesses with a dry brush. Do not polish the engraving.',
-    occasionSlugs: ['housewarming', 'puja-daily'],
-    rating: [4.6, 33],
-    engravable: true,
-  }),
-  build({
-    id: 'plate-padma',
-    slug: 'padma-plate',
-    name: 'Padma Plate',
-    collectionSlug: 'yantras-and-plates',
-    line: 'A single lotus line, spaced wide.',
-    story: 'Drawn as a single continuous contour and cut at a shallow depth so the plate reads as one surface, not a pattern.',
-    procedural: 'plate',
-    prices: { 'antique-brass': 149_900, 'matte-obsidian': 139_900, 'ivory-stone': 129_900, rosewood: 159_900 },
-    specs: [{ sizeLabel: '6 in', sizeInches: 6, dimensions: '15 × 15 × 0.8 cm', weightGrams: 310, stock: 17 }],
-    materialNotes: obsidianNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'diwali'],
-    rating: [4.3, 9],
-    engravable: true,
-  }),
-  build({
-    id: 'plate-rekha',
-    slug: 'rekha-line-plate',
-    name: 'Rekha Line Plate',
-    collectionSlug: 'yantras-and-plates',
-    line: 'Concentric rules, no figure.',
-    story: 'Pure line work: a set of concentric rules around a single centre point. Intended for a study or a desk, not a mandir.',
-    procedural: 'plate',
-    prices: { 'antique-brass': 129_900, 'matte-obsidian': 119_900, 'ivory-stone': 109_900, rosewood: 139_900 },
-    specs: [{ sizeLabel: '5 in', sizeInches: 5, dimensions: '13 × 13 × 0.8 cm', weightGrams: 260, stock: 26 }],
-    materialNotes: obsidianNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming'],
-    rating: [4.2, 7],
-    engravable: true,
-  }),
-  build({
-    id: 'plate-akriti',
-    slug: 'akriti-square-plate',
-    name: 'Akriti Square Plate',
-    collectionSlug: 'yantras-and-plates',
-    line: 'A square plate with a cut corner motif.',
-    story: 'The only square in the range. The engraving runs to the edges and stops, leaving a thin border of unmarked metal.',
-    procedural: 'plate',
-    prices: { 'antique-brass': 209_900, 'matte-obsidian': 199_900, 'ivory-stone': 189_900, rosewood: 219_900 },
-    specs: [{ sizeLabel: '8 in', sizeInches: 8, dimensions: '20 × 20 × 1 cm', weightGrams: 540, stock: 8 }],
-    materialNotes: obsidianNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'wedding-gifting'],
-    rating: [4.7, 13],
-    engravable: true,
+    id: 'kanakadhara-lakshmi',
+    name: 'Kanakadhara Lakshmi',
+    category: 'devi-shakti',
+    tier: 'M',
+    priceRupees: 1500,
+    description:
+      'Goddess Lakshmi seated on a lotus, flanked by overflowing pots of gold, the giver of abundance.',
     featured: true,
-  }),
-  build({
-    id: 'plate-om',
-    slug: 'om-wall-plate',
-    name: 'Om Wall Plate',
-    collectionSlug: 'yantras-and-plates',
-    line: 'One mark, one plate, one hook.',
-    story: 'A single Devanagari mark cut into a shallow wall plate. It ships with a concealed hook and a paper template.',
-    procedural: 'plate',
-    prices: { 'antique-brass': 229_900, 'matte-obsidian': 219_900, 'ivory-stone': 199_900, rosewood: 239_900 },
-    specs: [{ sizeLabel: '9 in', sizeInches: 9, dimensions: '23 × 23 × 1.4 cm', weightGrams: 610, stock: 12 }],
-    materialNotes: obsidianNotes,
-    careNotes: 'Dust with a dry cloth. Do not hang in direct sunlight.',
-    occasionSlugs: ['housewarming', 'diwali'],
-    rating: [4.8, 24],
-    engravable: false,
-  }),
-
-  // ---------------- Murtis ----------------
-  build({
-    id: 'murti-sanidhya',
-    slug: 'sanidhya-seated-form',
-    name: 'Sanidhya Seated Form',
-    collectionSlug: 'murtis',
-    line: 'An abstract seated silhouette, faceless by design.',
-    story:
-      'A study of posture rather than likeness: a seated mass built from three stacked profiles, with a single unbroken line from the shoulder to the knee. It is abstract on purpose while the client’s real murtis are photographed.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 749_900, 'matte-obsidian': 729_900, 'ivory-stone': 699_900, rosewood: 789_900 },
-    specs: [
-      { sizeLabel: '6 in', sizeInches: 6, dimensions: '16 × 9 × 8 cm', weightGrams: 1_180, stock: 5 },
-      { sizeLabel: '9 in', sizeInches: 9, dimensions: '24 × 13 × 11 cm', weightGrams: 2_240, stock: 2 },
-    ],
-    materialNotes: stoneNotes,
-    careNotes: 'Dust with a dry, soft cloth. Do not use water on the stone finish.',
-    occasionSlugs: ['housewarming', 'ganesh-chaturthi', 'wedding-gifting'],
+    heroOrder: 7,
+    occasions: ['diwali', 'housewarming', 'wedding-gifting'],
     rating: [4.9, 41],
-    engravable: false,
-    featured: true,
+    devaName: 'लक्ष्मी',
   }),
   build({
-    id: 'murti-aasana',
-    slug: 'aasana-standing-form',
-    name: 'Aasana Standing Form',
-    collectionSlug: 'murtis',
-    line: 'A standing silhouette on a squared base.',
-    story: 'The upright study. A single column of weight, squared at the base, with the surface left unpolished at the back.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 899_900, 'matte-obsidian': 869_900, 'ivory-stone': 829_900, rosewood: 939_900 },
-    specs: [{ sizeLabel: '9 in', sizeInches: 9, dimensions: '24 × 10 × 9 cm', weightGrams: 1_960, stock: 3 }],
-    materialNotes: stoneNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'navratri'],
-    rating: [4.8, 18],
-    engravable: false,
+    id: 'hayagriva',
+    name: 'Hayagriva',
+    category: 'vishnu-bhakti',
+    tier: 'M',
+    priceRupees: 1500,
+    description:
+      'Lord Hayagriva, the deity of knowledge and learning, seated with the conch, chakra and sacred book.',
+    occasions: ['housewarming', 'ugadi'],
+    rating: [4.6, 14],
   }),
   build({
-    id: 'murti-ekanta',
-    slug: 'ekanta-meditation-form',
-    name: 'Ekanta Meditation Form',
-    collectionSlug: 'murtis',
-    line: 'A compact seated form with a low centre of gravity.',
-    story: 'The smallest piece in the collection. Weighted low so it stays put on a narrow shelf.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 549_900, 'matte-obsidian': 529_900, 'ivory-stone': 499_900, rosewood: 579_900 },
-    specs: [{ sizeLabel: '5 in', sizeInches: 5, dimensions: '13 × 8 × 7 cm', weightGrams: 820, stock: 9 }],
-    materialNotes: stoneNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'wedding-gifting'],
-    rating: [4.5, 22],
-    engravable: false,
-  }),
-  build({
-    id: 'murti-laya',
-    slug: 'laya-pair',
-    name: 'Laya Pair',
-    collectionSlug: 'murtis',
-    line: 'Two matching forms, presented as a pair.',
-    story: 'A pair of abstract seated forms, scaled a step apart. Packed in one box with a shared base board.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 1_249_900, 'matte-obsidian': 1_199_900, 'ivory-stone': 1_149_900, rosewood: 1_299_900 },
-    specs: [{ sizeLabel: 'Pair, 7 in', sizeInches: 7, dimensions: '19 and 16 cm tall', weightGrams: 2_640, stock: 2 }],
-    materialNotes: stoneNotes,
-    careNotes: cared,
-    occasionSlugs: ['wedding-gifting', 'housewarming'],
-    rating: [5, 8],
-    engravable: false,
-    featured: true,
-    tags: ['new'],
-  }),
-  build({
-    id: 'murti-sannidhi',
-    slug: 'sannidhi-arch-form',
-    name: 'Sannidhi Arch Form',
-    collectionSlug: 'murtis',
-    line: 'A seated form inside a shallow arch.',
-    story: 'The arch is part of the same print, giving the piece its own niche. It is meant to sit against a wall.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 1_049_900, 'matte-obsidian': 999_900, 'ivory-stone': 959_900, rosewood: 1_099_900 },
-    specs: [{ sizeLabel: '10 in', sizeInches: 10, dimensions: '27 × 15 × 12 cm', weightGrams: 2_380, stock: 4 }],
-    materialNotes: stoneNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'ganesh-chaturthi'],
-    rating: [4.7, 15],
-    engravable: false,
-  }),
-
-  // ---------------- Temple miniatures ----------------
-  build({
-    id: 'temple-griha',
-    slug: 'griha-shelf-mandir',
-    name: 'Griha Shelf Mandir',
-    collectionSlug: 'temple-miniatures',
-    line: 'A wall shelf with a single niche and a drawer.',
-    story: 'Built in four sections that slot together without tools. The drawer holds matches and a spare wick.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 1_399_900, 'matte-obsidian': 1_349_900, 'ivory-stone': 1_299_900, rosewood: 1_449_900 },
-    specs: [{ sizeLabel: '18 in', sizeInches: 18, dimensions: '46 × 30 × 16 cm', weightGrams: 3_840, stock: 3 }],
-    materialNotes: woodNotes,
-    careNotes: 'Wipe with a slightly damp cloth and dry immediately. Avoid direct sun.',
-    occasionSlugs: ['housewarming', 'diwali'],
-    rating: [4.8, 26],
-    engravable: true,
-    featured: true,
-  }),
-  build({
-    id: 'temple-devalaya',
-    slug: 'devalaya-miniature',
-    name: 'Devalaya Miniature',
-    collectionSlug: 'temple-miniatures',
-    line: 'A small temple form with a lifted plinth.',
-    story: 'A miniature sanctum with a stepped plinth and a closed roof. Scale is deliberately off: it is a shelf piece, not a model.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 999_900, 'matte-obsidian': 959_900, 'ivory-stone': 919_900, rosewood: 1_049_900 },
-    specs: [{ sizeLabel: '12 in', sizeInches: 12, dimensions: '31 × 20 × 18 cm', weightGrams: 2_640, stock: 5 }],
-    materialNotes: woodNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'wedding-gifting'],
-    rating: [4.6, 12],
-    engravable: true,
-  }),
-  build({
-    id: 'temple-dvara',
-    slug: 'dvara-doorway-shelf',
-    name: 'Dvara Doorway Shelf',
-    collectionSlug: 'temple-miniatures',
-    line: 'A narrow shelf sized for one lamp.',
-    story: 'Designed for the space beside a door: 30 cm wide, 12 cm deep, with a single hook for a bell.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 799_900, 'matte-obsidian': 769_900, 'ivory-stone': 729_900, rosewood: 829_900 },
-    specs: [{ sizeLabel: '12 in', sizeInches: 12, dimensions: '30 × 12 × 10 cm', weightGrams: 1_480, stock: 8 }],
-    materialNotes: woodNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming'],
-    rating: [4.4, 9],
-    engravable: true,
-  }),
-  build({
-    id: 'temple-sopan',
-    slug: 'sopan-step-shrine',
-    name: 'Sopan Step Shrine',
-    collectionSlug: 'temple-miniatures',
-    line: 'Three steps and a low arch.',
-    story: 'A stepped shrine with room for a lamp, a bell and a small plate. The top step is angled so an object faces the room.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 1_149_900, 'matte-obsidian': 1_099_900, 'ivory-stone': 1_049_900, rosewood: 1_189_900 },
-    specs: [{ sizeLabel: '14 in', sizeInches: 14, dimensions: '36 × 24 × 18 cm', weightGrams: 3_120, stock: 4 }],
-    materialNotes: woodNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'diwali', 'navratri'],
-    rating: [4.8, 17],
-    engravable: false,
-  }),
-  build({
-    id: 'temple-arka',
-    slug: 'arka-wall-niche',
-    name: 'Arka Wall Niche',
-    collectionSlug: 'temple-miniatures',
-    line: 'A shallow niche with a hidden fixing.',
-    story: 'A single-object wall niche. The fixing is concealed behind the back panel, so nothing shows from the front.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 699_900, 'matte-obsidian': 669_900, 'ivory-stone': 639_900, rosewood: 729_900 },
-    specs: [{ sizeLabel: '10 in', sizeInches: 10, dimensions: '26 × 18 × 9 cm', weightGrams: 1_240, stock: 11 }],
-    materialNotes: woodNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming'],
-    rating: [4.3, 6],
-    engravable: false,
-  }),
-
-  // ---------------- Gift sets ----------------
-  build({
-    id: 'gift-jyoti',
-    slug: 'jyoti-gift-set',
-    name: 'Jyoti Gift Set',
-    collectionSlug: 'gift-sets',
-    line: 'A diya, a bell and a small plate.',
-    story: 'The house set: one of each essential, in a single finish, packed in a divided box with a card.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 449_900, 'matte-obsidian': 429_900, 'ivory-stone': 409_900, rosewood: 469_900 },
-    specs: [{ sizeLabel: 'Set of 3', sizeInches: 6, dimensions: '24 × 18 × 10 cm boxed', weightGrams: 1_780, stock: 13 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['diwali', 'housewarming', 'wedding-gifting'],
-    rating: [4.8, 37],
-    engravable: true,
-    featured: true,
-  }),
-  build({
-    id: 'gift-sangam',
-    slug: 'sangam-wedding-set',
-    name: 'Sangam Wedding Set',
-    collectionSlug: 'gift-sets',
-    line: 'A kalash, a bell pair and two diyas.',
-    story: 'Packed for a wedding: two of everything that matters, in one long box with a hand-written card.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 899_900, 'matte-obsidian': 859_900, 'ivory-stone': 829_900, rosewood: 939_900 },
-    specs: [{ sizeLabel: 'Set of 6', sizeInches: 9, dimensions: '38 × 26 × 14 cm boxed', weightGrams: 3_460, stock: 5 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['wedding-gifting', 'housewarming'],
-    rating: [4.9, 15],
-    engravable: true,
-  }),
-  build({
-    id: 'gift-sneha',
-    slug: 'sneha-festival-box',
-    name: 'Sneha Festival Box',
-    collectionSlug: 'gift-sets',
-    line: 'Four diyas and a box of wicks.',
-    story: 'The smallest gift: four diyas, a packet of cotton wicks, and a card. Meant to be sent, not stored.',
-    procedural: 'diya',
-    prices: { 'antique-brass': 279_900, 'matte-obsidian': 264_900, 'ivory-stone': 249_900, rosewood: 289_900 },
-    specs: [{ sizeLabel: 'Set of 4', sizeInches: 4, dimensions: '20 × 20 × 8 cm boxed', weightGrams: 1_320, stock: 21 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['diwali', 'raksha-bandhan'],
-    rating: [4.5, 23],
-    engravable: true,
-  }),
-  build({
-    id: 'gift-grihalakshmi',
-    slug: 'griha-housewarming-set',
-    name: 'Griha Housewarming Set',
-    collectionSlug: 'gift-sets',
-    line: 'A lamp, a plate and a bell for a new home.',
-    story: 'A first-light set: one standing lamp, one line plate, one hand bell, and a card that explains how to unpack it.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 1_099_900, 'matte-obsidian': 1_049_900, 'ivory-stone': 999_900, rosewood: 1_149_900 },
-    specs: [{ sizeLabel: 'Set of 3', sizeInches: 12, dimensions: '42 × 28 × 16 cm boxed', weightGrams: 3_240, stock: 6 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'wedding-gifting'],
-    rating: [4.7, 11],
-    engravable: true,
-  }),
-  build({
-    id: 'gift-prabhat',
-    slug: 'prabhat-morning-set',
-    name: 'Prabhat Morning Set',
-    collectionSlug: 'gift-sets',
-    line: 'A low diya and a small water vessel.',
-    story: 'For a daily morning practice: one low diya and a covered vessel, packed together.',
-    procedural: 'stack',
-    prices: { 'antique-brass': 529_900, 'matte-obsidian': 509_900, 'ivory-stone': 489_900, rosewood: 549_900 },
-    specs: [{ sizeLabel: 'Set of 2', sizeInches: 6, dimensions: '22 × 16 × 10 cm boxed', weightGrams: 1_560, stock: 10 }],
-    materialNotes: brassNotes,
-    careNotes: cared,
-    occasionSlugs: ['housewarming', 'pongal', 'ugadi'],
+    id: 'yelli',
+    name: 'Yelli',
+    category: 'temple-art',
+    tier: 'S',
+    priceRupees: 600,
+    description:
+      'The mythical temple guardian Yali (Yelli), a lion-like creature with an ornate saddle and curling tail.',
+    occasions: ['housewarming'],
     rating: [4.6, 9],
-    engravable: true,
+  }),
+  build({
+    id: 'sri-venkateswara-swamy',
+    name: 'Sri Venkateswara Swamy',
+    category: 'vishnu-bhakti',
+    tier: 'S',
+    priceRupees: 500,
+    description:
+      'Lord Venkateswara of Tirumala with his tall kireetam, flanked by the sacred shankha and chakra.',
+    heroOrder: 8,
+    occasions: ['housewarming', 'diwali'],
+    rating: [4.8, 23],
+    devaName: 'वेंकटेश्वर',
+  }),
+  build({
+    id: 'indrajith',
+    name: 'Indrajith',
+    subtitle: '2 in 1 Temple Gopuram',
+    category: 'temple-art',
+    tier: 'S',
+    priceRupees: 350,
+    description:
+      'A 2-in-1 temple gopuram with a golden multi-tier tower on a carved black base, a compact piece of temple architecture.',
+    heroOrder: 9,
+    occasions: ['housewarming', 'diwali'],
+    rating: [4.7, 18],
   }),
 ]
 
 export const productsById = new Map(products.map((p) => [p.id, p]))
 export const productsBySlug = new Map(products.map((p) => [p.slug, p]))
+
+export const heroProducts = products
+  .filter((p) => p.heroOrder !== undefined)
+  .sort((a, b) => (a.heroOrder ?? 99) - (b.heroOrder ?? 99))
+
+export const categoryLabels: Record<string, string> = {
+  'lord-shiva': 'Lord Shiva',
+  'devi-shakti': 'Devi Shakti',
+  'vishnu-bhakti': 'Vishnu & Bhakti',
+  'temple-art': 'Temple Art',
+}
+
+export const tierLabels: Record<Tier, string> = {
+  S: 'Small',
+  M: 'Medium',
+  L: 'Large',
+}

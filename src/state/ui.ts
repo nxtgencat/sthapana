@@ -13,8 +13,8 @@ interface UiState {
   dismissAnnouncement: () => void
 }
 
-const introKey = 'sthapana-intro-seen'
-const announcementKey = 'sthapana-announcement'
+const introKey = 'srishti-intro-seen'
+const announcementKey = 'srishti-announcement'
 
 function readSession(key: string): boolean {
   try {

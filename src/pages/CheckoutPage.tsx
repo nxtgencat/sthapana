@@ -140,16 +140,14 @@ export default function CheckoutPage() {
         clientKey: draft.clientKey,
         items: cart.lines.map((line) => {
           const product = totals.products.find((p) => p.id === line.productId)
-          const variant = product?.variants.find((v) => v.id === line.variantId)
+          const unit = product?.pricePaise ?? line.unitPaise ?? 0
           return {
             productId: line.productId,
-            variantId: line.variantId,
             name: line.productName ?? product?.name ?? '',
-            sizeLabel: line.sizeLabel ?? variant?.sizeLabel ?? '',
-            finishLabel: line.finish ?? variant?.finish ?? '',
+            tier: product?.tier ?? line.tier ?? '',
             qty: line.qty,
-            unitPricePaise: variant?.pricePaise ?? line.unitPaise ?? 0,
-            lineTotalPaise: (variant?.pricePaise ?? line.unitPaise ?? 0) * line.qty,
+            unitPricePaise: unit,
+            lineTotalPaise: unit * line.qty,
             engraving: line.engraving,
             giftWrap: line.giftWrap,
           }

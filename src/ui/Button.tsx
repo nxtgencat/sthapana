@@ -5,32 +5,31 @@ import { cn } from '@/lib/cn'
 const button = cva(
   [
     'relative inline-flex items-center justify-center gap-2 whitespace-nowrap select-none',
-    'font-sans font-medium tracking-[0.01em]',
+    'font-sans font-semibold',
     'transition-[transform,background-color,color,border-color,box-shadow,opacity] duration-200',
     'ease-[cubic-bezier(0.2,0,0,1)]',
-    'active:scale-[0.96] disabled:pointer-events-none disabled:opacity-45',
+    'active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45',
     'focus-visible:outline-2 focus-visible:outline-offset-2',
   ].join(' '),
   {
     variants: {
       variant: {
         primary:
-          'bg-saffron-500 text-ink-950 hover:bg-ember-400 focus-visible:outline-gold-300 shadow-[0_10px_30px_-14px_rgb(232_135_30/0.7)]',
-        dark: 'bg-ink-900 text-bone hover:bg-ink-700 focus-visible:outline-gold-300',
-        outline:
-          'border border-hairline-dark bg-transparent text-bone hover:border-gold-500/50 hover:bg-ink-800 focus-visible:outline-gold-300',
-        ghost: 'bg-transparent text-bone-muted hover:bg-ink-800 hover:text-bone focus-visible:outline-gold-300',
+          'rounded-full bg-kumkum-500 text-white hover:bg-kumkum-700 focus-visible:outline-kumkum-500 ',
         light:
-          'bg-ink-900 text-bone hover:bg-ink-700 focus-visible:outline-ink-900 focus-visible:outline-offset-2 on-sandal',
+          'rounded-full bg-kumkum-500 text-white hover:bg-kumkum-700 focus-visible:outline-kumkum-500 ',
+        dark: 'rounded-full bg-clay-800 text-white hover:bg-clay-800/90 focus-visible:outline-clay-800',
+        outline:
+          'rounded-full border border-hairline-light bg-white text-clay-800 hover:border-clay-800/30 hover:bg-sandal-50 focus-visible:outline-clay-800',
         'light-outline':
-          'border border-hairline-light bg-transparent text-clay-800 hover:bg-sandal-100 focus-visible:outline-ink-900',
-        danger: 'bg-kumkum-500 text-bone hover:bg-kumkum-700 focus-visible:outline-gold-300',
-        link: 'bg-transparent text-bone underline decoration-gold-500/40 underline-offset-4 hover:decoration-gold-300 px-0',
+          'rounded-full border border-hairline-light bg-white text-clay-800 hover:border-clay-800/30 hover:bg-sandal-50 focus-visible:outline-clay-800',
+        ghost: 'rounded-full bg-transparent text-clay-600 hover:bg-sandal-100 hover:text-clay-800 focus-visible:outline-clay-800',
+        link: 'bg-transparent text-clay-800 underline decoration-kumkum-500/40 underline-offset-4 hover:decoration-kumkum-500 px-0',
       },
       size: {
-        sm: 'h-9 rounded-[8px] px-3.5 text-[13px]',
-        md: 'h-11 rounded-[10px] px-5 text-[14px]',
-        lg: 'h-13 rounded-[10px] px-7 text-[15px]',
+        sm: 'h-9 px-4 text-[12.5px]',
+        md: 'h-11 px-5 text-[13.5px]',
+        lg: 'h-12 px-6 text-[14px]',
         icon: 'h-11 w-11 rounded-full',
         'icon-sm': 'h-9 w-9 rounded-full',
       },
